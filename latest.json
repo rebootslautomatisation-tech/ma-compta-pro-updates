@@ -1,8 +1,8 @@
 {
-  "version": "2.2.4",
-  "file": "releases/MaComptaPro-Setup-2.2.4.exe",
-  "sha256": "3281ef826c4298e2db6c5f71327e55c20dde5fbf247324b36a3b249b1e701dc3",
-  "size": 80518375,
+  "version": "2.2.5",
+  "file": "releases/MaComptaPro-Setup-2.2.5.exe",
+  "sha256": "cc55c84d78f677e085cd1614c1aace8f8c0f072bbd0722a89be1096d933c9c85",
+  "size": 80534916,
   "date": "2026-11-27",
-  "notes": "Nouvelle roue en arc pour choisir un jeu (glisser, molette, flèches, Entrée)."
+  "notes": "Gemini : réflexion réduite (réponses bien plus rapides), passage automatique à un autre modèle s'il est trop lent, connexion via le réseau de Windows."
 }
