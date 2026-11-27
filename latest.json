@@ -1,8 +1,8 @@
 {
-  "version": "2.4.1",
-  "file": "releases/MaComptaPro-Setup-2.4.1.exe",
-  "sha256": "e4aaad845769ebff9b1bf118a674dd5200d9d33feee9eda570cd9b4d0fec15a7",
-  "size": 80542170,
+  "version": "2.4.2",
+  "file": "releases/MaComptaPro-Setup-2.4.2.exe",
+  "sha256": "dab8ed6228bdab92184d0569e483980e04dd93de6474604e41189afd547bca18",
+  "size": 80535261,
   "date": "2026-11-27",
-  "notes": "Page produit : le grand titre dépasse au-dessus de la jaquette, comme sur le modèle."
+  "notes": "Page produit : la jaquette sert de fond d'ambiance et donne sa couleur à la page ; graphique du prix intégré sous les liens."
 }
