@@ -1,8 +1,8 @@
 {
-  "version": "2.4.3",
-  "file": "releases/MaComptaPro-Setup-2.4.3.exe",
-  "sha256": "cc8e66fb149eda9d6111ca01c1bf6dc039a91d31177cb8e6701714bb5e3393f6",
-  "size": 80545998,
+  "version": "2.4.4",
+  "file": "releases/MaComptaPro-Setup-2.4.4.exe",
+  "sha256": "3cf8b96ad45d1bc06316359a6ccd2246325f005be56fcc2f2e5d262f77301ac0",
+  "size": 76612641,
   "date": "2026-11-27",
-  "notes": "Texte qui brille pendant les chargements et quand Gemini réfléchit (il dit ce qu'il fait)."
+  "notes": "Fini l'écran noir : la fenêtre se recharge toute seule si elle plante. F5 ou Ctrl+R pour recharger. Journal de diagnostic."
 }
