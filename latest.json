@@ -1,8 +1,8 @@
 {
-  "version": "2.2.3",
-  "file": "releases/MaComptaPro-Setup-2.2.3.exe",
-  "sha256": "92c422dc5dd32069e16661c645a0b004468ed97c467d8b6c5c2292ef38d63921",
-  "size": 80498692,
+  "version": "2.2.4",
+  "file": "releases/MaComptaPro-Setup-2.2.4.exe",
+  "sha256": "3281ef826c4298e2db6c5f71327e55c20dde5fbf247324b36a3b249b1e701dc3",
+  "size": 80518375,
   "date": "2026-11-27",
-  "notes": "Double-cliquer sur l'icône réaffiche l'appli même si elle tourne cachée près de l'horloge. Graphique fluide, jaquettes, solde Qonto, Gemini, inventaire."
+  "notes": "Nouvelle roue en arc pour choisir un jeu (glisser, molette, flèches, Entrée)."
 }
