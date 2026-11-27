@@ -1,8 +1,8 @@
 {
-  "version": "2.2.5",
-  "file": "releases/MaComptaPro-Setup-2.2.5.exe",
-  "sha256": "cc55c84d78f677e085cd1614c1aace8f8c0f072bbd0722a89be1096d933c9c85",
-  "size": 80534916,
+  "version": "2.3.0",
+  "file": "releases/MaComptaPro-Setup-2.3.0.exe",
+  "sha256": "a3784cdf31e251ef0e8db227ca186fc715d880a3235a71b58c75811fcf1d271c",
+  "size": 80536303,
   "date": "2026-11-27",
-  "notes": "Gemini : réflexion réduite (réponses bien plus rapides), passage automatique à un autre modèle s'il est trop lent, connexion via le réseau de Windows."
+  "notes": "Nouveaux graphiques « Market Card » : tableau de bord (ventes, achats, marge) et évolution du prix par produit dans Prix & valeur."
 }
