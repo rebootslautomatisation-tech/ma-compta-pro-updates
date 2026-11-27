@@ -1,8 +1,8 @@
 {
-  "version": "2.4.5",
-  "file": "releases/MaComptaPro-Setup-2.4.5.exe",
-  "sha256": "18a8f8e47a177ddaf14211f9c298de47f6c47a76ff66005ccc4855f75c9c860d",
-  "size": 80528398,
+  "version": "2.4.6",
+  "file": "releases/MaComptaPro-Setup-2.4.6.exe",
+  "sha256": "ad380f677e3809543e17b9f1f9943557d0cbb2e093997d9b62d2cdf6bce3600a",
+  "size": 80543438,
   "date": "2026-11-27",
-  "notes": "Anti écran noir : relance automatique, mode sans effets, rendu sans carte graphique, journal de diagnostic. Mises à jour gérées même si la fenêtre est cassée."
+  "notes": "La roue en arc arrive dans les recherches : Fiches jeux (ouvre la page produit), Stock (ouvre l'article) et Nouvelle vente."
 }
