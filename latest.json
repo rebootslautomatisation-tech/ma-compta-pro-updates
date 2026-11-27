@@ -1,8 +1,8 @@
 {
-  "version": "2.2.1",
-  "file": "releases/MaComptaPro-Setup-2.2.1.exe",
-  "sha256": "06e942621b721a0629be9bad3a88014cd1512d2869ee66e251f7b0bbd83a81fd",
-  "size": 80511383,
-  "date": "2026-11-26",
-  "notes": "Nouvelle interface Reboot SL (clair par défaut), assistant en bulle, identité visuelle, mises à jour automatiques."
+  "version": "2.2.2",
+  "file": "releases/MaComptaPro-Setup-2.2.2.exe",
+  "sha256": "4beb149b4c7492dc78f265facbcea790dbe2d73cad281ef1c57c5e5eac8b4841",
+  "size": 80531676,
+  "date": "2026-11-27",
+  "notes": "Graphique fluide, jaquettes des jeux, solde Qonto identique à l'appli Qonto, Gemini plus fiable, bouton inventaire visible."
 }
