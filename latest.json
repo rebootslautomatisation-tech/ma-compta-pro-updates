@@ -1,8 +1,8 @@
 {
-  "version": "2.4.4",
-  "file": "releases/MaComptaPro-Setup-2.4.4.exe",
-  "sha256": "3cf8b96ad45d1bc06316359a6ccd2246325f005be56fcc2f2e5d262f77301ac0",
-  "size": 76612641,
+  "version": "2.4.5",
+  "file": "releases/MaComptaPro-Setup-2.4.5.exe",
+  "sha256": "18a8f8e47a177ddaf14211f9c298de47f6c47a76ff66005ccc4855f75c9c860d",
+  "size": 80528398,
   "date": "2026-11-27",
-  "notes": "Fini l'écran noir : la fenêtre se recharge toute seule si elle plante. F5 ou Ctrl+R pour recharger. Journal de diagnostic."
+  "notes": "Anti écran noir : relance automatique, mode sans effets, rendu sans carte graphique, journal de diagnostic. Mises à jour gérées même si la fenêtre est cassée."
 }
