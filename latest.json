@@ -1,8 +1,8 @@
 {
-  "version": "2.2.2",
-  "file": "releases/MaComptaPro-Setup-2.2.2.exe",
-  "sha256": "4beb149b4c7492dc78f265facbcea790dbe2d73cad281ef1c57c5e5eac8b4841",
-  "size": 80531676,
+  "version": "2.2.3",
+  "file": "releases/MaComptaPro-Setup-2.2.3.exe",
+  "sha256": "92c422dc5dd32069e16661c645a0b004468ed97c467d8b6c5c2292ef38d63921",
+  "size": 80498692,
   "date": "2026-11-27",
-  "notes": "Graphique fluide, jaquettes des jeux, solde Qonto identique à l'appli Qonto, Gemini plus fiable, bouton inventaire visible."
+  "notes": "Double-cliquer sur l'icône réaffiche l'appli même si elle tourne cachée près de l'horloge. Graphique fluide, jaquettes, solde Qonto, Gemini, inventaire."
 }
