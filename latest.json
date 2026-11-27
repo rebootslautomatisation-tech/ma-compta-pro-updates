@@ -1,8 +1,8 @@
 {
-  "version": "2.4.7",
-  "file": "releases/MaComptaPro-Setup-2.4.7.exe",
-  "sha256": "60a374340c5b3b84269205223f59b063e9dcfe6bf24a36649960b492a59428a3",
-  "size": 80557307,
+  "version": "2.4.8",
+  "file": "releases/MaComptaPro-Setup-2.4.8.exe",
+  "sha256": "cd0f94ad69fe9a5502eeaa1c9ea7a04db85178e49ba894547ab47576f3b0750a",
+  "size": 80546929,
   "date": "2026-11-27",
-  "notes": "Roue de recherche du stock : un cran par produit, plus de grand cadre vide, cachée quand elle n'apporte rien."
+  "notes": "Retour du graphique Ventes & achats fluide. Boosts et vitrines Vinted ajoutés automatiquement aux charges depuis tes mails."
 }
