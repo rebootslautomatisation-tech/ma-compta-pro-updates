@@ -1,8 +1,8 @@
 {
-  "version": "2.4.8",
-  "file": "releases/MaComptaPro-Setup-2.4.8.exe",
-  "sha256": "cd0f94ad69fe9a5502eeaa1c9ea7a04db85178e49ba894547ab47576f3b0750a",
-  "size": 80546929,
+  "version": "2.4.9",
+  "file": "releases/MaComptaPro-Setup-2.4.9.exe",
+  "sha256": "a6e34af08e5d763a2d8760de02082f7fea9d10d12197f3332002124167cfc84e",
+  "size": 80543411,
   "date": "2026-11-27",
-  "notes": "Retour du graphique Ventes & achats fluide. Boosts et vitrines Vinted ajoutés automatiquement aux charges depuis tes mails."
+  "notes": "Paiements Vinted Qonto : les boosts sont liés à leur charge, les autres deviennent des achats de marchandise à compléter."
 }
