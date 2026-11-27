@@ -1,8 +1,8 @@
 {
-  "version": "2.4.2",
-  "file": "releases/MaComptaPro-Setup-2.4.2.exe",
-  "sha256": "dab8ed6228bdab92184d0569e483980e04dd93de6474604e41189afd547bca18",
-  "size": 80535261,
+  "version": "2.4.3",
+  "file": "releases/MaComptaPro-Setup-2.4.3.exe",
+  "sha256": "cc8e66fb149eda9d6111ca01c1bf6dc039a91d31177cb8e6701714bb5e3393f6",
+  "size": 80545998,
   "date": "2026-11-27",
-  "notes": "Page produit : la jaquette sert de fond d'ambiance et donne sa couleur à la page ; graphique du prix intégré sous les liens."
+  "notes": "Texte qui brille pendant les chargements et quand Gemini réfléchit (il dit ce qu'il fait)."
 }
