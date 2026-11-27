@@ -1,8 +1,8 @@
 {
-  "version": "2.3.0",
-  "file": "releases/MaComptaPro-Setup-2.3.0.exe",
-  "sha256": "a3784cdf31e251ef0e8db227ca186fc715d880a3235a71b58c75811fcf1d271c",
-  "size": 80536303,
+  "version": "2.4.0",
+  "file": "releases/MaComptaPro-Setup-2.4.0.exe",
+  "sha256": "74f3eff65e65b6d038c5402f15c497f9b7c96c28e15b3a35ff48d15a0609a6df",
+  "size": 80549524,
   "date": "2026-11-27",
-  "notes": "Nouveaux graphiques « Market Card » : tableau de bord (ventes, achats, marge) et évolution du prix par produit dans Prix & valeur."
+  "notes": "Page produit immersive : clique sur un jeu dans Fiches jeux (jaquette en grand, prix de revient, prix conseillé, marge, stock, évolution du prix, liens Vinted/Leboncoin/eBay)."
 }
