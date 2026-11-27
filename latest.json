@@ -1,8 +1,8 @@
 {
-  "version": "2.4.6",
-  "file": "releases/MaComptaPro-Setup-2.4.6.exe",
-  "sha256": "ad380f677e3809543e17b9f1f9943557d0cbb2e093997d9b62d2cdf6bce3600a",
-  "size": 80543438,
+  "version": "2.4.7",
+  "file": "releases/MaComptaPro-Setup-2.4.7.exe",
+  "sha256": "60a374340c5b3b84269205223f59b063e9dcfe6bf24a36649960b492a59428a3",
+  "size": 80557307,
   "date": "2026-11-27",
-  "notes": "La roue en arc arrive dans les recherches : Fiches jeux (ouvre la page produit), Stock (ouvre l'article) et Nouvelle vente."
+  "notes": "Roue de recherche du stock : un cran par produit, plus de grand cadre vide, cachée quand elle n'apporte rien."
 }
