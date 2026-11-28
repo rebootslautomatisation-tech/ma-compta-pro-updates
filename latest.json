@@ -1,8 +1,8 @@
 {
-  "version": "2.5.6",
-  "file": "releases/MaComptaPro-Setup-2.5.6.exe",
-  "sha256": "10c8256a5ba435d9f514a11befbac4689536adb831dce93804dd5bdc99b7adf4",
-  "size": 80392183,
+  "version": "2.5.7",
+  "file": "releases/MaComptaPro-Setup-2.5.7.exe",
+  "sha256": "13a215ad51d8a5be77cee2b0437446e10fe35fff037bb4e2081b471526f93cd3",
+  "size": 80393586,
   "date": "2026-11-28",
-  "notes": "Écran de lancement Vintcompt de 2 secondes, aussi quand tu rouvres l'appli depuis l'icône près de l'horloge."
+  "notes": "Écran de lancement : les lettres de Vintcompt montent une par une et la barre se remplit progressivement."
 }
