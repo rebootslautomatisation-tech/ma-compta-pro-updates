@@ -1,0 +1,44 @@
+# Fabrique la version Mac de Vintcompt à partir de l'appli Windows publiée (même code, app.asar),
+# dans une coque Electron pour Mac (Intel et Apple Silicon). Lancement : onglet Actions → Build Mac → Run workflow.
+name: Build Mac
+on:
+  workflow_dispatch:
+  push:
+    paths: ["latest.json"]
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - name: Version et code de l'appli (extraits de l'installateur Windows)
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('latest.json'))['version'])")
+          echo "V=$V" >> $GITHUB_ENV
+          brew install p7zip >/dev/null 2>&1 || true
+          7z x -y -oinst "releases/MaComptaPro-Setup-$V.exe" >/dev/null
+          ASAR=$(find inst -name app.asar | head -1); echo "asar: $ASAR"; test -n "$ASAR"
+          cp "$ASAR" app.asar
+      - name: Icône
+        run: |
+          npx --yes @electron/asar extract-file app.asar src/assets/icon.png && mv icon.png icon.png 2>/dev/null; ls -la icon.png
+          mkdir -p ic.iconset
+          for s in 16 32 128 256 512; do sips -z $s $s icon.png --out ic.iconset/icon_${s}x${s}.png >/dev/null; d=$((s*2)); sips -z $d $d icon.png --out ic.iconset/icon_${s}x${s}@2x.png >/dev/null; done
+          iconutil -c icns ic.iconset -o Vintcompt.icns
+      - name: Applis Mac (Intel + Apple Silicon)
+        run: |
+          mkdir -p out
+          for ARCH in arm64 x64; do
+            curl -sSL -o e.zip "https://github.com/electron/electron/releases/download/v33.4.11/electron-v33.4.11-darwin-$ARCH.zip"
+            rm -rf e && mkdir e && ditto -x -k e.zip e
+            APP=e/Vintcompt.app; mv e/Electron.app "$APP"
+            rm -f "$APP/Contents/Resources/default_app.asar"; cp app.asar "$APP/Contents/Resources/app.asar"; cp Vintcompt.icns "$APP/Contents/Resources/electron.icns"
+            P="$APP/Contents/Info.plist"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleName Vintcompt" -c "Set :CFBundleDisplayName Vintcompt" -c "Set :CFBundleIdentifier fr.hugo.vintcompt" -c "Set :CFBundleShortVersionString $V" -c "Set :CFBundleVersion $V" "$P"
+            mv "$APP/Contents/MacOS/Electron" "$APP/Contents/MacOS/Vintcompt"; /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable Vintcompt" "$P"
+            codesign --force --deep -s - "$APP"
+            hdiutil create -volname "Vintcompt $V" -srcfolder "$APP" -ov -format UDZO "out/Vintcompt-$V-mac-$ARCH.dmg"
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: { name: "vintcompt-mac", path: out/*.dmg, retention-days: 30 }
