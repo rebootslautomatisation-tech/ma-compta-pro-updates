@@ -1,8 +1,8 @@
 {
-  "version": "2.6.2",
-  "file": "releases/MaComptaPro-Setup-2.6.2.exe",
-  "sha256": "16a231b9a021e48712292940a8b1243984d744b0183fc68afb44f75b6a3b214d",
-  "size": 80400785,
+  "version": "2.6.3",
+  "file": "releases/MaComptaPro-Setup-2.6.3.exe",
+  "sha256": "5d4ef13134a85a0f2a1442f4f926035bb2bcfedcbdee93977c51171bb8754a69",
+  "size": 80405935,
   "date": "2026-11-28",
-  "notes": "Factures Vinted : créées même quand Qonto est lent à envoyer la liste des factures."
+  "notes": "Suivi Vinted : lit le nom et l'adresse du client dans le nouveau format des mails Vinted."
 }
