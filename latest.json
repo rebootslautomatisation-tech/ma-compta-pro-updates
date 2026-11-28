@@ -1,8 +1,8 @@
 {
-  "version": "2.5.9",
-  "file": "releases/MaComptaPro-Setup-2.5.9.exe",
-  "sha256": "d61d6cda390d9234e0082cc43c2f1af8e89df59cc2bbb64a40f61d1aec57e836",
-  "size": 80405734,
+  "version": "2.6.0",
+  "file": "releases/MaComptaPro-Setup-2.6.0.exe",
+  "sha256": "a382251372a37622e97a8ddf106d69a1fecf80b01c0a2694737b0ff500902d26",
+  "size": 80427741,
   "date": "2026-11-28",
-  "notes": "Suivi Vinted : lit les mails Vinted envoyés sans version texte, rattrape les ventes mal lues, Qonto réessaie quand il est surchargé."
+  "notes": "Suivi Vinted : lit le nom de l'article dans le nouveau format des mails Vinted, pour enregistrer la vente toute seule."
 }
