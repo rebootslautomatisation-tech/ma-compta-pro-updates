@@ -10,14 +10,29 @@ h1{font-size:28px;letter-spacing:-1px;margin:20px 0 2px}.sub{color:var(--t2)}.pi
 h2{font-size:18px;margin:26px 0 10px}.card{background:var(--p);border:1px solid var(--l);border-radius:16px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--t2);font-weight:600;padding:11px 12px;border-bottom:1px solid var(--l);white-space:nowrap}td{padding:9px 12px;border-bottom:1px solid var(--l)}tr:last-child td{border-bottom:0}.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.neg{color:var(--r)}.m{color:var(--t2);font-size:12px}
 input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px;background:var(--p);color:var(--t);width:100%;max-width:320px;margin-bottom:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tabs button,.acts button{font:inherit;font-weight:600;border:1px solid var(--l);background:var(--p);color:var(--t2);border-radius:999px;padding:7px 14px;cursor:pointer}.tabs button.on,.acts button.on{background:var(--bs);color:var(--b);border-color:var(--b)}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.ph{width:36px;height:36px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:10px;background:var(--l)}.ship{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-bottom:8px}.ship.late{border-color:var(--r)}
+.irow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--l)}.irow:last-child{border-bottom:0}.ib{font:inherit;font-size:18px;font-weight:700;width:46px;height:42px;border-radius:12px;border:1px solid var(--l);background:var(--p);color:var(--t2);cursor:pointer}.ib.on{background:var(--b);border-color:var(--b);color:#fff}.ib.ko.on{background:var(--r);border-color:var(--r)}.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;background:var(--b);color:#fff;cursor:pointer}.ph{width:36px;height:36px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:10px;background:var(--l)}.ship{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-bottom:8px}.ship.late{border-color:var(--r)}
 .err{background:#FFF4E5;color:#7A4B00;border:1px solid #F5C26B;border-radius:12px;padding:12px 14px;margin-top:20px}.foot{margin-top:40px;color:var(--t2);font-size:12px;text-align:center}
 </style></head><body><div class="w"><div class="logo" id="lg">Vintcompt</div><div class="bar"><i></i></div><h1 id="h1">Suivi de l'activité</h1><div class="sub" id="upd">Chargement…</div><span class="pill">Lecture seule</span><div id="app"></div>
 <div class="foot">Vintcompt · Powered by Reboot SL · cette page ne peut rien modifier</div></div>
 <script>
 let C=null;
-if(!C){const h=new URLSearchParams(location.hash.slice(1));C={url:h.get("u")||"",key:h.get("k")||"",id:h.get("i")||""};}
-let S=null,act=0,tab="ventes",q="";
+if(!C){const h=new URLSearchParams(location.hash.slice(1));C={url:h.get("u")||"",key:h.get("k")||"",id:h.get("i")||"",w:h.get("w")||""};}
+let S=null,act=0,tab="ventes",q="",OPS=[],syncErr="";
+try{OPS=JSON.parse(localStorage.getItem("vc-ops-"+C.id)||"[]")}catch(x){OPS=[]}
+function fresh(){const t=Date.parse((S&&S.at)||0)||0;return OPS.filter(o=>o.seq>t)}
+function stOf(P,it){let v=it.st||"";fresh().forEach(o=>{if(o.act===P.act&&o.id===it.id)v=o.v});return v}
+async function sync(){try{const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_push",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify({p_id:C.id+"_in",p_secret:C.w,p_data:{ops:OPS.slice(-500)}})});if(!r.ok)throw new Error("HTTP "+r.status);syncErr=""}catch(x){syncErr="Envoi impossible pour l’instant : vérifie ta connexion, on réessaie tout seul."}render()}
+function addOp(o){const last=OPS.length?OPS[OPS.length-1].seq:0;o.seq=Math.max(Date.now(),last+1);OPS.push(o);OPS=OPS.slice(-500);try{localStorage.setItem("vc-ops-"+C.id,JSON.stringify(OPS))}catch(x){}render();sync()}
+function invHtml(P){const I=P.inv;
+if(I.none)return '<div class="card" style="padding:18px"><p style="margin-top:0">Pas d’inventaire en cours'+(I.last?" (dernier le "+dt(I.last)+")":"")+'.</p><button class="btn" data-start="1">Commencer l’inventaire</button>'+(fresh().some(o=>o.start&&o.act===P.act)?'<p class="m">Demande envoyée : la liste apparaît dès que le PC l’a reçue (environ 1 min).</p>':"")+'</div>';
+const items=I.items.map(it=>Object.assign({},it,{v:stOf(P,it)}));const ok=items.filter(x=>x.v==="ok").length,ko=items.filter(x=>x.v==="ko").length,todo=items.length-ok-ko;const pend=fresh().length;
+let h='<div class="tiles" style="margin-top:0">'+tile("À vérifier",String(todo),"sur "+items.length,1)+tile("Présents",String(ok))+tile("Absents",String(ko))+'</div>';
+if(syncErr)h+='<div class="err">'+e(syncErr)+'</div>';else if(pend)h+='<p class="m">'+pend+' pointage(s) envoyé(s) au PC · mise à jour sous 1 min.</p>';
+h+='<div style="display:flex;gap:8px;margin:6px 0 12px"><input id="fnd" placeholder="Article trouvé, pas dans la liste…" style="margin:0"><button class="btn" data-found="1">Ajouter</button></div>';
+const fl=(I.found||[]).concat(fresh().filter(o=>o.found&&o.act===P.act).map(o=>o.found));if(fl.length)h+='<p class="m">Notés : '+fl.map(e).join(", ")+' (à saisir comme achat sur le PC)</p>';
+const list=items.filter(x=>m([x.name,x.serial].join(" "))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||a.name.localeCompare(b.name));
+h+='<div class="card">'+list.map(x=>'<div class="irow"><div style="min-width:0;flex:1"><b>'+e(x.name)+'</b><div class="m">'+e([x.serial?"n° "+x.serial:"",x.days+" j en stock"].filter(Boolean).join(" · "))+'</div></div><button class="ib'+(x.v==="ok"?" on":"")+'" data-id="'+x.id+'" data-v="ok">✓</button><button class="ib ko'+(x.v==="ko"?" on":"")+'" data-id="'+x.id+'" data-v="ko">✗</button></div>').join("")+'</div>';
+return h}
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
 const dt=s=>s?new Date(s+(String(s).length===10?"T12:00:00":"")).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
@@ -33,15 +48,21 @@ if(P.share)h+='<h2>Répartition de l\'argent des ventes</h2><div class="tiles" s
 if(P.ship&&P.ship.length)h+='<h2>À expédier ('+P.ship.length+')</h2>'+P.ship.map(x=>'<div class="ship'+(x.age>=3?" late":"")+'"><b>'+e(x.name)+'</b><div class="m">'+e([x.carrier,x.home?"domicile":"point relais",x.address,"vendu le "+dt(x.date)].filter(Boolean).join(" · "))+'</div></div>').join("");
 const acc={};(P.sales||[]).forEach(s=>{if(s.account)acc[s.account]=(acc[s.account]||0)+s.amount});const al=Object.entries(acc).sort((a,b)=>b[1]-a[1]);
 if(al.length>1||(al.length&&P.share))h+='<h2>Chiffre d\'affaires par compte</h2><div class="card"><table>'+al.map(([k,v])=>'<tr><td>'+e(k)+'</td><td class="r"><b>'+eur(v)+'</b></td></tr>').join("")+'</table></div>';
-const TB=[["ventes","Ventes"],["stock","Stock"]].concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
-h+='<div class="tabs">'+TB.map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?"on":"")+'">'+l+'</button>').join("")+'</div><h2></h2><input id="q" placeholder="Rechercher…" value="'+e(q)+'"><div class="card"><table>';
+const canInv=P.kind==="switch"&&P.inv&&C.w;const TB=(canInv?[["inventaire","Inventaire"]]:[]).concat([["ventes","Ventes"],["stock","Stock"]]).concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
+h+='<div class="tabs">'+TB.map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?"on":"")+'">'+l+'</button>').join("")+'</div><h2></h2><input id="q" placeholder="Rechercher…" value="'+e(q)+'">';
+if(tab==="inventaire"){h+=invHtml(P);document.getElementById("app").innerHTML=h;bind(P);return}
+h+='<div class="card"><table>';
 const sales=P.sales||[],hasSku=sales.some(s=>s.sku),hasOw=sales.some(s=>s.owner),hasAcc=sales.some(s=>s.account);
 if(tab==="ventes"){h+='<tr><th>Date</th>'+(hasSku?'<th>SKU</th>':'')+'<th>Article</th>'+(hasAcc?'<th>Compte</th>':'')+(hasOw?'<th>À qui</th>':'')+'<th class="r">Prix</th><th class="r">Marge</th></tr>'+sales.filter(s=>m([s.sku,s.name,s.account,s.owner].join(" "))).slice(0,500).map(s=>'<tr><td>'+dt(s.date)+'</td>'+(hasSku?'<td><b>'+e(s.sku)+'</b></td>':'')+'<td>'+e(s.name)+(s.finalized?"":' <span class="m">· en attente Vinted</span>')+'</td>'+(hasAcc?'<td>'+e(s.account)+'</td>':'')+(hasOw?'<td>'+e(s.owner)+'</td>':'')+'<td class="r">'+eur(s.amount)+'</td><td class="r'+(s.amount-s.cost<0?" neg":"")+'">'+eur(s.amount-s.cost)+'</td></tr>').join("")}
 const st=P.stock||[],sSku=st.some(p=>p.sku),sOw=st.some(p=>p.owner);
 if(tab==="stock"){h+='<tr>'+(sSku?'<th>SKU</th>':'')+'<th>Article</th>'+(sOw?'<th>À qui</th>':'')+'<th class="r">Quantité</th><th class="r">Coût unit.</th><th class="r">Valeur</th></tr>'+st.filter(p=>m([p.sku,p.name,p.size,p.color,p.owner].join(" "))).map(p=>'<tr>'+(sSku?'<td><b>'+e(p.sku)+'</b></td>':'')+'<td>'+(okImg(p.photo)?'<img class="ph" src="'+p.photo+'">':'')+e(p.name)+' <span class="m">'+e([p.size,p.color,p.sub].filter(Boolean).join(" · "))+'</span></td>'+(sOw?'<td>'+e(p.owner)+'</td>':'')+'<td class="r'+(p.qty<=0?" neg":"")+'">'+p.qty+'</td><td class="r">'+eur(p.cost)+'</td><td class="r">'+eur(Math.max(0,p.qty)*p.cost)+'</td></tr>').join("")}
 if(tab==="achats"){h+='<tr><th>Date</th><th>Fournisseur</th><th>Détail</th><th class="r">Total</th></tr>'+P.purchases.filter(p=>m([p.supplier,p.lines].join(" "))).map(p=>'<tr><td>'+dt(p.date)+'</td><td>'+e(p.supplier||"Commande")+'</td><td>'+e(p.lines)+'</td><td class="r">'+eur(p.total)+'</td></tr>').join("")}
 if(tab==="charges"){h+='<tr><th>Date</th><th>Charge</th><th class="r">Montant</th></tr>'+(P.charges||[]).filter(c=>m(c.label)).map(c=>'<tr><td>'+dt(c.date)+'</td><td>'+e(c.label)+'</td><td class="r">'+eur(c.amount)+'</td></tr>').join("")}
-h+='</table></div>';document.getElementById("app").innerHTML=h;
+h+='</table></div>';document.getElementById("app").innerHTML=h;bind(P)}
+function bind(P){
+document.querySelectorAll(".ib").forEach(b=>b.onclick=()=>{const it=P.inv.items.find(x=>x.id===b.dataset.id);const cur=stOf(P,it);addOp({act:P.act,id:b.dataset.id,v:cur===b.dataset.v?"":b.dataset.v})});
+document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>addOp({act:P.act,start:true}));
+document.querySelectorAll("[data-found]").forEach(b=>b.onclick=()=>{const f=document.getElementById("fnd");const t=(f.value||"").trim().slice(0,120);if(t)addOp({act:P.act,found:t})});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});document.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{act=+b.dataset.a;tab="ventes";q="";render()});
 const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)}}
 async function load(){try{if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(C.url)||!C.id)throw new Error("Lien incomplet : demande un nouveau lien.");
