@@ -1,0 +1,52 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Vintcompt · lecture seule</title>
+<style>
+:root{--b:#2F5BFF;--bs:#EEF2FF;--t:#0F1115;--t2:#5B6270;--l:#E6E8EE;--bg:#F4F5F7;--p:#fff;--r:#D92D20}
+@media (prefers-color-scheme:dark){:root{--bs:rgba(47,91,255,.16);--t:#F2F3F5;--t2:#9AA1AD;--l:#262A33;--bg:#0B0B0F;--p:#16181D}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t)}
+.w{max-width:1100px;margin:0 auto;padding:24px 16px 60px}.logo{font-weight:800;font-size:22px;letter-spacing:-1px}.bar{width:110px;height:5px;border-radius:3px;background:var(--l);margin-top:6px;overflow:hidden}.bar i{display:block;width:66%;height:100%;background:var(--b)}
+h1{font-size:28px;letter-spacing:-1px;margin:20px 0 2px}.sub{color:var(--t2)}.pill{display:inline-block;background:var(--bs);color:var(--b);font-weight:600;font-size:12px;border-radius:999px;padding:4px 10px;margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.tile{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px}.tile.f{background:var(--b);color:#fff;border-color:var(--b)}
+.k{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--t2);font-weight:600}.f .k,.f .s{color:rgba(255,255,255,.8)}.v{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-top:6px}.s{font-size:12px;color:var(--t2);margin-top:4px}
+h2{font-size:18px;margin:26px 0 10px}.card{background:var(--p);border:1px solid var(--l);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--t2);font-weight:600;padding:11px 12px;border-bottom:1px solid var(--l);white-space:nowrap}td{padding:9px 12px;border-bottom:1px solid var(--l)}tr:last-child td{border-bottom:0}.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.neg{color:var(--r)}.m{color:var(--t2);font-size:12px}
+input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px;background:var(--p);color:var(--t);width:100%;max-width:320px;margin-bottom:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tabs button,.acts button{font:inherit;font-weight:600;border:1px solid var(--l);background:var(--p);color:var(--t2);border-radius:999px;padding:7px 14px;cursor:pointer}.tabs button.on,.acts button.on{background:var(--bs);color:var(--b);border-color:var(--b)}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ph{width:36px;height:36px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:10px;background:var(--l)}.ship{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:12px 14px;margin-bottom:8px}.ship.late{border-color:var(--r)}
+.err{background:#FFF4E5;color:#7A4B00;border:1px solid #F5C26B;border-radius:12px;padding:12px 14px;margin-top:20px}.foot{margin-top:40px;color:var(--t2);font-size:12px;text-align:center}
+</style></head><body><div class="w"><div class="logo" id="lg">Vintcompt</div><div class="bar"><i></i></div><h1 id="h1">Suivi de l'activité</h1><div class="sub" id="upd">Chargement…</div><span class="pill">Lecture seule</span><div id="app"></div>
+<div class="foot">Vintcompt · Powered by Reboot SL · cette page ne peut rien modifier</div></div>
+<script>
+let C=null;
+if(!C){const h=new URLSearchParams(location.hash.slice(1));C={url:h.get("u")||"",key:h.get("k")||"",id:h.get("i")||""};}
+let S=null,act=0,tab="ventes",q="";
+const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
+const dt=s=>s?new Date(s+(String(s).length===10?"T12:00:00":"")).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
+const tile=(k,v,s,f)=>'<div class="tile'+(f?" f":"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s?'<div class="s">'+s+'</div>':"")+'</div>';
+const okImg=p=>p&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
+function m(t){return !q||String(t).toLowerCase().includes(q.toLowerCase())}
+function panels(){return S.kind==="owner"?S.panels:[S]}
+function render(){if(!S)return;const ps=panels(),P=ps[Math.min(act,ps.length-1)],t=P.totals||{},n=P.names||{};
+document.getElementById("lg").textContent=S.kind==="owner"?"Vintcompt":(P.activity||"Vintcompt");document.getElementById("h1").textContent=S.kind==="owner"?"Mes activités":"Suivi de l'activité";
+let h=ps.length>1?'<div class="acts">'+ps.map((x,i)=>'<button data-a="'+i+'" class="'+(i===act?"on":"")+'">'+e(x.activity)+'</button>').join("")+'</div>':"";
+h+='<div class="tiles">'+tile("Bénéfice",eur(t.benef),"marge − charges",1)+tile("Chiffre d'affaires",eur(t.ca),(t.ventes||0)+" ventes")+tile("Marge",eur(t.marge))+tile("Charges",eur(t.charges))+tile("Valeur du stock",eur(t.stockValue),(t.pieces||0)+" pièce"+((t.pieces||0)>1?"s":""))+'</div>';
+if(P.share)h+='<h2>Répartition de l\'argent des ventes</h2><div class="tiles" style="margin-top:0">'+tile("Part de "+e(n.me),eur(P.share.me),"+ "+eur(P.share.meWait)+" en attente Vinted",1)+tile("Part de "+e(n.friend),eur(P.share.friend),"+ "+eur(P.share.friendWait)+" en attente Vinted")+'</div>';
+if(P.ship&&P.ship.length)h+='<h2>À expédier ('+P.ship.length+')</h2>'+P.ship.map(x=>'<div class="ship'+(x.age>=3?" late":"")+'"><b>'+e(x.name)+'</b><div class="m">'+e([x.carrier,x.home?"domicile":"point relais",x.address,"vendu le "+dt(x.date)].filter(Boolean).join(" · "))+'</div></div>').join("");
+const acc={};(P.sales||[]).forEach(s=>{if(s.account)acc[s.account]=(acc[s.account]||0)+s.amount});const al=Object.entries(acc).sort((a,b)=>b[1]-a[1]);
+if(al.length>1||(al.length&&P.share))h+='<h2>Chiffre d\'affaires par compte</h2><div class="card"><table>'+al.map(([k,v])=>'<tr><td>'+e(k)+'</td><td class="r"><b>'+eur(v)+'</b></td></tr>').join("")+'</table></div>';
+const TB=[["ventes","Ventes"],["stock","Stock"]].concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
+h+='<div class="tabs">'+TB.map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?"on":"")+'">'+l+'</button>').join("")+'</div><h2></h2><input id="q" placeholder="Rechercher…" value="'+e(q)+'"><div class="card"><table>';
+const sales=P.sales||[],hasSku=sales.some(s=>s.sku),hasOw=sales.some(s=>s.owner),hasAcc=sales.some(s=>s.account);
+if(tab==="ventes"){h+='<tr><th>Date</th>'+(hasSku?'<th>SKU</th>':'')+'<th>Article</th>'+(hasAcc?'<th>Compte</th>':'')+(hasOw?'<th>À qui</th>':'')+'<th class="r">Prix</th><th class="r">Marge</th></tr>'+sales.filter(s=>m([s.sku,s.name,s.account,s.owner].join(" "))).slice(0,500).map(s=>'<tr><td>'+dt(s.date)+'</td>'+(hasSku?'<td><b>'+e(s.sku)+'</b></td>':'')+'<td>'+e(s.name)+(s.finalized?"":' <span class="m">· en attente Vinted</span>')+'</td>'+(hasAcc?'<td>'+e(s.account)+'</td>':'')+(hasOw?'<td>'+e(s.owner)+'</td>':'')+'<td class="r">'+eur(s.amount)+'</td><td class="r'+(s.amount-s.cost<0?" neg":"")+'">'+eur(s.amount-s.cost)+'</td></tr>').join("")}
+const st=P.stock||[],sSku=st.some(p=>p.sku),sOw=st.some(p=>p.owner);
+if(tab==="stock"){h+='<tr>'+(sSku?'<th>SKU</th>':'')+'<th>Article</th>'+(sOw?'<th>À qui</th>':'')+'<th class="r">Quantité</th><th class="r">Coût unit.</th><th class="r">Valeur</th></tr>'+st.filter(p=>m([p.sku,p.name,p.size,p.color,p.owner].join(" "))).map(p=>'<tr>'+(sSku?'<td><b>'+e(p.sku)+'</b></td>':'')+'<td>'+(okImg(p.photo)?'<img class="ph" src="'+p.photo+'">':'')+e(p.name)+' <span class="m">'+e([p.size,p.color,p.sub].filter(Boolean).join(" · "))+'</span></td>'+(sOw?'<td>'+e(p.owner)+'</td>':'')+'<td class="r'+(p.qty<=0?" neg":"")+'">'+p.qty+'</td><td class="r">'+eur(p.cost)+'</td><td class="r">'+eur(Math.max(0,p.qty)*p.cost)+'</td></tr>').join("")}
+if(tab==="achats"){h+='<tr><th>Date</th><th>Fournisseur</th><th>Détail</th><th class="r">Total</th></tr>'+P.purchases.filter(p=>m([p.supplier,p.lines].join(" "))).map(p=>'<tr><td>'+dt(p.date)+'</td><td>'+e(p.supplier||"Commande")+'</td><td>'+e(p.lines)+'</td><td class="r">'+eur(p.total)+'</td></tr>').join("")}
+if(tab==="charges"){h+='<tr><th>Date</th><th>Charge</th><th class="r">Montant</th></tr>'+(P.charges||[]).filter(c=>m(c.label)).map(c=>'<tr><td>'+dt(c.date)+'</td><td>'+e(c.label)+'</td><td class="r">'+eur(c.amount)+'</td></tr>').join("")}
+h+='</table></div>';document.getElementById("app").innerHTML=h;
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});document.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{act=+b.dataset.a;tab="ventes";q="";render()});
+const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)}}
+async function load(){try{if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(C.url)||!C.id)throw new Error("Lien incomplet : demande un nouveau lien.");
+const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_pull",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify({p_id:C.id})});const j=await r.json();
+if(!r.ok||!Array.isArray(j)||!j.length)throw new Error("Données introuvables : le partage a peut-être été désactivé.");S=j[0].data;if(S&&S.disabled)throw new Error("Le partage a été désactivé.");document.getElementById("upd").textContent="Mis à jour le "+new Date(j[0].updated_at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"});render()}
+catch(x){document.getElementById("upd").textContent="";document.getElementById("app").innerHTML='<div class="err">⚠ '+e(x.message||x)+'</div>'}}
+load();setInterval(load,60000);
+</script></body></html>
