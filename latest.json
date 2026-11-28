@@ -1,8 +1,8 @@
 {
-  "version": "2.5.5",
-  "file": "releases/MaComptaPro-Setup-2.5.5.exe",
-  "sha256": "a0f587cda829487d15c784d30c5005e503e98316fba0be5a892ee7ddb77eae5e",
-  "size": 80420513,
+  "version": "2.5.6",
+  "file": "releases/MaComptaPro-Setup-2.5.6.exe",
+  "sha256": "10c8256a5ba435d9f514a11befbac4689536adb831dce93804dd5bdc99b7adf4",
+  "size": 80392183,
   "date": "2026-11-28",
-  "notes": "L'appli s'appelle désormais Vintcompt (Powered by Reboot SL). Mise à jour plus fiable : revérifie la dernière version avant de télécharger."
+  "notes": "Écran de lancement Vintcompt de 2 secondes, aussi quand tu rouvres l'appli depuis l'icône près de l'horloge."
 }
