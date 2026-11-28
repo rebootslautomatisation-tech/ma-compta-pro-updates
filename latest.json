@@ -1,8 +1,8 @@
 {
-  "version": "2.6.4",
-  "file": "releases/MaComptaPro-Setup-2.6.4.exe",
-  "sha256": "175ebeda8b274fdcfaf9983e427cb2d5649a04d7e9fe61643b598a7346a871a2",
-  "size": 80417376,
+  "version": "2.7.0",
+  "file": "releases/MaComptaPro-Setup-2.7.0.exe",
+  "sha256": "eca85457d008a91d58bd16c1880083c156b6f0cd8195ceb02c097ca72cd41d49",
+  "size": 80411259,
   "date": "2026-11-28",
-  "notes": "Suivi Vinted : nom et adresse du client, diagnostic des bordereaux sans adresse."
+  "notes": "Nouvelle activité Vêtements (SKU) : références, stock, ventes Vinted reconnues par SKU, plusieurs comptes regroupés. Nouvelle icône Vintcompt. Mail client : phrase claire pour le point relais."
 }
