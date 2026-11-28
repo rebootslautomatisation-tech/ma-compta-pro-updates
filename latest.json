@@ -1,8 +1,8 @@
 {
-  "version": "2.5.1",
-  "file": "releases/MaComptaPro-Setup-2.5.1.exe",
-  "sha256": "5565afdb862dc2c675fb6ee1556c38f0d92d3cbd4227307cc5fdceeb8a748a71",
-  "size": 80390578,
+  "version": "2.5.2",
+  "file": "releases/MaComptaPro-Setup-2.5.2.exe",
+  "sha256": "1ca7abf1e4a5318036a7cb28d43df43d31988f56d82d04774fd5549d0755ba82",
+  "size": 80406091,
   "date": "2026-11-28",
-  "notes": "Charges : logo du marchand sur chaque ligne (Vinted, AliExpress, Embaleo, Qonto…)."
+  "notes": "Charges : les logos des marchands s'affichent (ils restaient en case vide)."
 }
