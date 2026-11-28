@@ -1,10 +1,9 @@
 {
-  "version": "2.9.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.0/MaComptaPro-Setup-2.9.0.exe",
-  "sha256": "ee856dfcc40aaf4d09e02920512ad18419b17e1d7cbeb308d4850734c56dfe59",
-  "size": 80425275,
+  "version": "2.9.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.1/MaComptaPro-Setup-2.9.1.exe",
+  "sha256": "8efbc82c062e32db2ba4ab81904d28597894405e85b08d3d410a312cf7b41980",
+  "size": 80423334,
   "date": "2026-11-28",
-  "notes": "Suivi des colis par les mails des transporteurs, colis à retirer, alerte demande d'annulation (retour en stock + avoir Qonto), bordereaux : réimpression depuis chaque vente, inventaire sur téléphone, marge par lot, stock qui dort, rappel d'inventaire, Gemini réparé.",
-  "file": "releases/MaComptaPro-Setup-2.9.0.exe",
-  "sig": "UbcbtZ7FeuMLZ9dCEY9MOMKaTUYv5K77RRC6jRTNPDIe4bYSQGG9n35tZsnd4mNqesO0RPE6RLoVp5WG+YVMDg=="
+  "notes": "Assistant Gemini réparé (nouveaux modèles Gemini 3.x).",
+  "sig": "xJgWoW5Sr0s8RQpw2cmM5JzIBozyn4uxJI4sr7iF+BMxM+ZFTMoY3QDJaUhXVH9rZHdmDgn9OaV1KMg95WxnCw=="
 }
