@@ -1,8 +1,8 @@
 {
-  "version": "2.5.3",
-  "file": "releases/MaComptaPro-Setup-2.5.3.exe",
-  "sha256": "b264b1d8b21a4fa175a0a06f4401eea337bdeb34802cc2df4fb0dfb14abe0de4",
-  "size": 80395686,
+  "version": "2.5.4",
+  "file": "releases/MaComptaPro-Setup-2.5.4.exe",
+  "sha256": "c2dbb42ba8e0767643153c44d46ca4d241f72d9d0fb8351d55605249335e9065",
+  "size": 80407637,
   "date": "2026-11-28",
-  "notes": "Barre latérale et filtres : le repère bleu glisse d'un choix à l'autre."
+  "notes": "Écran de lancement : le logo apparaît et sa barre se remplit, puis l'appli s'affiche en fondu. Barre latérale et filtres qui glissent."
 }
