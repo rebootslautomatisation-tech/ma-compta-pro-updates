@@ -1,8 +1,8 @@
 {
-  "version": "2.6.1",
-  "file": "releases/MaComptaPro-Setup-2.6.1.exe",
-  "sha256": "7f69db6c647a11eec4b44ab35ab546f9080aadbc1793a0b907b71ad71c288ed3",
-  "size": 80405305,
+  "version": "2.6.2",
+  "file": "releases/MaComptaPro-Setup-2.6.2.exe",
+  "sha256": "16a231b9a021e48712292940a8b1243984d744b0183fc68afb44f75b6a3b214d",
+  "size": 80400785,
   "date": "2026-11-28",
-  "notes": "Qonto : quand il est surchargé, l'appli attend et réessaie au lieu de s'arrêter (factures des ventes Vinted)."
+  "notes": "Factures Vinted : créées même quand Qonto est lent à envoyer la liste des factures."
 }
