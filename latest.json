@@ -1,8 +1,8 @@
 {
-  "version": "2.6.0",
-  "file": "releases/MaComptaPro-Setup-2.6.0.exe",
-  "sha256": "a382251372a37622e97a8ddf106d69a1fecf80b01c0a2694737b0ff500902d26",
-  "size": 80427741,
+  "version": "2.6.1",
+  "file": "releases/MaComptaPro-Setup-2.6.1.exe",
+  "sha256": "7f69db6c647a11eec4b44ab35ab546f9080aadbc1793a0b907b71ad71c288ed3",
+  "size": 80405305,
   "date": "2026-11-28",
-  "notes": "Suivi Vinted : lit le nom de l'article dans le nouveau format des mails Vinted, pour enregistrer la vente toute seule."
+  "notes": "Qonto : quand il est surchargé, l'appli attend et réessaie au lieu de s'arrêter (factures des ventes Vinted)."
 }
