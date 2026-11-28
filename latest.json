@@ -1,8 +1,8 @@
 {
-  "version": "2.5.2",
-  "file": "releases/MaComptaPro-Setup-2.5.2.exe",
-  "sha256": "1ca7abf1e4a5318036a7cb28d43df43d31988f56d82d04774fd5549d0755ba82",
-  "size": 80406091,
+  "version": "2.5.3",
+  "file": "releases/MaComptaPro-Setup-2.5.3.exe",
+  "sha256": "b264b1d8b21a4fa175a0a06f4401eea337bdeb34802cc2df4fb0dfb14abe0de4",
+  "size": 80395686,
   "date": "2026-11-28",
-  "notes": "Charges : les logos des marchands s'affichent (ils restaient en case vide)."
+  "notes": "Barre latérale et filtres : le repère bleu glisse d'un choix à l'autre."
 }
