@@ -1,8 +1,8 @@
 {
-  "version": "2.7.1",
-  "file": "releases/MaComptaPro-Setup-2.7.1.exe",
-  "sha256": "7554f28e74f4b1fbb48609c8c364f3a54e3081ef1a6d08c800d10f128af5c586",
-  "size": 80409805,
+  "version": "2.7.2",
+  "file": "releases/MaComptaPro-Setup-2.7.2.exe",
+  "sha256": "37eb4ccf795719abe8f801f019b56c822419225c7c1d75f48c0f16866bb3520a",
+  "size": 80410882,
   "date": "2026-11-28",
-  "notes": "Vêtements (SKU) : banque bunq, répartition entre associés, commandes avec frais, stock, emballage par SKU, comptes Vinted (pseudo, statut, chiffre d'affaires)."
+  "notes": "Vêtements (SKU) : nouvelle page « Partage associé » — une page web en lecture seule pour ton associé, mise à jour automatiquement."
 }
