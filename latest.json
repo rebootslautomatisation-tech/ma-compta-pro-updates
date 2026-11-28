@@ -1,8 +1,8 @@
 {
-  "version": "2.5.0",
-  "file": "releases/MaComptaPro-Setup-2.5.0.exe",
-  "sha256": "ac6087a71c4405ae1eec579c97284c34142ebb10f86d03ccef6f1ffa8cfbe2b6",
-  "size": 80383664,
+  "version": "2.5.1",
+  "file": "releases/MaComptaPro-Setup-2.5.1.exe",
+  "sha256": "5565afdb862dc2c675fb6ee1556c38f0d92d3cbd4227307cc5fdceeb8a748a71",
+  "size": 80390578,
   "date": "2026-11-28",
-  "notes": "Prix & valeur : jaquettes des jeux et roue de recherche. Roues de recherche agrandies dans Stock, Fiches jeux et Prix & valeur."
+  "notes": "Charges : logo du marchand sur chaque ligne (Vinted, AliExpress, Embaleo, Qonto…)."
 }
