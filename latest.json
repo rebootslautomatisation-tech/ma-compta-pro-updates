@@ -1,8 +1,8 @@
 {
-  "version": "2.5.7",
-  "file": "releases/MaComptaPro-Setup-2.5.7.exe",
-  "sha256": "13a215ad51d8a5be77cee2b0437446e10fe35fff037bb4e2081b471526f93cd3",
-  "size": 80393586,
+  "version": "2.5.8",
+  "file": "releases/MaComptaPro-Setup-2.5.8.exe",
+  "sha256": "2d349bb2c79cd81a9bfe37ae039f470d68b16ca69b10e41756fa57cc7094592e",
+  "size": 80412824,
   "date": "2026-11-28",
-  "notes": "Écran de lancement : les lettres de Vintcompt montent une par une et la barre se remplit progressivement."
+  "notes": "Suivi Vinted : la vérification ne peut plus rester bloquée, rattrapage des ventes manquées depuis le 25 novembre, détail de chaque vérification dans le journal."
 }
