@@ -1,9 +1,9 @@
 {
-  "version": "2.9.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.2/MaComptaPro-Setup-2.9.2.exe",
-  "sha256": "138c52ebd4ec367c5f883d9e1c7ad8b8276d7a90dd60801eef68a1575a29b7fc",
-  "size": 80427132,
+  "version": "2.10.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.10.0/MaComptaPro-Setup-2.10.0.exe",
+  "sha256": "28c472af8c4b5a42efd6ef1e7a23eaba106333af669e578c6a116aae3e45a61c",
+  "size": 80434588,
   "date": "2026-11-28",
-  "notes": "Assistant Gemini : bascule automatique sur un modèle plus rapide quand Google est lent.",
-  "sig": "3ytlAjTAtjQ41lfOWHjj31GJSp3wWyaKXjqzEojXpz9LThQ7WRdii3ILXeCO/1+Hdnm3+XhJUsiSqMW/6IIvDg=="
+  "notes": "Connecteur Claude : Claude peut consulter et modifier Vintcompt directement (Paramètres → Connecteur Claude), avec point de restauration avant chaque modification.",
+  "sig": "VOq7Gt8Qvw1pPzfDwVOgjQ5tgZohVX6R/Ij3diCalhsPjLYOa11FWRN0OtnZEQmS6WqJ5M8Knz8VlT3Nuaw1Cw=="
 }
