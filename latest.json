@@ -1,8 +1,8 @@
 {
-  "version": "2.5.8",
-  "file": "releases/MaComptaPro-Setup-2.5.8.exe",
-  "sha256": "2d349bb2c79cd81a9bfe37ae039f470d68b16ca69b10e41756fa57cc7094592e",
-  "size": 80412824,
+  "version": "2.5.9",
+  "file": "releases/MaComptaPro-Setup-2.5.9.exe",
+  "sha256": "d61d6cda390d9234e0082cc43c2f1af8e89df59cc2bbb64a40f61d1aec57e836",
+  "size": 80405734,
   "date": "2026-11-28",
-  "notes": "Suivi Vinted : la vérification ne peut plus rester bloquée, rattrapage des ventes manquées depuis le 25 novembre, détail de chaque vérification dans le journal."
+  "notes": "Suivi Vinted : lit les mails Vinted envoyés sans version texte, rattrape les ventes mal lues, Qonto réessaie quand il est surchargé."
 }
