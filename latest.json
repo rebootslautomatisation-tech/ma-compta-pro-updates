@@ -1,9 +1,9 @@
 {
-  "version": "2.10.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.10.0/MaComptaPro-Setup-2.10.0.exe",
-  "sha256": "28c472af8c4b5a42efd6ef1e7a23eaba106333af669e578c6a116aae3e45a61c",
-  "size": 80434588,
+  "version": "2.10.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.10.1/MaComptaPro-Setup-2.10.1.exe",
+  "sha256": "cdefcbebe013254576f2b948c4613e72cf57b87ea02bc4eb560dd61274918a0e",
+  "size": 80432562,
   "date": "2026-11-28",
-  "notes": "Connecteur Claude : Claude peut consulter et modifier Vintcompt directement (Paramètres → Connecteur Claude), avec point de restauration avant chaque modification.",
-  "sig": "VOq7Gt8Qvw1pPzfDwVOgjQ5tgZohVX6R/Ij3diCalhsPjLYOa11FWRN0OtnZEQmS6WqJ5M8Knz8VlT3Nuaw1Cw=="
+  "notes": "Achats vêtements : bouton « Qté reçue » pour corriger la quantité reçue et recalculer le coût unitaire.",
+  "sig": "E+pfRsuB2p0CgEznjwH7iEV5EmtgEl9elbq4vQVGS8XUXDhECxyVbiSeM6yVQLCzWySipNA5Wr0Ucn+VzDbnBA=="
 }
