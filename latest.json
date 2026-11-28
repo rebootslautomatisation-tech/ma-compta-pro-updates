@@ -1,9 +1,10 @@
 {
   "version": "2.8.0",
-  "file": "releases/MaComptaPro-Setup-2.8.0.exe",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.8.0/MaComptaPro-Setup-2.8.0.exe",
   "sha256": "34d05e00174fd8587495fd9a7087f68bf98cdfda4e1de064249bec1712c5fdce",
   "size": 80404776,
   "date": "2026-11-28",
   "notes": "Sécurité (faux mails Vinted bloqués, données chiffrées sur le PC, mises à jour signées), sauvegarde en ligne chiffrée, page téléphone, À expédier, comparaison mensuelle, photos SKU, stock bas, prix conseillé, exports CSV.",
-  "sig": "FPbfR004p6UTXa2tJ4IPfcHe7wxWqWbVtofZ4LlGyxTa+NbeVaOUtzqEzkgq971kwrtDRklmqBtrXlPbHJkJDg=="
+  "file": "releases/MaComptaPro-Setup-2.8.0.exe",
+  "sig": "P9+eFYUcf6Is/gn9VhBi3XJ9T37FfK7AygCSWdNBUxHrFHpblpwX1M13Vtk/fwejAmvd+nUwCuG3F7icSU74BA=="
 }
