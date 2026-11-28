@@ -1,10 +1,10 @@
 {
-  "version": "2.8.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.8.1/MaComptaPro-Setup-2.8.1.exe",
-  "sha256": "899d7ddbd9a321923e747fc1780d14565e2bac0a5eb3a5322af52e8e5ac68f51",
-  "size": 80435668,
+  "version": "2.9.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.0/MaComptaPro-Setup-2.9.0.exe",
+  "sha256": "ee856dfcc40aaf4d09e02920512ad18419b17e1d7cbeb308d4850734c56dfe59",
+  "size": 80425275,
   "date": "2026-11-28",
-  "notes": "Version Mac : le bouton de mise à jour ouvre la page de téléchargement. Publication automatique Windows + Mac.",
-  "file": "releases/MaComptaPro-Setup-2.8.1.exe",
-  "sig": "hmdImbNUTNFv0j6sxCIP0peTLMWAEw7ywvfPPwlYhH7iCPDxDNlVz8VpjX1KIJoapRUM1lKNHLIo4rEnamXpBg=="
+  "notes": "Suivi des colis par les mails des transporteurs, colis à retirer, alerte demande d'annulation (retour en stock + avoir Qonto), bordereaux : réimpression depuis chaque vente, inventaire sur téléphone, marge par lot, stock qui dort, rappel d'inventaire, Gemini réparé.",
+  "file": "releases/MaComptaPro-Setup-2.9.0.exe",
+  "sig": "UbcbtZ7FeuMLZ9dCEY9MOMKaTUYv5K77RRC6jRTNPDIe4bYSQGG9n35tZsnd4mNqesO0RPE6RLoVp5WG+YVMDg=="
 }
