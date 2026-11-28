@@ -1,31 +1,49 @@
-# Fabrique la version Mac de Vintcompt à partir de l'appli Windows publiée (même code, app.asar),
-# dans une coque Electron pour Mac (Intel et Apple Silicon). Lancement : onglet Actions → Build Mac → Run workflow.
-name: Build Mac
+# Publication d'une version : l'installateur Windows (envoyé en morceaux sur la branche « publish ») est recollé,
+# vérifié (empreinte), mis dans une Release GitHub, puis la version Mac est fabriquée et ajoutée à la même Release.
+# Enfin le manifeste signé latest.json passe sur main : c'est lui que les applis lisent pour se mettre à jour.
+name: Publication (Windows + Mac)
 on:
-  workflow_dispatch:
   push:
-    paths: ["latest.json"]
+    branches: [publish]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  mac:
-    runs-on: macos-latest
+  windows:
+    runs-on: ubuntu-latest
+    outputs:
+      v: ${{ steps.v.outputs.v }}
     steps:
       - uses: actions/checkout@v4
-        with: { lfs: false }
-      - name: Version et code de l'appli (extraits de l'installateur Windows)
+        with: { ref: publish }
+      - id: v
+        run: echo "v=$(jq -r .version publish/latest.json)" >> "$GITHUB_OUTPUT"
+      - name: Installateur Windows → Release
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          V=$(python3 -c "import json;print(json.load(open('latest.json'))['version'])")
-          echo "V=$V" >> $GITHUB_ENV
+          V="${{ steps.v.outputs.v }}"; F="MaComptaPro-Setup-$V.exe"
+          cat publish/parts/part-* > "$F"
+          test "$(sha256sum "$F" | cut -d' ' -f1)" = "$(jq -r .sha256 publish/latest.json)" || { echo "Empreinte différente"; exit 1; }
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --target main --title "Vintcompt $V" --notes "$(jq -r .notes publish/latest.json)"
+          gh release upload "v$V" "$F" --clobber
+  mac:
+    needs: windows
+    runs-on: macos-latest
+    env: { GH_TOKEN: "${{ github.token }}", V: "${{ needs.windows.outputs.v }}" }
+    steps:
+      - name: Code de l'appli (extrait de l'installateur Windows)
+        run: |
+          gh release download "v$V" -R "${{ github.repository }}" -p "*.exe"
           brew install p7zip >/dev/null 2>&1 || true
-          7z x -y -oinst "releases/MaComptaPro-Setup-$V.exe" >/dev/null
-          ASAR=$(find inst -name app.asar | head -1); echo "asar: $ASAR"; test -n "$ASAR"
-          cp "$ASAR" app.asar
+          7z x -y -oinst "MaComptaPro-Setup-$V.exe" >/dev/null
+          cp "$(find inst -name app.asar | head -1)" app.asar
       - name: Icône
         run: |
-          npx --yes @electron/asar extract-file app.asar src/assets/icon.png && mv icon.png icon.png 2>/dev/null; ls -la icon.png
+          npx --yes @electron/asar extract-file app.asar src/assets/icon.png
           mkdir -p ic.iconset
           for s in 16 32 128 256 512; do sips -z $s $s icon.png --out ic.iconset/icon_${s}x${s}.png >/dev/null; d=$((s*2)); sips -z $d $d icon.png --out ic.iconset/icon_${s}x${s}@2x.png >/dev/null; done
           iconutil -c icns ic.iconset -o Vintcompt.icns
-      - name: Applis Mac (Intel + Apple Silicon)
+      - name: Applis Mac (Apple Silicon + Intel) → Release
         run: |
           mkdir -p out
           for ARCH in arm64 x64; do
@@ -34,11 +52,23 @@ jobs:
             APP=e/Vintcompt.app; mv e/Electron.app "$APP"
             rm -f "$APP/Contents/Resources/default_app.asar"; cp app.asar "$APP/Contents/Resources/app.asar"; cp Vintcompt.icns "$APP/Contents/Resources/electron.icns"
             P="$APP/Contents/Info.plist"
-            /usr/libexec/PlistBuddy -c "Set :CFBundleName Vintcompt" -c "Set :CFBundleDisplayName Vintcompt" -c "Set :CFBundleIdentifier fr.hugo.vintcompt" -c "Set :CFBundleShortVersionString $V" -c "Set :CFBundleVersion $V" "$P"
-            mv "$APP/Contents/MacOS/Electron" "$APP/Contents/MacOS/Vintcompt"; /usr/libexec/PlistBuddy -c "Set :CFBundleExecutable Vintcompt" "$P"
+            mv "$APP/Contents/MacOS/Electron" "$APP/Contents/MacOS/Vintcompt"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleName Vintcompt" -c "Set :CFBundleDisplayName Vintcompt" -c "Set :CFBundleIdentifier fr.hugo.vintcompt" -c "Set :CFBundleShortVersionString $V" -c "Set :CFBundleVersion $V" -c "Set :CFBundleExecutable Vintcompt" "$P"
             codesign --force --deep -s - "$APP"
-            hdiutil create -volname "Vintcompt $V" -srcfolder "$APP" -ov -format UDZO "out/Vintcompt-$V-mac-$ARCH.dmg"
+            hdiutil create -volname "Vintcompt $V" -srcfolder "$APP" -ov -format UDZO "out/Vintcompt-$V-Mac-$([ $ARCH = arm64 ] && echo Apple-Silicon || echo Intel).dmg"
           done
-          ls -la out
-      - uses: actions/upload-artifact@v4
-        with: { name: "vintcompt-mac", path: out/*.dmg, retention-days: 30 }
+          gh release upload "v$V" out/*.dmg --clobber -R "${{ github.repository }}"
+  finalize:
+    needs: windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }
+      - name: Manifeste signé → main, puis nettoyage
+        run: |
+          git fetch origin publish
+          git show origin/publish:publish/latest.json > latest.json
+          git config user.name "Vintcompt" && git config user.email "actions@users.noreply.github.com"
+          git add latest.json && (git commit -m "Version ${{ needs.windows.outputs.v }}" || true)
+          git push origin HEAD:main
+          git push origin --delete publish
