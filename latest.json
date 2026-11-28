@@ -1,8 +1,8 @@
 {
-  "version": "2.5.4",
-  "file": "releases/MaComptaPro-Setup-2.5.4.exe",
-  "sha256": "c2dbb42ba8e0767643153c44d46ca4d241f72d9d0fb8351d55605249335e9065",
-  "size": 80407637,
+  "version": "2.5.5",
+  "file": "releases/MaComptaPro-Setup-2.5.5.exe",
+  "sha256": "a0f587cda829487d15c784d30c5005e503e98316fba0be5a892ee7ddb77eae5e",
+  "size": 80420513,
   "date": "2026-11-28",
-  "notes": "Écran de lancement : le logo apparaît et sa barre se remplit, puis l'appli s'affiche en fondu. Barre latérale et filtres qui glissent."
+  "notes": "L'appli s'appelle désormais Vintcompt (Powered by Reboot SL). Mise à jour plus fiable : revérifie la dernière version avant de télécharger."
 }
