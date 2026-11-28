@@ -1,8 +1,8 @@
 {
-  "version": "2.7.0",
-  "file": "releases/MaComptaPro-Setup-2.7.0.exe",
-  "sha256": "eca85457d008a91d58bd16c1880083c156b6f0cd8195ceb02c097ca72cd41d49",
-  "size": 80411259,
+  "version": "2.7.1",
+  "file": "releases/MaComptaPro-Setup-2.7.1.exe",
+  "sha256": "7554f28e74f4b1fbb48609c8c364f3a54e3081ef1a6d08c800d10f128af5c586",
+  "size": 80409805,
   "date": "2026-11-28",
-  "notes": "Nouvelle activité Vêtements (SKU) : références, stock, ventes Vinted reconnues par SKU, plusieurs comptes regroupés. Nouvelle icône Vintcompt. Mail client : phrase claire pour le point relais."
+  "notes": "Vêtements (SKU) : banque bunq, répartition entre associés, commandes avec frais, stock, emballage par SKU, comptes Vinted (pseudo, statut, chiffre d'affaires)."
 }
