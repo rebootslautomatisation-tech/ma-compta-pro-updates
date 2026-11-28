@@ -1,8 +1,8 @@
 {
-  "version": "2.4.9",
-  "file": "releases/MaComptaPro-Setup-2.4.9.exe",
-  "sha256": "a6e34af08e5d763a2d8760de02082f7fea9d10d12197f3332002124167cfc84e",
-  "size": 80543411,
-  "date": "2026-11-27",
-  "notes": "Paiements Vinted Qonto : les boosts sont liés à leur charge, les autres deviennent des achats de marchandise à compléter."
+  "version": "2.5.0",
+  "file": "releases/MaComptaPro-Setup-2.5.0.exe",
+  "sha256": "ac6087a71c4405ae1eec579c97284c34142ebb10f86d03ccef6f1ffa8cfbe2b6",
+  "size": 80383664,
+  "date": "2026-11-28",
+  "notes": "Prix & valeur : jaquettes des jeux et roue de recherche. Roues de recherche agrandies dans Stock, Fiches jeux et Prix & valeur."
 }
