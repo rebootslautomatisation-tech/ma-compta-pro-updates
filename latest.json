@@ -1,9 +1,9 @@
 {
-  "version": "2.9.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.1/MaComptaPro-Setup-2.9.1.exe",
-  "sha256": "8efbc82c062e32db2ba4ab81904d28597894405e85b08d3d410a312cf7b41980",
-  "size": 80423334,
+  "version": "2.9.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.9.2/MaComptaPro-Setup-2.9.2.exe",
+  "sha256": "138c52ebd4ec367c5f883d9e1c7ad8b8276d7a90dd60801eef68a1575a29b7fc",
+  "size": 80427132,
   "date": "2026-11-28",
-  "notes": "Assistant Gemini réparé (nouveaux modèles Gemini 3.x).",
-  "sig": "xJgWoW5Sr0s8RQpw2cmM5JzIBozyn4uxJI4sr7iF+BMxM+ZFTMoY3QDJaUhXVH9rZHdmDgn9OaV1KMg95WxnCw=="
+  "notes": "Assistant Gemini : bascule automatique sur un modèle plus rapide quand Google est lent.",
+  "sig": "3ytlAjTAtjQ41lfOWHjj31GJSp3wWyaKXjqzEojXpz9LThQ7WRdii3ILXeCO/1+Hdnm3+XhJUsiSqMW/6IIvDg=="
 }
