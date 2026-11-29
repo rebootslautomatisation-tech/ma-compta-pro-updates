@@ -1,9 +1,9 @@
 {
-  "version": "2.11.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.0/MaComptaPro-Setup-2.11.0.exe",
-  "sha256": "81ab7aafb27b274c7589e4f6c3df5b5bf61cc5074d3a06b3c52cd1cfef208ec7",
-  "size": 80433366,
+  "version": "2.11.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.1/MaComptaPro-Setup-2.11.1.exe",
+  "sha256": "769211cf9fcb30c18528c24c35dc2a927e46fc9efae679a16947f087e6cd77f9",
+  "size": 80443918,
   "date": "2026-11-29",
-  "notes": "Vêtements : onglet Expéditions (bordereaux + suivi des colis), ventes reconnues sans SKU dans le titre (nom de la référence + titres appris). Stock : section « Retirés du stock » pour remettre en stock un article marqué absent.",
-  "sig": "pAdtLhK8g9I0VjjA2DvFk3IrITSscHdaeXOTFVRz2NL+e4tEe0qSux6rFRRbFtqaFmkIHUGfBp+do8qvW+bMAg=="
+  "notes": "Connecteur Claude : prise en charge des nouvelles versions de l'appli Claude (dossier Claude-Data).",
+  "sig": "yZywpss6gVatDPTIYhCUcR3MaQife6YlsJg8dPTpfujY/tnI0wCMujXuC2BcC6qJDGDO/knY9RxpFVvaUrvvBA=="
 }
