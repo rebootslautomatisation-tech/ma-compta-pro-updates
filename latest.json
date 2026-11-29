@@ -1,9 +1,9 @@
 {
-  "version": "2.11.8",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.8/MaComptaPro-Setup-2.11.8.exe",
-  "sha256": "711f839f5e1fe898ca436430a3d812f7b8f1c3c266c1fe4df5ad9ff103a544b0",
-  "size": 80434708,
+  "version": "2.12.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.12.0/MaComptaPro-Setup-2.12.0.exe",
+  "sha256": "62160746e439f9acdc99beeba3a65fa5f60e7fae9b782b5bb51ecea36e18a42f",
+  "size": 80435879,
   "date": "2026-11-29",
-  "notes": "Notifications affichées par l'appli elle-même (corrige le plantage de la fenêtre ~20 s après le démarrage).",
-  "sig": "CIg0OgY2EF4T3iXZqraQYs71uNfOs+A5yXc/eS5/K/Vspb1xwwbNMbShbf7jsNqUH/0qmvjI2GugqwUM/N74Cw=="
+  "notes": "Dépenses Qonto : classement automatique perso / pro (V-Tools, URSSAF, Amazon, AliExpress, envois, emballage → pro ; vêtements, restauration, loisirs → perso), corrigeable en un clic.",
+  "sig": "dTLdYKplk7CnP5TUM1EQ91ko+R+ysmnV5IcQBsaukZcJV2bC0F9TVH9RTo0KgXVP4GYCO99cf3DQufkXtdCgDQ=="
 }
