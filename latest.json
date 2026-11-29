@@ -1,9 +1,9 @@
 {
-  "version": "2.14.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.14.1/MaComptaPro-Setup-2.14.1.exe",
-  "sha256": "82e9bb2ed930d4dcf5fbfa6013ad8a820a12da470ce0d2fef676d83f990c7bfe",
-  "size": 87528889,
+  "version": "2.14.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.14.2/MaComptaPro-Setup-2.14.2.exe",
+  "sha256": "6ec00a60d7c76dba80b8f3e6c9c8a084aa79c5971818fe53412b4f2b4517f204",
+  "size": 87486541,
   "date": "2026-11-29",
-  "notes": "Correction : un remboursement Vinted n'est plus relié à un achat dont tu as déjà reçu les articles.",
-  "sig": "rjPp9TORnNt6biTvehw3ejlUL40bLUHtK8Yba7Ak6TsCd0i37qIi3AsBncxTsuJzAlRxZySM3KecmOVr/ioHAg=="
+  "notes": "Réception d'un colis depuis le téléphone : la photo prise sur la page téléphone arrive sur le PC pour être vérifiée.",
+  "sig": "v0t0fW16Cc8Jrd7a1hx7fAN2VOj/slutELua1X2M3MY48Ui60CYUZoeS9+IO+xPnhM3ruJj8SQIC2f1ZZgMuBw=="
 }
