@@ -1,9 +1,9 @@
 {
-  "version": "2.12.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.12.0/MaComptaPro-Setup-2.12.0.exe",
-  "sha256": "62160746e439f9acdc99beeba3a65fa5f60e7fae9b782b5bb51ecea36e18a42f",
-  "size": 80435879,
+  "version": "2.12.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.12.1/MaComptaPro-Setup-2.12.1.exe",
+  "sha256": "b7d6d78e1dd534056ee9acbeefd7be3fdb7c94f68c6292b3dd3d17bad025c7e9",
+  "size": 80445057,
   "date": "2026-11-29",
-  "notes": "Dépenses Qonto : classement automatique perso / pro (V-Tools, URSSAF, Amazon, AliExpress, envois, emballage → pro ; vêtements, restauration, loisirs → perso), corrigeable en un clic.",
-  "sig": "dTLdYKplk7CnP5TUM1EQ91ko+R+ysmnV5IcQBsaukZcJV2bC0F9TVH9RTo0KgXVP4GYCO99cf3DQufkXtdCgDQ=="
+  "notes": "Corrige le redémarrage de la page ~20 s après le lancement (chien de garde déclenché à tort).",
+  "sig": "MTlXumia2hLHnJz28nT7fei02ErIQNxbjDR9DivdYume+GAeUWSKpStYohzHxMDs+9j2owxAjtzL0CNz8y26Cw=="
 }
