@@ -1,9 +1,9 @@
 {
-  "version": "2.11.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.5/MaComptaPro-Setup-2.11.5.exe",
-  "sha256": "d30203020b2c0d6c35188e8f4bb21b7d9959460b31a3d82a1e37faaf1bbc484a",
-  "size": 80443582,
+  "version": "2.11.6",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.6/MaComptaPro-Setup-2.11.6.exe",
+  "sha256": "23bfe62cb7de0c62afd4fa2f8a78ff669df7405d177cd9399b510c0ab5c13f0e",
+  "size": 80443627,
   "date": "2026-11-29",
-  "notes": "Connecteur Claude : les nouveaux outils arrivent sans redémarrer l'appli Claude.",
-  "sig": "Ayieeuez2oLpmTwNu4oGt5na64LWbJkqb26xK50d9P3KgQysqmCYuXR7/celwu8fKW2fX850K2wxKDsq6tUjAg=="
+  "notes": "Journal plus complet (diagnostic des plantages).",
+  "sig": "Hs33tAbSxuBUb9xkj89AR2dMts8y06EnfdjggIMZc9EzdyY0n1HmdKWS9dUy30Tg92i5s5fxRPgzlQ2LkkybAw=="
 }
