@@ -1,9 +1,9 @@
 {
-  "version": "2.11.7",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.7/MaComptaPro-Setup-2.11.7.exe",
-  "sha256": "71b90c6b78c1b4e2b929fbb941919e530cff83bd0fc10167b074192f01db6af9",
-  "size": 80443884,
+  "version": "2.11.8",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.8/MaComptaPro-Setup-2.11.8.exe",
+  "sha256": "711f839f5e1fe898ca436430a3d812f7b8f1c3c266c1fe4df5ad9ff103a544b0",
+  "size": 80434708,
   "date": "2026-11-29",
-  "notes": "Diagnostic : journal détaillé des Dépenses Qonto.",
-  "sig": "G41VhbrKj3mpZNCgwFJvRSZUKZ/z3AbArzN5hX0EoDb/LYR6+BV3gXFzJJQ3OAtW+R2ZUIHr9dNraSyC3vj8AQ=="
+  "notes": "Notifications affichées par l'appli elle-même (corrige le plantage de la fenêtre ~20 s après le démarrage).",
+  "sig": "CIg0OgY2EF4T3iXZqraQYs71uNfOs+A5yXc/eS5/K/Vspb1xwwbNMbShbf7jsNqUH/0qmvjI2GugqwUM/N74Cw=="
 }
