@@ -33,6 +33,15 @@ const fl=(I.found||[]).concat(fresh().filter(o=>o.found&&o.act===P.act).map(o=>o
 const list=items.filter(x=>m([x.name,x.serial].join(" "))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||a.name.localeCompare(b.name));
 h+='<div class="card">'+list.map(x=>'<div class="irow"><div style="min-width:0;flex:1"><b>'+e(x.name)+'</b><div class="m">'+e([x.serial?"n° "+x.serial:"",x.days+" j en stock"].filter(Boolean).join(" · "))+'</div></div><button class="ib'+(x.v==="ok"?" on":"")+'" data-id="'+x.id+'" data-v="ok">✓</button><button class="ib ko'+(x.v==="ko"?" on":"")+'" data-id="'+x.id+'" data-v="ko">✗</button></div>').join("")+'</div>';
 return h}
+let PH={};
+function rcvHtml(P){let h='<p class="m" style="margin-top:0">Prends le colis en photo : le PC l’analyse tout seul, puis tu valides sur le PC (Achats → Réceptionner).</p><div class="card">';
+h+=(P.rcv||[]).map(x=>{const st=x.phone?"✓ photo reçue sur le PC"+(x.seen?" ("+x.seen+" article"+(x.seen>1?"s":"")+" vus)":"")+" · à valider sur le PC":PH[x.id]==="envoi"?"Envoi en cours…":PH[x.id]==="ok"?"Photo envoyée · le PC la reçoit dans la minute":PH[x.id]?"⚠ "+PH[x.id]:"";
+return '<div class="irow"><div style="min-width:0;flex:1"><b>'+e(x.label)+' · '+eur(x.total)+'</b><div class="m">'+dt(x.date)+(st?" · "+e(st):"")+'</div></div><label class="ib" style="width:auto;padding:0 12px;display:inline-flex;align-items:center;font-size:15px">📷<input type="file" accept="image/*" data-rcv="'+e(x.id)+'" style="display:none"></label></div>'}).join("")+'</div>';return h}
+function shrinkPh(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=()=>ko(new Error("photo illisible"));r.onload=()=>{const im=new Image();im.onerror=()=>ko(new Error("format de photo non reconnu"));im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",0.72))};im.src=r.result};r.readAsDataURL(f)})}
+async function sendPhoto(P,id,f){PH[id]="envoi";render();try{const photo=await shrinkPh(f);const H={"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key};
+const g=await fetch(C.url+"/rest/v1/rpc/mcp_share_pull",{method:"POST",headers:H,body:JSON.stringify({p_id:C.id+"_ph"})});const rows=g.ok?await g.json():[];
+let items=((rows&&rows[0]&&rows[0].data&&rows[0].data.items)||[]).filter(x=>x&&x.seq>(S.phSeq||0)&&x.pid!==id);items.push({seq:Date.now(),act:P.act,pid:id,photo});items=items.slice(-4);
+const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_push",{method:"POST",headers:H,body:JSON.stringify({p_id:C.id+"_ph",p_secret:C.w,p_data:{items}})});if(!r.ok)throw new Error("HTTP "+r.status);PH[id]="ok"}catch(x){PH[id]="Envoi impossible ("+(x.message||x)+"), réessaie"}render()}
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
 const dt=s=>s?new Date(s+(String(s).length===10?"T12:00:00":"")).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
@@ -48,9 +57,10 @@ if(P.share)h+='<h2>Répartition de l\'argent des ventes</h2><div class="tiles" s
 if(P.ship&&P.ship.length)h+='<h2>À expédier ('+P.ship.length+')</h2>'+P.ship.map(x=>'<div class="ship'+(x.age>=3?" late":"")+'"><b>'+e(x.name)+'</b><div class="m">'+e([x.carrier,x.home?"domicile":"point relais",x.address,"vendu le "+dt(x.date)].filter(Boolean).join(" · "))+'</div></div>').join("");
 const acc={};(P.sales||[]).forEach(s=>{if(s.account)acc[s.account]=(acc[s.account]||0)+s.amount});const al=Object.entries(acc).sort((a,b)=>b[1]-a[1]);
 if(al.length>1||(al.length&&P.share))h+='<h2>Chiffre d\'affaires par compte</h2><div class="card"><table>'+al.map(([k,v])=>'<tr><td>'+e(k)+'</td><td class="r"><b>'+eur(v)+'</b></td></tr>').join("")+'</table></div>';
-const canInv=P.kind==="switch"&&P.inv&&C.w;const TB=(canInv?[["inventaire","Inventaire"]]:[]).concat([["ventes","Ventes"],["stock","Stock"]]).concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
+const canInv=P.kind==="switch"&&P.inv&&C.w;const canRcv=P.kind==="switch"&&C.w&&P.rcv&&P.rcv.length;const TB=(canInv?[["inventaire","Inventaire"]]:[]).concat(canRcv?[["reception","Réception"]]:[]).concat([["ventes","Ventes"],["stock","Stock"]]).concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
 h+='<div class="tabs">'+TB.map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?"on":"")+'">'+l+'</button>').join("")+'</div><h2></h2><input id="q" placeholder="Rechercher…" value="'+e(q)+'">';
 if(tab==="inventaire"){h+=invHtml(P);document.getElementById("app").innerHTML=h;bind(P);return}
+if(tab==="reception"){h+=rcvHtml(P);document.getElementById("app").innerHTML=h;bind(P);return}
 h+='<div class="card"><table>';
 const sales=P.sales||[],hasSku=sales.some(s=>s.sku),hasOw=sales.some(s=>s.owner),hasAcc=sales.some(s=>s.account);
 if(tab==="ventes"){h+='<tr><th>Date</th>'+(hasSku?'<th>SKU</th>':'')+'<th>Article</th>'+(hasAcc?'<th>Compte</th>':'')+(hasOw?'<th>À qui</th>':'')+'<th class="r">Prix</th><th class="r">Marge</th></tr>'+sales.filter(s=>m([s.sku,s.name,s.account,s.owner].join(" "))).slice(0,500).map(s=>'<tr><td>'+dt(s.date)+'</td>'+(hasSku?'<td><b>'+e(s.sku)+'</b></td>':'')+'<td>'+e(s.name)+(s.finalized?"":' <span class="m">· en attente Vinted</span>')+'</td>'+(hasAcc?'<td>'+e(s.account)+'</td>':'')+(hasOw?'<td>'+e(s.owner)+'</td>':'')+'<td class="r">'+eur(s.amount)+'</td><td class="r'+(s.amount-s.cost<0?" neg":"")+'">'+eur(s.amount-s.cost)+'</td></tr>').join("")}
@@ -62,6 +72,7 @@ h+='</table></div>';document.getElementById("app").innerHTML=h;bind(P)}
 function bind(P){
 document.querySelectorAll(".ib").forEach(b=>b.onclick=()=>{const it=P.inv.items.find(x=>x.id===b.dataset.id);const cur=stOf(P,it);addOp({act:P.act,id:b.dataset.id,v:cur===b.dataset.v?"":b.dataset.v})});
 document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>addOp({act:P.act,start:true}));
+document.querySelectorAll("[data-rcv]").forEach(i=>i.onchange=()=>{if(i.files&&i.files[0])sendPhoto(P,i.dataset.rcv,i.files[0])});
 document.querySelectorAll("[data-found]").forEach(b=>b.onclick=()=>{const f=document.getElementById("fnd");const t=(f.value||"").trim().slice(0,120);if(t)addOp({act:P.act,found:t})});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});document.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{act=+b.dataset.a;tab="ventes";q="";render()});
 const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)}}
