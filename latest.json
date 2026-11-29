@@ -1,9 +1,9 @@
 {
-  "version": "2.11.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.6/MaComptaPro-Setup-2.11.6.exe",
-  "sha256": "23bfe62cb7de0c62afd4fa2f8a78ff669df7405d177cd9399b510c0ab5c13f0e",
-  "size": 80443627,
+  "version": "2.11.7",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.7/MaComptaPro-Setup-2.11.7.exe",
+  "sha256": "71b90c6b78c1b4e2b929fbb941919e530cff83bd0fc10167b074192f01db6af9",
+  "size": 80443884,
   "date": "2026-11-29",
-  "notes": "Journal plus complet (diagnostic des plantages).",
-  "sig": "Hs33tAbSxuBUb9xkj89AR2dMts8y06EnfdjggIMZc9EzdyY0n1HmdKWS9dUy30Tg92i5s5fxRPgzlQ2LkkybAw=="
+  "notes": "Diagnostic : journal détaillé des Dépenses Qonto.",
+  "sig": "G41VhbrKj3mpZNCgwFJvRSZUKZ/z3AbArzN5hX0EoDb/LYR6+BV3gXFzJJQ3OAtW+R2ZUIHr9dNraSyC3vj8AQ=="
 }
