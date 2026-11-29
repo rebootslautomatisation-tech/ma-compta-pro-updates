@@ -1,9 +1,9 @@
 {
-  "version": "2.11.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.4/MaComptaPro-Setup-2.11.4.exe",
-  "sha256": "874f2ea945a11a29288961a435599d8970f62fd84ea1febfe450d5f65b04fddd",
-  "size": 80441371,
+  "version": "2.11.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.5/MaComptaPro-Setup-2.11.5.exe",
+  "sha256": "d30203020b2c0d6c35188e8f4bb21b7d9959460b31a3d82a1e37faaf1bbc484a",
+  "size": 80443582,
   "date": "2026-11-29",
-  "notes": "Connecteur Claude : contrôle de cohérence des données.",
-  "sig": "cTQQJtCLNT4u+aBNN72sgyraIr9kmR8dPwIdA9ZtOvuraHBT8T4qJFJnTKdhqNl8v7K2dJvJ90jZY5/pRm9FAA=="
+  "notes": "Connecteur Claude : les nouveaux outils arrivent sans redémarrer l'appli Claude.",
+  "sig": "Ayieeuez2oLpmTwNu4oGt5na64LWbJkqb26xK50d9P3KgQysqmCYuXR7/celwu8fKW2fX850K2wxKDsq6tUjAg=="
 }
