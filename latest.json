@@ -1,9 +1,9 @@
 {
-  "version": "2.11.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.2/MaComptaPro-Setup-2.11.2.exe",
-  "sha256": "5a307088f6267026a2dd34b349ee4f5f67e048031332c4c6e54b46f10bc1f03f",
-  "size": 80433620,
+  "version": "2.11.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.3/MaComptaPro-Setup-2.11.3.exe",
+  "sha256": "ef72195a191e1a048810eb3f300616d609b17ef3ed0a0de0cf34e88d73e04f8a",
+  "size": 80445183,
   "date": "2026-11-29",
-  "notes": "Diagnostic Qonto (liste des factures) : journal détaillé et délai par page.",
-  "sig": "wAIYRYB93usZOg/jHacNqFykapMG4vin9wGlbAz1MgBkxNAaWJtMuGBHv1Ms0AXnK7bRvjhKusyIqR8IzNxpCQ=="
+  "notes": "Qonto : correction de la boucle sans fin sur la liste des factures (cause de « Qonto ne répond pas » et des plantages). Bouton « Vérifier maintenant » : voit tout de suite la nouvelle version.",
+  "sig": "U729JXNQCzaxOcwRzzNlkIGmDoSNjZEudgGGs2uXUtXCFxsK1P3skAy7+wR15LMPDTIlEWNkINzE0MIcNVD2Ag=="
 }
