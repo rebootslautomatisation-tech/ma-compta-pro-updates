@@ -1,9 +1,9 @@
 {
-  "version": "2.13.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.13.0/MaComptaPro-Setup-2.13.0.exe",
-  "sha256": "8b8dadc4cec902406e0de1adffec051c251a524d61239a235747c1921f446689",
-  "size": 87506769,
+  "version": "2.14.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.14.0/MaComptaPro-Setup-2.14.0.exe",
+  "sha256": "733398c91da080023f40c56bb2e6a433f1aba77bb111f53cc82f889ec89a737c",
+  "size": 87495143,
   "date": "2026-11-29",
-  "notes": "Plus de faux plantages quand la fenêtre est cachée. Le PC et le Mac ne s'écrasent plus : une base vide ou beaucoup plus petite demande avant de remplacer l'autre. Une vérification Vinted ne peut plus perdre une vente facturée. Corbeille séparée des modifications de Claude. Copie de secours quotidienne dans Documents. Graphique animé supprimé. Nouvelle clé de signature : cette version s'installe une fois à la main.",
-  "sig": "giliSmumYcwCAu49OMLhy3SKQ7B9nEK9/LDSOfOed347x9n1a0zb3yOiVigVgkHafxvvJepFndEA8kAv0CmvAg=="
+  "notes": "Les remboursements Vinted sont reliés tout seuls à leur achat (tes achats nets deviennent justes). Saisie d'achat simplifiée. Suivi des achats (acheté, envoyé, reçu, annulé). Réception d'un colis par photo. Analyse de marché des jeux. Rentabilité : marge nette, vitesse de vente, stock qui dort, recherche par n° de série. Achats créés depuis les mails Vinted.",
+  "sig": "09RC/mL4KQX4PriP+pN12xWJTco5VRya/z+0ouuFaNUlsTvnaUVhlpObeqiM4jxqWXZ+05Z8q0NYykRp4njtCw=="
 }
