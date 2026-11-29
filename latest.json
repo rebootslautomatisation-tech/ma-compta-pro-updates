@@ -1,9 +1,9 @@
 {
-  "version": "2.10.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.10.1/MaComptaPro-Setup-2.10.1.exe",
-  "sha256": "cdefcbebe013254576f2b948c4613e72cf57b87ea02bc4eb560dd61274918a0e",
-  "size": 80432562,
-  "date": "2026-11-28",
-  "notes": "Achats vêtements : bouton « Qté reçue » pour corriger la quantité reçue et recalculer le coût unitaire.",
-  "sig": "E+pfRsuB2p0CgEznjwH7iEV5EmtgEl9elbq4vQVGS8XUXDhECxyVbiSeM6yVQLCzWySipNA5Wr0Ucn+VzDbnBA=="
+  "version": "2.11.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.0/MaComptaPro-Setup-2.11.0.exe",
+  "sha256": "81ab7aafb27b274c7589e4f6c3df5b5bf61cc5074d3a06b3c52cd1cfef208ec7",
+  "size": 80433366,
+  "date": "2026-11-29",
+  "notes": "Vêtements : onglet Expéditions (bordereaux + suivi des colis), ventes reconnues sans SKU dans le titre (nom de la référence + titres appris). Stock : section « Retirés du stock » pour remettre en stock un article marqué absent.",
+  "sig": "pAdtLhK8g9I0VjjA2DvFk3IrITSscHdaeXOTFVRz2NL+e4tEe0qSux6rFRRbFtqaFmkIHUGfBp+do8qvW+bMAg=="
 }
