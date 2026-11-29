@@ -1,9 +1,9 @@
 {
-  "version": "2.11.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.1/MaComptaPro-Setup-2.11.1.exe",
-  "sha256": "769211cf9fcb30c18528c24c35dc2a927e46fc9efae679a16947f087e6cd77f9",
-  "size": 80443918,
+  "version": "2.11.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.11.2/MaComptaPro-Setup-2.11.2.exe",
+  "sha256": "5a307088f6267026a2dd34b349ee4f5f67e048031332c4c6e54b46f10bc1f03f",
+  "size": 80433620,
   "date": "2026-11-29",
-  "notes": "Connecteur Claude : prise en charge des nouvelles versions de l'appli Claude (dossier Claude-Data).",
-  "sig": "yZywpss6gVatDPTIYhCUcR3MaQife6YlsJg8dPTpfujY/tnI0wCMujXuC2BcC6qJDGDO/knY9RxpFVvaUrvvBA=="
+  "notes": "Diagnostic Qonto (liste des factures) : journal détaillé et délai par page.",
+  "sig": "wAIYRYB93usZOg/jHacNqFykapMG4vin9wGlbAz1MgBkxNAaWJtMuGBHv1Ms0AXnK7bRvjhKusyIqR8IzNxpCQ=="
 }
