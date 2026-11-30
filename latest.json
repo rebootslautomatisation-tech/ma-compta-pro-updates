@@ -1,9 +1,9 @@
 {
-  "version": "2.14.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.14.2/MaComptaPro-Setup-2.14.2.exe",
-  "sha256": "6ec00a60d7c76dba80b8f3e6c9c8a084aa79c5971818fe53412b4f2b4517f204",
-  "size": 87486541,
-  "date": "2026-11-29",
-  "notes": "Réception d'un colis depuis le téléphone : la photo prise sur la page téléphone arrive sur le PC pour être vérifiée.",
-  "sig": "v0t0fW16Cc8Jrd7a1hx7fAN2VOj/slutELua1X2M3MY48Ui60CYUZoeS9+IO+xPnhM3ruJj8SQIC2f1ZZgMuBw=="
+  "version": "2.15.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.15.0/MaComptaPro-Setup-2.15.0.exe",
+  "sha256": "f36041cbf3f6ea250c51690e5fabdf9aa6a7bf3cdd4c784925175b96fb75a462",
+  "size": 87613277,
+  "date": "2026-11-30",
+  "notes": "Hub Vinted : tes comptes Vinted dans chaque activité, Vinted affiché dans l'appli (une connexion par compte). Annonces pré-enregistrées à copier-coller, photos à glisser. Reçus Vinted joints automatiquement aux paiements Qonto.",
+  "sig": "uISYgrMzyLsZdDKiefnOuaQC7s8iiA1Pu0epjP2r1qPyGh8go4/aEUdcXBK+QKK6pWx5ZAobTx6t28lZnxKZAw=="
 }
