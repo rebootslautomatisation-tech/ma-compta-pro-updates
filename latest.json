@@ -1,9 +1,9 @@
 {
-  "version": "2.15.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.15.1/MaComptaPro-Setup-2.15.1.exe",
-  "sha256": "3c07c8f0714ea4f0486a66316bd3fe227322c04f26edf10f70edd11aca3820ce",
-  "size": 87497003,
+  "version": "2.16.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.1/MaComptaPro-Setup-2.16.1.exe",
+  "sha256": "919d0faf818bc8dba7f027c2f3ec0d500ee4f63370f47d045b496744ea5cbe09",
+  "size": 87501723,
   "date": "2026-11-30",
-  "notes": "Synchro : un compte du Hub Vinted ou une annonce ajouté sur un appareil ne disparaît plus quand l'autre appareil envoie sa base. Analyse de marché corrigée.",
-  "sig": "rVTKQxo3QIpQL5yW90yxUHLqY4g9Yj6MtUNGLoTmamVX7M2jU2xfWLB1nt8x5XViaqWUoPbNdfH8rEsRMswHCA=="
+  "notes": "Suivi Vinted : la colonne Étapes devient une barre de progression avec l'étape en cours écrite dedans. Annonces : article du stock choisi dans la fiche, SKU dans la description copiée, titre appris pour relier la vente, variantes de description sans Gemini, avertissement si deux références ont le même titre.",
+  "sig": "jbtJl9+ybOp2pEPPJ/+kssXDGYSXmljTB72/M62Vu/cir3MWXO+8kJBx59sWTk5w61XlV5OTVCu98BOZnCcuDA=="
 }
