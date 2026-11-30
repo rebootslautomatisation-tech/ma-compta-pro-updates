@@ -1,9 +1,9 @@
 {
-  "version": "2.15.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.15.0/MaComptaPro-Setup-2.15.0.exe",
-  "sha256": "f36041cbf3f6ea250c51690e5fabdf9aa6a7bf3cdd4c784925175b96fb75a462",
-  "size": 87613277,
+  "version": "2.15.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.15.1/MaComptaPro-Setup-2.15.1.exe",
+  "sha256": "3c07c8f0714ea4f0486a66316bd3fe227322c04f26edf10f70edd11aca3820ce",
+  "size": 87497003,
   "date": "2026-11-30",
-  "notes": "Hub Vinted : tes comptes Vinted dans chaque activité, Vinted affiché dans l'appli (une connexion par compte). Annonces pré-enregistrées à copier-coller, photos à glisser. Reçus Vinted joints automatiquement aux paiements Qonto.",
-  "sig": "uISYgrMzyLsZdDKiefnOuaQC7s8iiA1Pu0epjP2r1qPyGh8go4/aEUdcXBK+QKK6pWx5ZAobTx6t28lZnxKZAw=="
+  "notes": "Synchro : un compte du Hub Vinted ou une annonce ajouté sur un appareil ne disparaît plus quand l'autre appareil envoie sa base. Analyse de marché corrigée.",
+  "sig": "rVTKQxo3QIpQL5yW90yxUHLqY4g9Yj6MtUNGLoTmamVX7M2jU2xfWLB1nt8x5XViaqWUoPbNdfH8rEsRMswHCA=="
 }
