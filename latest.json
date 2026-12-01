@@ -1,9 +1,9 @@
 {
-  "version": "2.18.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.2/MaComptaPro-Setup-2.18.2.exe",
-  "sha256": "2bb605f63f1cef75d7311fb724cd0d2e05c3eb5cc76cac4d9e4b57e39615c215",
-  "size": 88960320,
+  "version": "2.18.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.3/MaComptaPro-Setup-2.18.3.exe",
+  "sha256": "9269f3db50e2302ee283c87ded145421ddcf5edcbe6a676150a40761047960d1",
+  "size": 88961359,
   "date": "2026-12-01",
-  "notes": "Bordereaux transférés par l'associé reliés aux ventes vêtements (plus de « Bordereau pas encore reçu »), factures de boost lues.",
-  "sig": "sQcG5llMzlkVjep+GuUZ0JHGMdIn9+nEhMLl7ChWXLPHOl8B7Ucv7Rz751Fclvy7cbd1enQm0lZtSyHI6EARCQ=="
+  "notes": "Logo reboot SL en haut des étiquettes de bordereaux",
+  "sig": "KhpJUo/CsWchXJTVuUgoguFjoH6pu3JO0tPvljDHBdPbFwdHxwxur9YAZL8lF9kPXj8osF3mC0WZ5mrXQdL1CQ=="
 }
