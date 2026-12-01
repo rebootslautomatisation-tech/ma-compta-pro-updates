@@ -1,9 +1,9 @@
 {
-  "version": "2.18.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.3/MaComptaPro-Setup-2.18.3.exe",
-  "sha256": "9269f3db50e2302ee283c87ded145421ddcf5edcbe6a676150a40761047960d1",
-  "size": 88961359,
+  "version": "2.18.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.4/MaComptaPro-Setup-2.18.4.exe",
+  "sha256": "96b47906c00757cdb3f0fca074ed79a78e47bedc7d9fb0a83fa258d8acf9e97b",
+  "size": 89034434,
   "date": "2026-12-01",
-  "notes": "Logo reboot SL en haut des étiquettes de bordereaux",
-  "sig": "KhpJUo/CsWchXJTVuUgoguFjoH6pu3JO0tPvljDHBdPbFwdHxwxur9YAZL8lF9kPXj8osF3mC0WZ5mrXQdL1CQ=="
+  "notes": "Lots : chaque colis réceptionné devient un lot (vendeur, payé, frais Vinted, résultat, lot en négatif signalé), lots triés par date de réception ; bouton « Repartir de zéro » pour retirer les anciens lots de l'écran sans rien effacer",
+  "sig": "HMM6dEVD+0604w8kleOQ7KaaYwEchMH6iys5ArgE1Hq/6I6AsyiFKYr/lb1BIzwanHcIc5Fn2vgJlraKi+doDw=="
 }
