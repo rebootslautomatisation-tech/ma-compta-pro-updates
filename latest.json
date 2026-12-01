@@ -1,9 +1,9 @@
 {
-  "version": "2.18.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.4/MaComptaPro-Setup-2.18.4.exe",
-  "sha256": "96b47906c00757cdb3f0fca074ed79a78e47bedc7d9fb0a83fa258d8acf9e97b",
-  "size": 89034434,
+  "version": "2.18.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.5/MaComptaPro-Setup-2.18.5.exe",
+  "sha256": "2711883c4d7129d7a6b1ac8cccde584c01a573d631638fb72bcf57dcb6d9c6b2",
+  "size": 88971509,
   "date": "2026-12-01",
-  "notes": "Lots : chaque colis réceptionné devient un lot (vendeur, payé, frais Vinted, résultat, lot en négatif signalé), lots triés par date de réception ; bouton « Repartir de zéro » pour retirer les anciens lots de l'écran sans rien effacer",
-  "sig": "HMM6dEVD+0604w8kleOQ7KaaYwEchMH6iys5ArgE1Hq/6I6AsyiFKYr/lb1BIzwanHcIc5Fn2vgJlraKi+doDw=="
+  "notes": "Bordereaux Mondial Relay au nouveau format InPost reconnus (transporteur, suivi, point relais)",
+  "sig": "0mvT/7Tve/kf+BU0LAMfZZGaaTiREI+pc+/p3JpPrWaTbyHnNgoW+NogSb98hyrU2m/y2+tTO0ruVilKqgMECg=="
 }
