@@ -1,9 +1,9 @@
 {
-  "version": "2.16.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.3/MaComptaPro-Setup-2.16.3.exe",
-  "sha256": "514e1cbee09eaaed39e7a509ce858a7513468506a683fa63878d05efc4afc3bf",
-  "size": 87479736,
+  "version": "2.16.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.4/MaComptaPro-Setup-2.16.4.exe",
+  "sha256": "6aaf7180d1a94a4107e6074dc1282d312277200eabb5e4ef2cac9be9307b887b",
+  "size": 87495093,
   "date": "2026-12-01",
-  "notes": "Ventes Vinted reconnues même avec un titre raccourci (ex. « Mario odyssey » → « Super mario odyssey ») ; annonces par compte dans le Hub, bouton « Générer », taille reprise toute seule.",
-  "sig": "bKS3VEhCW5F0IZXRKiNfll/mRnIzlg5wyI286/Z/SM20mRb+Z9jD6nIXMlxe6O3Ll8a1IEIrZTpDzfc/NQ22Ag=="
+  "notes": "Hub Vinted : bouton « Détacher » pour ouvrir la page Vinted d'un compte dans sa propre fenêtre (même connexion), pour garder Vinted à côté de Vintcompt.",
+  "sig": "lGKhhjNKjhSnPdiOxSASvFo7Vg49kxg+Gkq6rtwzdmFmYmQY8vMeQAcxtP048WwRbBZIfb2KYCUu6ja6tkKwDA=="
 }
