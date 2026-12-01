@@ -1,9 +1,9 @@
 {
-  "version": "2.16.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.4/MaComptaPro-Setup-2.16.4.exe",
-  "sha256": "6aaf7180d1a94a4107e6074dc1282d312277200eabb5e4ef2cac9be9307b887b",
-  "size": 87495093,
+  "version": "2.16.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.5/MaComptaPro-Setup-2.16.5.exe",
+  "sha256": "60436c1f38e98a36d0b11b0ba521c4a46ad494a1bbdaebbdf5fd1210e092ab61",
+  "size": 87486825,
   "date": "2026-12-01",
-  "notes": "Hub Vinted : bouton « Détacher » pour ouvrir la page Vinted d'un compte dans sa propre fenêtre (même connexion), pour garder Vinted à côté de Vintcompt.",
-  "sig": "lGKhhjNKjhSnPdiOxSASvFo7Vg49kxg+Gkq6rtwzdmFmYmQY8vMeQAcxtP048WwRbBZIfb2KYCUu6ja6tkKwDA=="
+  "notes": "Achats : le bouton Réceptionner devient une icône colis à côté du crayon, de la flèche et de la corbeille ; il ne cache plus les montants.",
+  "sig": "bsjPkw+2zF9ZnCkibJJL5iRefEiscfrGgWCvD7lueq/wddyCUsN7L8yN6G5htxyOHVeaXfz139ra9hK0nbZ2Dg=="
 }
