@@ -1,9 +1,9 @@
 {
-  "version": "2.16.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.6/MaComptaPro-Setup-2.16.6.exe",
-  "sha256": "fbf3c73e30d062fb3ddd75103c724ca56771f2b20f6c0c556d99d085c1be86a6",
-  "size": 87533351,
+  "version": "2.16.7",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.7/MaComptaPro-Setup-2.16.7.exe",
+  "sha256": "524f502194ba1523ab3c3a82409cbccc1423f5d2f26c1f252026c1b9b1170c1b",
+  "size": 87520147,
   "date": "2026-12-01",
-  "notes": "Réception : on peut maintenant rentrer les accessoires Switch (dock, chargeur, adaptateur, manette) comme marchandises en stock",
-  "sig": "GB7z4s3NVNDU5e+lvQM4LfQ2FHHbf7F7TOU4ZbHYc4eNh9lCd40I0NZyNN8rZtmgNKWWSAPoaWg11wG66l2rAw=="
+  "notes": "Réception : les accessoires (dock, chargeur, adaptateur) vont dans les charges générales, plus dans le stock",
+  "sig": "RkRsrAxgLf9RjA7O8G13mpZchEHDXRA5f5q56uDuSzOiGDmpGs3s/BLfsAiqeyIHtxM0TOikEm6cPoMYDfUoDg=="
 }
