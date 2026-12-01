@@ -1,9 +1,9 @@
 {
-  "version": "2.16.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.5/MaComptaPro-Setup-2.16.5.exe",
-  "sha256": "60436c1f38e98a36d0b11b0ba521c4a46ad494a1bbdaebbdf5fd1210e092ab61",
-  "size": 87486825,
+  "version": "2.16.6",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.6/MaComptaPro-Setup-2.16.6.exe",
+  "sha256": "fbf3c73e30d062fb3ddd75103c724ca56771f2b20f6c0c556d99d085c1be86a6",
+  "size": 87533351,
   "date": "2026-12-01",
-  "notes": "Achats : le bouton Réceptionner devient une icône colis à côté du crayon, de la flèche et de la corbeille ; il ne cache plus les montants.",
-  "sig": "bsjPkw+2zF9ZnCkibJJL5iRefEiscfrGgWCvD7lueq/wddyCUsN7L8yN6G5htxyOHVeaXfz139ra9hK0nbZ2Dg=="
+  "notes": "Réception : on peut maintenant rentrer les accessoires Switch (dock, chargeur, adaptateur, manette) comme marchandises en stock",
+  "sig": "GB7z4s3NVNDU5e+lvQM4LfQ2FHHbf7F7TOU4ZbHYc4eNh9lCd40I0NZyNN8rZtmgNKWWSAPoaWg11wG66l2rAw=="
 }
