@@ -1,9 +1,9 @@
 {
-  "version": "2.17.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.17.0/MaComptaPro-Setup-2.17.0.exe",
-  "sha256": "9d68d09d8f64375ade5ced7ecaceaafbeeb9d47a6db97e4494e9594851545355",
-  "size": 88978135,
+  "version": "2.18.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.0/MaComptaPro-Setup-2.18.0.exe",
+  "sha256": "b36914c5cdfb556935cf7f9abf07fa38ebf125d314b4f7a39b82a751957bc8b5",
+  "size": 88983464,
   "date": "2026-12-01",
-  "notes": "Impression des bordereaux intégrée (plus besoin du script C:\\VintedBordereaux), onglet Ventes externes, ventes vêtements transférées par l'associé reconnues par leur SKU.",
-  "sig": "hNSL/cVqzER5wX5TI98MO0tEBTQ0RXmv7Ux4gM7UhblRrfHjc3uGhVzpqDMOj0Gxtn3suKnbOpc5KLQRt2EvDg=="
+  "notes": "Écran Achats en cartes (vendeur, prix, n° de transaction, pastilles Mail Vinted / Qonto, bouton Réceptionner). Les achats Vinted sont créés uniquement depuis le mail « Ton reçu » ; Qonto relie le paiement et les remboursements. Lecture du reçu Vinted fiabilisée. Nouvel outil connecteur update_records.",
+  "sig": "E0HLJGtf0mXGzWJ++GqPJUB8budq3pWoCY5lpdCwtmI1oGfCBafQOxHom1tIsQq4AXAhuLmhMPumf6umhB/0Bw=="
 }
