@@ -1,9 +1,9 @@
 {
-  "version": "2.16.8",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.8/MaComptaPro-Setup-2.16.8.exe",
-  "sha256": "446b589352122b33988372a1a654bac09a9306a56bf192e2f712ef0dac6d7ed4",
-  "size": 87616016,
+  "version": "2.16.9",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.16.9/MaComptaPro-Setup-2.16.9.exe",
+  "sha256": "55aed673253602db49ac889c73c4506874bb140348f3d8a60478a41f8a98d464",
+  "size": 87508951,
   "date": "2026-12-01",
-  "notes": "Réceptionner le colis : on peut taper le coût estimé d'un jeu qui n'a pas encore de fiche ; la fiche est créée avec ce coût et il est réparti comme les autres jeux.",
-  "sig": "xwptelaAmxxKFBEw0RpbIJYZud4CyCoci8bUpQl0VoiLdGPdA4Wub7/XYaIXm73nAWyRBh9mV+3dQ5NKZxcUBg=="
+  "notes": "Réceptionner le colis : choix du jeu avec barre de recherche (jaquettes et coûts), et création d'une nouvelle fiche à la main (nom + coût), même si la photo s'est trompée de jeu.",
+  "sig": "2FwqqvE2PwiRugCnvAhK65oHZjRAvhuvbahsng6ljUzEFuIm7C1rXoC5dZ7IWAhRMuz75YTQUtA5frCgquEJBg=="
 }
