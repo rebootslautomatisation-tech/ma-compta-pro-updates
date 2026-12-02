@@ -1,9 +1,9 @@
 {
-  "version": "2.22.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.22.1/MaComptaPro-Setup-2.22.1.exe",
-  "sha256": "46350918247621d74553e368ba29006effe9138aee6336b81322937e621ead83",
-  "size": 89093073,
+  "version": "2.23.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.23.0/MaComptaPro-Setup-2.23.0.exe",
+  "sha256": "5def8069e56e746bdf1c64ffd62d5049eebdba823a4107d33abfb516cee4d9da",
+  "size": 89119239,
   "date": "2026-12-02",
-  "notes": "Étiquettes : logo reboot SL centré, barre arrondie, QR code vers la boutique Vinted",
-  "sig": "n3M588qTJ0gIOJoa+Md59PA0DhWsDYq9Tactpd/QNN8o1EMWdWN21zFsmF0ji0nnpi2CZtOkhh2chdjkhjhWAg=="
+  "notes": "Connecteur Claude : Claude peut maintenant voir et gérer tes annonces VintBot (comptes vêtements activés seulement, jamais Reboot SL) : annonces, ventes, republier, modifier, supprimer, publier une annonce préparée.",
+  "sig": "Hw/juOzxfQr5RMu9IEpmTlBWyv2hicR7En/Nib0IybMLHKINvGVSHeDxXDV8UPw3h+a4ubBxUg6l20OSXFaVAw=="
 }
