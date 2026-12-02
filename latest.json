@@ -1,9 +1,9 @@
 {
-  "version": "2.19.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.19.0/MaComptaPro-Setup-2.19.0.exe",
-  "sha256": "3addc168f31634050c4099064a49aa85f694c485f660c3bc73646b861a88a12d",
-  "size": 89122449,
+  "version": "2.20.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.20.0/MaComptaPro-Setup-2.20.0.exe",
+  "sha256": "ca2f1eb127d2b38ad7c5616e2414f81d584351e57e7d70ffc65f7908417b46c3",
+  "size": 89006672,
   "date": "2026-12-02",
-  "notes": "VintBot branché pour les comptes Vinted secondaires (activité vêtements) : publier, suivre, republier et supprimer une annonce depuis l'écran Annonces, ventes relevées toutes les 10 min. Reboot SL bloqué. Inclut la 2.18.6.",
-  "sig": "bc/vrNBGLyIAoq9lVEdsNWwSENtv+8bLDP2an+ld4ft1jiSk/9A2/DFUepmkXwvpJL1OVsbbt4i8UDGbkrygDQ=="
+  "notes": "Le Hub Vinted devient VintBot pour les comptes reliés : garde-robe en direct (republier, baisser le prix, modifier, supprimer), ventes, annonces à publier, tableau par référence, stock relié, zéro double vente, republication et baisse de prix automatiques.",
+  "sig": "CPesTw8W9PwyMxDGlLmWAZ78E1HmH2KcRiJ3FS16vTcH6eqNzy8c0mO04eX9hyvut2ujXLUQHNGs/0lUVH/rAg=="
 }
