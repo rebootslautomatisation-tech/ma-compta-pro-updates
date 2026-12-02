@@ -1,9 +1,9 @@
 {
-  "version": "2.22.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.22.0/MaComptaPro-Setup-2.22.0.exe",
-  "sha256": "f960ffa4a720e08321ce834d1d2e9ae75dd83721d45ebcbf31b2d8ee61629da4",
-  "size": 89006784,
+  "version": "2.22.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.22.1/MaComptaPro-Setup-2.22.1.exe",
+  "sha256": "46350918247621d74553e368ba29006effe9138aee6336b81322937e621ead83",
+  "size": 89093073,
   "date": "2026-12-02",
-  "notes": "Tableau de bord par année : l'année en cours par défaut (tout repart à 0 au 1er janvier), années passées consultables",
-  "sig": "XE7pCFdUrBKkrDsauCLj3eBti4AM/kccYSEr1p34eYruoZ1Y5lY+MRHCSZ11kekcAUj1r7ubcSvE/WQVApR4DQ=="
+  "notes": "Étiquettes : logo reboot SL centré, barre arrondie, QR code vers la boutique Vinted",
+  "sig": "n3M588qTJ0gIOJoa+Md59PA0DhWsDYq9Tactpd/QNN8o1EMWdWN21zFsmF0ji0nnpi2CZtOkhh2chdjkhjhWAg=="
 }
