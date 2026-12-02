@@ -1,9 +1,9 @@
 {
-  "version": "2.20.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.20.0/MaComptaPro-Setup-2.20.0.exe",
-  "sha256": "ca2f1eb127d2b38ad7c5616e2414f81d584351e57e7d70ffc65f7908417b46c3",
-  "size": 89006672,
+  "version": "2.21.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.21.0/MaComptaPro-Setup-2.21.0.exe",
+  "sha256": "243eff17826a3e61089943fa60d3665bf3491e95719c6e44561ed180be80dc9d",
+  "size": 89035299,
   "date": "2026-12-02",
-  "notes": "Le Hub Vinted devient VintBot pour les comptes reliés : garde-robe en direct (republier, baisser le prix, modifier, supprimer), ventes, annonces à publier, tableau par référence, stock relié, zéro double vente, republication et baisse de prix automatiques.",
-  "sig": "CPesTw8W9PwyMxDGlLmWAZ78E1HmH2KcRiJ3FS16vTcH6eqNzy8c0mO04eX9hyvut2ujXLUQHNGs/0lUVH/rAg=="
+  "notes": "Le menu Hub Vinted est remplacé par VintBot : il ouvre le site VintBot dans le navigateur.",
+  "sig": "jBkbGNW1stKPn2Ph7+WQmEbRoRGeoYiUJ2UjH0E8si4tFlbjmB4d3bEOEV0umRUfqCEApzwZJ3tm0ORfifyTDg=="
 }
