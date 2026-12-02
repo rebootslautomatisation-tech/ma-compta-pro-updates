@@ -1,9 +1,9 @@
 {
-  "version": "2.18.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.6/MaComptaPro-Setup-2.18.6.exe",
-  "sha256": "f63a2efb95930ff0ac498163070f16c8c304a7d53a0acbf01385abb9acdbb4f9",
-  "size": 89010414,
+  "version": "2.19.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.19.0/MaComptaPro-Setup-2.19.0.exe",
+  "sha256": "3addc168f31634050c4099064a49aa85f694c485f660c3bc73646b861a88a12d",
+  "size": 89122449,
   "date": "2026-12-02",
-  "notes": "Hub Vinted : les annonces (et le paiement) restent ouvertes au lieu de renvoyer aux messages",
-  "sig": "HxYnjexrNXAAQwvHKvPizlq1hIIpphgg+mAfsNFg2s9zrss8qVUYOlkzLWaFjFBf7ogdYLNsbD0iJNarQbp/CQ=="
+  "notes": "VintBot branché pour les comptes Vinted secondaires (activité vêtements) : publier, suivre, republier et supprimer une annonce depuis l'écran Annonces, ventes relevées toutes les 10 min. Reboot SL bloqué. Inclut la 2.18.6.",
+  "sig": "bc/vrNBGLyIAoq9lVEdsNWwSENtv+8bLDP2an+ld4ft1jiSk/9A2/DFUepmkXwvpJL1OVsbbt4i8UDGbkrygDQ=="
 }
