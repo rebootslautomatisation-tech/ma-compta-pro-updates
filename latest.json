@@ -1,9 +1,9 @@
 {
-  "version": "2.24.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.2/MaComptaPro-Setup-2.24.2.exe",
-  "sha256": "a745c675b8141819ecc73735765ec52e941312ee701f9b549c79b8769e7a7a83",
-  "size": 89178312,
+  "version": "2.24.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.3/MaComptaPro-Setup-2.24.3.exe",
+  "sha256": "7c2296fc16922b456239c5744879de1b699a154e15ec7a3cb4234ec50bf0b645",
+  "size": 89105312,
   "date": "2026-12-02",
-  "notes": "Achats : quand tu récupères un colis au point relais, le mail Vinted « Confirmation requise » passe l'achat en « Récupéré » tout seul (il reste à le réceptionner).",
-  "sig": "49wOzoXV7XKCp3cOYAmPJ19B5mPHb+MJ2j5O9E2aUPwBJPd5Oce79OyjKMLE9bNyZGAuKTx4xhOdlvQjyfZ+Bg=="
+  "notes": "Un reçu Vinted ne recouvre plus un achat Qonto plus ancien du même prix",
+  "sig": "MMe/XltQAF35uquEpDwtWbiGflFribfriRoeQdnPpZGPSgoxn/TG85LJSiLGikewp+QR41+J+Lgn+aGcuEoaCg=="
 }
