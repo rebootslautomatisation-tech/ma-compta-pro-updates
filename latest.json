@@ -1,9 +1,9 @@
 {
-  "version": "2.18.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.5/MaComptaPro-Setup-2.18.5.exe",
-  "sha256": "2711883c4d7129d7a6b1ac8cccde584c01a573d631638fb72bcf57dcb6d9c6b2",
-  "size": 88971509,
-  "date": "2026-12-01",
-  "notes": "Bordereaux Mondial Relay au nouveau format InPost reconnus (transporteur, suivi, point relais)",
-  "sig": "0mvT/7Tve/kf+BU0LAMfZZGaaTiREI+pc+/p3JpPrWaTbyHnNgoW+NogSb98hyrU2m/y2+tTO0ruVilKqgMECg=="
+  "version": "2.18.6",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.18.6/MaComptaPro-Setup-2.18.6.exe",
+  "sha256": "f63a2efb95930ff0ac498163070f16c8c304a7d53a0acbf01385abb9acdbb4f9",
+  "size": 89010414,
+  "date": "2026-12-02",
+  "notes": "Hub Vinted : les annonces (et le paiement) restent ouvertes au lieu de renvoyer aux messages",
+  "sig": "HxYnjexrNXAAQwvHKvPizlq1hIIpphgg+mAfsNFg2s9zrss8qVUYOlkzLWaFjFBf7ogdYLNsbD0iJNarQbp/CQ=="
 }
