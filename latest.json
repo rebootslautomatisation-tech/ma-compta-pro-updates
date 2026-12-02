@@ -1,9 +1,9 @@
 {
-  "version": "2.24.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.0/MaComptaPro-Setup-2.24.0.exe",
-  "sha256": "e046444ba2268c68562e2da758df0b9984bed3927bac7c16133b00d009057aab",
-  "size": 89108411,
+  "version": "2.24.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.1/MaComptaPro-Setup-2.24.1.exe",
+  "sha256": "ea4c9b22028a5ad1961a6541b599a77bfd1f852ed35d4c7eb000caaf6c010d61",
+  "size": 89111556,
   "date": "2026-12-02",
-  "notes": "Telegram → annonces : envoie toutes tes photos d'un coup à ton bot Telegram, Gemini regroupe les photos par article, écrit l'annonce (n° de série des consoles à la fin du titre), te demande les prix inconnus puis les retient, et VintBot publie entre 17 h et 19 h. Réglages : Paramètres → Telegram → annonces.",
-  "sig": "PFWkNol3CNl6bjUs6F3LDUvzkFGVyCzYI4tl4bOl6rjUHQQxE+vt+bTq3ATPQ6xGvtwQbeqvSH0uLW35CsxcBA=="
+  "notes": "Remboursements Vinted lus dans les mails comptés tout de suite sur l'achat et le lot ; le crédit Qonto s'y relie sans doublon",
+  "sig": "UT5S77NmAuS/wcqFiaoM+u3u2AFlKFMbzdI6DjM5fyo05xsprYXi19Uk1dgpvqBf90S2aKMvDRRJ5FTG0OwyBg=="
 }
