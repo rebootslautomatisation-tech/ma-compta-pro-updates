@@ -1,9 +1,9 @@
 {
-  "version": "2.23.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.23.0/MaComptaPro-Setup-2.23.0.exe",
-  "sha256": "5def8069e56e746bdf1c64ffd62d5049eebdba823a4107d33abfb516cee4d9da",
-  "size": 89119239,
+  "version": "2.24.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.0/MaComptaPro-Setup-2.24.0.exe",
+  "sha256": "e046444ba2268c68562e2da758df0b9984bed3927bac7c16133b00d009057aab",
+  "size": 89108411,
   "date": "2026-12-02",
-  "notes": "Connecteur Claude : Claude peut maintenant voir et gérer tes annonces VintBot (comptes vêtements activés seulement, jamais Reboot SL) : annonces, ventes, republier, modifier, supprimer, publier une annonce préparée.",
-  "sig": "Hw/juOzxfQr5RMu9IEpmTlBWyv2hicR7En/Nib0IybMLHKINvGVSHeDxXDV8UPw3h+a4ubBxUg6l20OSXFaVAw=="
+  "notes": "Telegram → annonces : envoie toutes tes photos d'un coup à ton bot Telegram, Gemini regroupe les photos par article, écrit l'annonce (n° de série des consoles à la fin du titre), te demande les prix inconnus puis les retient, et VintBot publie entre 17 h et 19 h. Réglages : Paramètres → Telegram → annonces.",
+  "sig": "PFWkNol3CNl6bjUs6F3LDUvzkFGVyCzYI4tl4bOl6rjUHQQxE+vt+bTq3ATPQ6xGvtwQbeqvSH0uLW35CsxcBA=="
 }
