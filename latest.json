@@ -1,9 +1,9 @@
 {
-  "version": "2.24.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.1/MaComptaPro-Setup-2.24.1.exe",
-  "sha256": "ea4c9b22028a5ad1961a6541b599a77bfd1f852ed35d4c7eb000caaf6c010d61",
-  "size": 89111556,
+  "version": "2.24.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.2/MaComptaPro-Setup-2.24.2.exe",
+  "sha256": "a745c675b8141819ecc73735765ec52e941312ee701f9b549c79b8769e7a7a83",
+  "size": 89178312,
   "date": "2026-12-02",
-  "notes": "Remboursements Vinted lus dans les mails comptés tout de suite sur l'achat et le lot ; le crédit Qonto s'y relie sans doublon",
-  "sig": "UT5S77NmAuS/wcqFiaoM+u3u2AFlKFMbzdI6DjM5fyo05xsprYXi19Uk1dgpvqBf90S2aKMvDRRJ5FTG0OwyBg=="
+  "notes": "Achats : quand tu récupères un colis au point relais, le mail Vinted « Confirmation requise » passe l'achat en « Récupéré » tout seul (il reste à le réceptionner).",
+  "sig": "49wOzoXV7XKCp3cOYAmPJ19B5mPHb+MJ2j5O9E2aUPwBJPd5Oce79OyjKMLE9bNyZGAuKTx4xhOdlvQjyfZ+Bg=="
 }
