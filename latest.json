@@ -1,9 +1,9 @@
 {
-  "version": "2.21.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.21.0/MaComptaPro-Setup-2.21.0.exe",
-  "sha256": "243eff17826a3e61089943fa60d3665bf3491e95719c6e44561ed180be80dc9d",
-  "size": 89035299,
+  "version": "2.22.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.22.0/MaComptaPro-Setup-2.22.0.exe",
+  "sha256": "f960ffa4a720e08321ce834d1d2e9ae75dd83721d45ebcbf31b2d8ee61629da4",
+  "size": 89006784,
   "date": "2026-12-02",
-  "notes": "Le menu Hub Vinted est remplacé par VintBot : il ouvre le site VintBot dans le navigateur.",
-  "sig": "jBkbGNW1stKPn2Ph7+WQmEbRoRGeoYiUJ2UjH0E8si4tFlbjmB4d3bEOEV0umRUfqCEApzwZJ3tm0ORfifyTDg=="
+  "notes": "Tableau de bord par année : l'année en cours par défaut (tout repart à 0 au 1er janvier), années passées consultables",
+  "sig": "XE7pCFdUrBKkrDsauCLj3eBti4AM/kccYSEr1p34eYruoZ1Y5lY+MRHCSZ11kekcAUj1r7ubcSvE/WQVApR4DQ=="
 }
