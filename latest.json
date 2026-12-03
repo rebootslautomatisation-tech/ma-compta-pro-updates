@@ -1,9 +1,9 @@
 {
-  "version": "2.25.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.0/MaComptaPro-Setup-2.25.0.exe",
-  "sha256": "1cbfdec90f60be9f9eb47bdc4fee27f13accd017a6374a2e49a92920e6d2e1d1",
-  "size": 89095851,
+  "version": "2.25.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.1/MaComptaPro-Setup-2.25.1.exe",
+  "sha256": "a19050cd1b0b788746f138a7582df45645e213e48d9fb9159e1b4132bfa1c83c",
+  "size": 89164348,
   "date": "2026-12-03",
-  "notes": "Telegram prépare les annonces de ton compte pro (sans VintBot) : Gemini regroupe les photos et écrit titre et description, tu donnes les prix. Hub Vinted de retour dans le menu Reboot SL : Annonces à poster, Copier, glisser les photos, C'est en ligne → Annonces faites.",
-  "sig": "ao4jBDE273/UemMPjCoVoTo3JgoRXKqVStOItwM8ITm9vKOmu4BnMJnubCrh6ecIDvyouq/9tvsYkcrVtAEhCA=="
+  "notes": "Telegram : le jeton du bot est accepté même s'il est collé avec un espace ou un retour à la ligne.",
+  "sig": "WnccaYmBhY+wiVvMU2ltBWq2+tdByzkT/zhGxjfAcTBsKzW8aZZMRhutC09JXcyh7gGUT6yFtZO0w4wn0qUsDA=="
 }
