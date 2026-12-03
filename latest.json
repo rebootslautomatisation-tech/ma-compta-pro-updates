@@ -1,9 +1,9 @@
 {
-  "version": "2.25.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.1/MaComptaPro-Setup-2.25.1.exe",
-  "sha256": "a19050cd1b0b788746f138a7582df45645e213e48d9fb9159e1b4132bfa1c83c",
-  "size": 89164348,
+  "version": "2.25.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.2/MaComptaPro-Setup-2.25.2.exe",
+  "sha256": "dbcda4a5cd72080f09c67816792262f1b55407928aafc6049be9c3a5140e37dc",
+  "size": 89117515,
   "date": "2026-12-03",
-  "notes": "Telegram : le jeton du bot est accepté même s'il est collé avec un espace ou un retour à la ligne.",
-  "sig": "WnccaYmBhY+wiVvMU2ltBWq2+tdByzkT/zhGxjfAcTBsKzW8aZZMRhutC09JXcyh7gGUT6yFtZO0w4wn0qUsDA=="
+  "notes": "Telegram : le compte pro Reboot SL est choisi tout seul et le bot ne demande plus de prix (tu le mets en postant).",
+  "sig": "I8WyGPvZ3frxbUfYmpuItKjVMo8TO62sZAcrVEu8uKU8nm3GoGrYetY8AC8NaEx63EmUc5EIwUOOJe6lvPSUDQ=="
 }
