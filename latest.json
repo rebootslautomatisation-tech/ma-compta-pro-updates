@@ -1,9 +1,9 @@
 {
-  "version": "2.24.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.24.3/MaComptaPro-Setup-2.24.3.exe",
-  "sha256": "7c2296fc16922b456239c5744879de1b699a154e15ec7a3cb4234ec50bf0b645",
-  "size": 89105312,
-  "date": "2026-12-02",
-  "notes": "Un reçu Vinted ne recouvre plus un achat Qonto plus ancien du même prix",
-  "sig": "MMe/XltQAF35uquEpDwtWbiGflFribfriRoeQdnPpZGPSgoxn/TG85LJSiLGikewp+QR41+J+Lgn+aGcuEoaCg=="
+  "version": "2.25.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.0/MaComptaPro-Setup-2.25.0.exe",
+  "sha256": "1cbfdec90f60be9f9eb47bdc4fee27f13accd017a6374a2e49a92920e6d2e1d1",
+  "size": 89095851,
+  "date": "2026-12-03",
+  "notes": "Telegram prépare les annonces de ton compte pro (sans VintBot) : Gemini regroupe les photos et écrit titre et description, tu donnes les prix. Hub Vinted de retour dans le menu Reboot SL : Annonces à poster, Copier, glisser les photos, C'est en ligne → Annonces faites.",
+  "sig": "ao4jBDE273/UemMPjCoVoTo3JgoRXKqVStOItwM8ITm9vKOmu4BnMJnubCrh6ecIDvyouq/9tvsYkcrVtAEhCA=="
 }
