@@ -1,9 +1,9 @@
 {
-  "version": "2.25.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.2/MaComptaPro-Setup-2.25.2.exe",
-  "sha256": "dbcda4a5cd72080f09c67816792262f1b55407928aafc6049be9c3a5140e37dc",
-  "size": 89117515,
+  "version": "2.25.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.3/MaComptaPro-Setup-2.25.3.exe",
+  "sha256": "62575d3308983915f156d25b3d4a52b7110d5dc961ccdded7963656214b17001",
+  "size": 89106766,
   "date": "2026-12-03",
-  "notes": "Telegram : le compte pro Reboot SL est choisi tout seul et le bot ne demande plus de prix (tu le mets en postant).",
-  "sig": "I8WyGPvZ3frxbUfYmpuItKjVMo8TO62sZAcrVEu8uKU8nm3GoGrYetY8AC8NaEx63EmUc5EIwUOOJe6lvPSUDQ=="
+  "notes": "Telegram : quand Gemini répond de travers, Vintcompt répare la réponse ou redemande (3 essais) au lieu de perdre l'annonce.",
+  "sig": "HhHde0RkeDn4eIHmizulQ19D4n1hF5Cr+IY8yzojsha0hKJzidbWkSIF4P3IwUaf16yzWpcGNQG6OGB26pqXCA=="
 }
