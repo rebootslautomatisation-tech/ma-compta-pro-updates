@@ -1,9 +1,9 @@
 {
-  "version": "2.25.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.5/MaComptaPro-Setup-2.25.5.exe",
-  "sha256": "7d094b2563348d88c53a807dd098f78424f4642725bb192e237e50d46a12a1b5",
-  "size": 89166295,
+  "version": "2.25.6",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.6/MaComptaPro-Setup-2.25.6.exe",
+  "sha256": "d098ea697b12023cfebd1d1d48ec840a7bf71e0aa6b13e89b80d4b6c91630047",
+  "size": 89101009,
   "date": "2026-12-04",
-  "notes": "Telegram : les anciennes annonces peuvent être refaites avec les nouvelles consignes, et l'IA lit jusqu'à 16 photos par article pour trouver le n° de série",
-  "sig": "qAeJjlEcwjGfapg2aRv8UZfwscO+Xi9OTj0l7LBgi2uUwnjuUwyeqyUwoVSrFZWcDN42SivD+nG3ek93GmenBA=="
+  "notes": "Telegram : photos allégées pour l'IA, les annonces de consoles se font plus vite et sans erreur « trop lent »",
+  "sig": "1rWLQI5scQ6/rse1yihdr+mQH7EWZiG5b0Mg5/Q7eaqaTjEG59U01u0biSbjXT6p+yKApJPiecFqx5jXjVTRDQ=="
 }
