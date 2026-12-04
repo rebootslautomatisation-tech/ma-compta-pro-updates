@@ -1,9 +1,9 @@
 {
-  "version": "2.25.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.4/MaComptaPro-Setup-2.25.4.exe",
-  "sha256": "5aa14768d71311b053299c9e94d2925bccf934e5c4770bfdc056c4bc7f503fc5",
-  "size": 89147076,
+  "version": "2.25.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.5/MaComptaPro-Setup-2.25.5.exe",
+  "sha256": "7d094b2563348d88c53a807dd098f78424f4642725bb192e237e50d46a12a1b5",
+  "size": 89166295,
   "date": "2026-12-04",
-  "notes": "Telegram : n° de série toujours dans le titre des consoles, jeu montré jamais dit inclus, défauts visibles décrits, envoi en moins de 48 h",
-  "sig": "a3qwVsIVPOEoyb/xQIaMgatlzED/Z9ri/Zld7d7Eb5YMlNbvV7ivdoALVusUvbffdGY2x+lez+odCFSYnKLNCA=="
+  "notes": "Telegram : les anciennes annonces peuvent être refaites avec les nouvelles consignes, et l'IA lit jusqu'à 16 photos par article pour trouver le n° de série",
+  "sig": "qAeJjlEcwjGfapg2aRv8UZfwscO+Xi9OTj0l7LBgi2uUwnjuUwyeqyUwoVSrFZWcDN42SivD+nG3ek93GmenBA=="
 }
