@@ -1,9 +1,9 @@
 {
-  "version": "2.25.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.3/MaComptaPro-Setup-2.25.3.exe",
-  "sha256": "62575d3308983915f156d25b3d4a52b7110d5dc961ccdded7963656214b17001",
-  "size": 89106766,
-  "date": "2026-12-03",
-  "notes": "Telegram : quand Gemini répond de travers, Vintcompt répare la réponse ou redemande (3 essais) au lieu de perdre l'annonce.",
-  "sig": "HhHde0RkeDn4eIHmizulQ19D4n1hF5Cr+IY8yzojsha0hKJzidbWkSIF4P3IwUaf16yzWpcGNQG6OGB26pqXCA=="
+  "version": "2.25.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.4/MaComptaPro-Setup-2.25.4.exe",
+  "sha256": "5aa14768d71311b053299c9e94d2925bccf934e5c4770bfdc056c4bc7f503fc5",
+  "size": 89147076,
+  "date": "2026-12-04",
+  "notes": "Telegram : n° de série toujours dans le titre des consoles, jeu montré jamais dit inclus, défauts visibles décrits, envoi en moins de 48 h",
+  "sig": "a3qwVsIVPOEoyb/xQIaMgatlzED/Z9ri/Zld7d7Eb5YMlNbvV7ivdoALVusUvbffdGY2x+lez+odCFSYnKLNCA=="
 }
