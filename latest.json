@@ -1,9 +1,9 @@
 {
-  "version": "2.25.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.6/MaComptaPro-Setup-2.25.6.exe",
-  "sha256": "d098ea697b12023cfebd1d1d48ec840a7bf71e0aa6b13e89b80d4b6c91630047",
-  "size": 89101009,
+  "version": "2.25.7",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.7/MaComptaPro-Setup-2.25.7.exe",
+  "sha256": "47811b4a219a04a86249a3a7a2f8b27d315fca0fa47ccb452bb5162663015cb0",
+  "size": 89110422,
   "date": "2026-12-04",
-  "notes": "Telegram : photos allégées pour l'IA, les annonces de consoles se font plus vite et sans erreur « trop lent »",
-  "sig": "1rWLQI5scQ6/rse1yihdr+mQH7EWZiG5b0Mg5/Q7eaqaTjEG59U01u0biSbjXT6p+yKApJPiecFqx5jXjVTRDQ=="
+  "notes": "Telegram : la ligne « Envoi en moins de 48 h. » n'apparaît qu'une fois et les mots coupés en deux dans la description sont recollés",
+  "sig": "Qapg6O2E+aBbvHmVdk+Quq9hv97PTmhS8yCtiG6wZ/INOxAmglXmVaeTAjJtUh+7RF19agCTTcGC6HvqkXIsAA=="
 }
