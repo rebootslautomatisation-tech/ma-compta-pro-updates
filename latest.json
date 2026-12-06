@@ -1,9 +1,9 @@
 {
-  "version": "2.27.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.4/MaComptaPro-Setup-2.27.4.exe",
-  "sha256": "3b368aa72b31767350d702b38a0b175b3be12f210352b5576f81b0888cc73d2c",
-  "size": 89121050,
+  "version": "2.27.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.5/MaComptaPro-Setup-2.27.5.exe",
+  "sha256": "afb5b2313a667420758d1956ca8ccea91f91e4d2d05207fbee47574f8b2ab1ec",
+  "size": 89135717,
   "date": "2026-12-06",
-  "notes": "Bot Telegram : les consoles sont découpées selon l'ordre de tes photos (n° de série + calibrage = fin de l'annonce)",
-  "sig": "pAIP5dLw0bFMuIqzXdxGtlVU8KAG0TC5KwAxSTrdqfeb2p8gb7nWjSaU6cQVqJ5c6Qx7r9YPiekXZuiD0qRMDw=="
+  "notes": "Bot Telegram : si Gemini est saturé, l'annonce est réessayée toute seule (rien à renvoyer)",
+  "sig": "QUP+JrWwrOO6waMas/IC6OwlBkxnyKFBhqMexAlE5srrIRV6R6M4M4cUi3SiV/ffGkN0HNoB0M8vqXQNKsGSBw=="
 }
