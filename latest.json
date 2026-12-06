@@ -1,9 +1,9 @@
 {
-  "version": "2.25.7",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.25.7/MaComptaPro-Setup-2.25.7.exe",
-  "sha256": "47811b4a219a04a86249a3a7a2f8b27d315fca0fa47ccb452bb5162663015cb0",
-  "size": 89110422,
-  "date": "2026-12-04",
-  "notes": "Telegram : la ligne « Envoi en moins de 48 h. » n'apparaît qu'une fois et les mots coupés en deux dans la description sont recollés",
-  "sig": "Qapg6O2E+aBbvHmVdk+Quq9hv97PTmhS8yCtiG6wZ/INOxAmglXmVaeTAjJtUh+7RF19agCTTcGC6HvqkXIsAA=="
+  "version": "2.27.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.0/MaComptaPro-Setup-2.27.0.exe",
+  "sha256": "2efbe20eb5a19eb03e1091786f079f15976e61635acfcbf0b7571e9ccecdb00c",
+  "size": 89131149,
+  "date": "2026-12-06",
+  "notes": "Réception des achats fiabilisée (modifier/annuler, coûts plafonnés, n° de série plus tard, autre article, achats en double réunis), bénéfice calculé vente par vente avec CA en attente, recherche des achats et cumul des frais Vinted, analyse de marché plus rapide, notifications Windows au style Vintcompt",
+  "sig": "rXtJvvj7Gjct57+WNvRK/nrF16AzOq3kS2TKC3aAWVzPTRCrHYYj37lu/zQKob0o8elKP3M3NInyNQJHiRYLBw=="
 }
