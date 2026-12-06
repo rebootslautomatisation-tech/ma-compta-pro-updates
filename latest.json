@@ -1,9 +1,9 @@
 {
-  "version": "2.27.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.3/MaComptaPro-Setup-2.27.3.exe",
-  "sha256": "c60651461cfe565e634aa811b5be24749c868de016fcde707e38e5a6d95a28ec",
-  "size": 89105248,
+  "version": "2.27.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.4/MaComptaPro-Setup-2.27.4.exe",
+  "sha256": "3b368aa72b31767350d702b38a0b175b3be12f210352b5576f81b0888cc73d2c",
+  "size": 89121050,
   "date": "2026-12-06",
-  "notes": "Bot Telegram : photos relues si la connexion coupe, envoi coupé en deux recollé, deux consoles qui se ressemblent séparées par n° de série",
-  "sig": "DzORKOFAElOw/YxCKIeN8x2E6qtIXD6y4BYirndwbWYAXXTy6MbLmgc8eEhA9bWlbMxYnLIyEcj0ppgdaSLHCA=="
+  "notes": "Bot Telegram : les consoles sont découpées selon l'ordre de tes photos (n° de série + calibrage = fin de l'annonce)",
+  "sig": "pAIP5dLw0bFMuIqzXdxGtlVU8KAG0TC5KwAxSTrdqfeb2p8gb7nWjSaU6cQVqJ5c6Qx7r9YPiekXZuiD0qRMDw=="
 }
