@@ -1,9 +1,9 @@
 {
-  "version": "2.27.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.0/MaComptaPro-Setup-2.27.0.exe",
-  "sha256": "2efbe20eb5a19eb03e1091786f079f15976e61635acfcbf0b7571e9ccecdb00c",
-  "size": 89131149,
+  "version": "2.27.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.1/MaComptaPro-Setup-2.27.1.exe",
+  "sha256": "7f7249767358a70b6e6042cdaa944a39d51c612b57a44a92ca0da89c4cf3d42d",
+  "size": 89123017,
   "date": "2026-12-06",
-  "notes": "Réception des achats fiabilisée (modifier/annuler, coûts plafonnés, n° de série plus tard, autre article, achats en double réunis), bénéfice calculé vente par vente avec CA en attente, recherche des achats et cumul des frais Vinted, analyse de marché plus rapide, notifications Windows au style Vintcompt",
-  "sig": "rXtJvvj7Gjct57+WNvRK/nrF16AzOq3kS2TKC3aAWVzPTRCrHYYj37lu/zQKob0o8elKP3M3NInyNQJHiRYLBw=="
+  "notes": "Telegram : descriptions mises en page (CONSOLE / CONTENU / ÉTAT, pied Envoi en moins de 48 h • Reboot SL)",
+  "sig": "EqcvxB+H+7HqprvyiwpJuGOWl0Mnl0kyWtKsL2P9WgnGZ1J7jzDpzwb+plFKoD3Mk8hNs17IeekXSd8RUBLrBA=="
 }
