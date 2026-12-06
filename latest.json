@@ -1,9 +1,9 @@
 {
-  "version": "2.27.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.2/MaComptaPro-Setup-2.27.2.exe",
-  "sha256": "c382294226763582a28faf44db22cb83bc6b688f8aae11a1625237a54a3f4c14",
-  "size": 89123458,
+  "version": "2.27.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.3/MaComptaPro-Setup-2.27.3.exe",
+  "sha256": "c60651461cfe565e634aa811b5be24749c868de016fcde707e38e5a6d95a28ec",
+  "size": 89105248,
   "date": "2026-12-06",
-  "notes": "Ventes de consoles reconnues par le n° de série, factures",
-  "sig": "kyMyqpSPNZax8c06Qd5aawMP+NzLSe53BvPm5qKEc2LGxcZ1QNWoeFRsWiqn8e012YQnbl6XmQv5XHQ7OIXDDQ=="
+  "notes": "Bot Telegram : photos relues si la connexion coupe, envoi coupé en deux recollé, deux consoles qui se ressemblent séparées par n° de série",
+  "sig": "DzORKOFAElOw/YxCKIeN8x2E6qtIXD6y4BYirndwbWYAXXTy6MbLmgc8eEhA9bWlbMxYnLIyEcj0ppgdaSLHCA=="
 }
