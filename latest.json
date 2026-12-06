@@ -1,9 +1,9 @@
 {
-  "version": "2.27.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.1/MaComptaPro-Setup-2.27.1.exe",
-  "sha256": "7f7249767358a70b6e6042cdaa944a39d51c612b57a44a92ca0da89c4cf3d42d",
-  "size": 89123017,
+  "version": "2.27.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.2/MaComptaPro-Setup-2.27.2.exe",
+  "sha256": "c382294226763582a28faf44db22cb83bc6b688f8aae11a1625237a54a3f4c14",
+  "size": 89123458,
   "date": "2026-12-06",
-  "notes": "Telegram : descriptions mises en page (CONSOLE / CONTENU / ÉTAT, pied Envoi en moins de 48 h • Reboot SL)",
-  "sig": "EqcvxB+H+7HqprvyiwpJuGOWl0Mnl0kyWtKsL2P9WgnGZ1J7jzDpzwb+plFKoD3Mk8hNs17IeekXSd8RUBLrBA=="
+  "notes": "Ventes de consoles reconnues par le n° de série, factures",
+  "sig": "kyMyqpSPNZax8c06Qd5aawMP+NzLSe53BvPm5qKEc2LGxcZ1QNWoeFRsWiqn8e012YQnbl6XmQv5XHQ7OIXDDQ=="
 }
