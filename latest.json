@@ -1,9 +1,9 @@
 {
-  "version": "2.27.7",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.7/MaComptaPro-Setup-2.27.7.exe",
-  "sha256": "c89567f686a3cf8e6d80d11492c908730a67f041de8f35ad979ffa5cdbc8a261",
-  "size": 89149489,
+  "version": "2.28.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.28.0/MaComptaPro-Setup-2.28.0.exe",
+  "sha256": "f0b9a47c410461119f4a5c451eb9e3fd7a4595494a014b342011af711c905457",
+  "size": 89138688,
   "date": "2026-12-07",
-  "notes": "Annonces Telegram : le titre reprend le nom exact de la fiche ou du modèle du stock. Suivi Vinted → Lier : bouton « Pas en stock · coût 50 % ».",
-  "sig": "vSepmW1+ngwOEe8d+yJ00pNgQI0ECU7/RR/70UJfsQapNu+LT6H23Wau0C5wIo67eU+dMrMn0XmIpVxwqc2ABQ=="
+  "notes": "Ventes nassim hugo : reconnues dès qu'il y a le SKU, le nom de l'article dans le titre ou dans le mail transféré ; un bordereau reçu seul compte comme une vente ; bouton Relire tous les mails",
+  "sig": "Jz1XV2Dt0zvmMCrYf+bfabAE2kzNDHG9LvhN2Z4FfCrZaqBBcFU89Dn6oYXpH37qlHL1Ah6BrNsk8kgxVwG8Aw=="
 }
