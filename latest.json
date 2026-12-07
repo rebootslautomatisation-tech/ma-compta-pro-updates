@@ -1,9 +1,9 @@
 {
-  "version": "2.29.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.0/MaComptaPro-Setup-2.29.0.exe",
-  "sha256": "16393f006ce27d2e2fdca8d5acaac395345e4befaa82694aca4a43d08e8d46f0",
-  "size": 89125060,
+  "version": "2.29.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.1/MaComptaPro-Setup-2.29.1.exe",
+  "sha256": "f71eccc736f62aa296e4107dd74fdf042c124ce7412687ef38e98516156f1c76",
+  "size": 89151941,
   "date": "2026-12-07",
-  "notes": "Achats : les achats Vinted exportés par le connecteur Vinted_achat apparaissent dans l'écran Achats (statut Vinted, photo, suivi), reliés par n° de transaction, prêts à réceptionner",
-  "sig": "kvqLPuy5jdYwK1L4b5eDMnzOSOGMU44DiPPhQtq3ghdd0oxwDtvKDZQdWfJUGK3yhNHOJD7lRXLrgMnCDhg5Cw=="
+  "notes": "Achats : bouton Synchroniser pour mettre à jour les achats Vinted quand tu veux (lance ton export Vinted_achat puis relit le fichier)",
+  "sig": "gUs8UwkhHvsFq32Gi1TOHtDdyL5C31fFjuIiINCfnFB55m6dWa1EBXcxPZJpk4U16qnBl3tDxF3tympuTtA0Bg=="
 }
