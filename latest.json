@@ -1,9 +1,9 @@
 {
-  "version": "2.29.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.1/MaComptaPro-Setup-2.29.1.exe",
-  "sha256": "f71eccc736f62aa296e4107dd74fdf042c124ce7412687ef38e98516156f1c76",
-  "size": 89151941,
+  "version": "2.29.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.2/MaComptaPro-Setup-2.29.2.exe",
+  "sha256": "ae3b1bb411aa2950cd21706efd4fb1dacfc47547856cfa44362c862d60ce7902",
+  "size": 89155579,
   "date": "2026-12-07",
-  "notes": "Achats : bouton Synchroniser pour mettre à jour les achats Vinted quand tu veux (lance ton export Vinted_achat puis relit le fichier)",
-  "sig": "gUs8UwkhHvsFq32Gi1TOHtDdyL5C31fFjuIiINCfnFB55m6dWa1EBXcxPZJpk4U16qnBl3tDxF3tympuTtA0Bg=="
+  "notes": "Achats Vinted : un achat que tu supprimes n'est plus jamais recréé par la synchronisation",
+  "sig": "pxmAN479Iv6Ux+T/bZEnudUNDJHmPEZTTb61zdKojgCkD8BlKN377QVdhQZIkoJHnx/xsFcpllAdvSTxBusYCA=="
 }
