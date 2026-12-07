@@ -1,9 +1,9 @@
 {
-  "version": "2.27.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.6/MaComptaPro-Setup-2.27.6.exe",
-  "sha256": "9fd65be14543dfb8d82bdcbfd776e0aa616d3b21d88e7ded61c24e36a1f7dca0",
-  "size": 89126156,
-  "date": "2026-12-06",
-  "notes": "Telegram : envoi de nombreuses photos mieux regroupé (pause de 90 s), photos gardées et réessayées si Gemini est saturé ou si le PC perd Internet",
-  "sig": "e1+H3tLcKV79jJfp93DJWaGlveCHVUhm+WAGB8Af9wnNPYbsWDIlT43h4jEiJZyW2wyW6g6Yvb5IuCEt1K0gAw=="
+  "version": "2.27.7",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.27.7/MaComptaPro-Setup-2.27.7.exe",
+  "sha256": "c89567f686a3cf8e6d80d11492c908730a67f041de8f35ad979ffa5cdbc8a261",
+  "size": 89149489,
+  "date": "2026-12-07",
+  "notes": "Annonces Telegram : le titre reprend le nom exact de la fiche ou du modèle du stock. Suivi Vinted → Lier : bouton « Pas en stock · coût 50 % ».",
+  "sig": "vSepmW1+ngwOEe8d+yJ00pNgQI0ECU7/RR/70UJfsQapNu+LT6H23Wau0C5wIo67eU+dMrMn0XmIpVxwqc2ABQ=="
 }
