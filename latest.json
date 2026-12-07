@@ -1,9 +1,9 @@
 {
-  "version": "2.28.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.28.0/MaComptaPro-Setup-2.28.0.exe",
-  "sha256": "f0b9a47c410461119f4a5c451eb9e3fd7a4595494a014b342011af711c905457",
-  "size": 89138688,
+  "version": "2.29.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.0/MaComptaPro-Setup-2.29.0.exe",
+  "sha256": "16393f006ce27d2e2fdca8d5acaac395345e4befaa82694aca4a43d08e8d46f0",
+  "size": 89125060,
   "date": "2026-12-07",
-  "notes": "Ventes nassim hugo : reconnues dès qu'il y a le SKU, le nom de l'article dans le titre ou dans le mail transféré ; un bordereau reçu seul compte comme une vente ; bouton Relire tous les mails",
-  "sig": "Jz1XV2Dt0zvmMCrYf+bfabAE2kzNDHG9LvhN2Z4FfCrZaqBBcFU89Dn6oYXpH37qlHL1Ah6BrNsk8kgxVwG8Aw=="
+  "notes": "Achats : les achats Vinted exportés par le connecteur Vinted_achat apparaissent dans l'écran Achats (statut Vinted, photo, suivi), reliés par n° de transaction, prêts à réceptionner",
+  "sig": "kvqLPuy5jdYwK1L4b5eDMnzOSOGMU44DiPPhQtq3ghdd0oxwDtvKDZQdWfJUGK3yhNHOJD7lRXLrgMnCDhg5Cw=="
 }
