@@ -1,9 +1,9 @@
 {
-  "version": "2.29.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.29.2/MaComptaPro-Setup-2.29.2.exe",
-  "sha256": "ae3b1bb411aa2950cd21706efd4fb1dacfc47547856cfa44362c862d60ce7902",
-  "size": 89155579,
-  "date": "2026-12-07",
-  "notes": "Achats Vinted : un achat que tu supprimes n'est plus jamais recréé par la synchronisation",
-  "sig": "pxmAN479Iv6Ux+T/bZEnudUNDJHmPEZTTb61zdKojgCkD8BlKN377QVdhQZIkoJHnx/xsFcpllAdvSTxBusYCA=="
+  "version": "2.30.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.30.0/MaComptaPro-Setup-2.30.0.exe",
+  "sha256": "403dee539af4dd0db15d60b67445783cc8014d3056a2c63b81d7404ee174b86e",
+  "size": 89111354,
+  "date": "2026-12-08",
+  "notes": "Achats : bouton « 🔑 Comptes Vinted » pour connecter un ou plusieurs comptes acheteurs en collant leur cookie (il va directement dans le connecteur Vinted_achat, jamais gardé par Vintcompt)",
+  "sig": "5TPv1wP13PrF2e8TEAqy7jRZ2UBA8gIrZ7Wq/1B4NReU866R5/hFDLiAdtOOKR3kQt9bzpdMfkWZFkABDCmqBw=="
 }
