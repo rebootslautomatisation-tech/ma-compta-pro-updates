@@ -1,9 +1,9 @@
 {
-  "version": "2.31.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.0/MaComptaPro-Setup-2.31.0.exe",
-  "sha256": "38506511519af4cf7ac45c37a1c8487b9a3a2e085266135567048284f89d84ba",
-  "size": 89158763,
+  "version": "2.31.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.1/MaComptaPro-Setup-2.31.1.exe",
+  "sha256": "e5c7828945c70034c3382860589b66ffad8d611eafbf8fdfd78aa35e132443e3",
+  "size": 89140652,
   "date": "2026-12-08",
-  "notes": "Achats : 3 grandes photos par carte, filtres Acheté / Envoyé / Reçu (livré)",
-  "sig": "gaBgIsFOiUO6Gmd2TOOfXOZSWU+h9fteKWwBa97DJ9nPJrVnvkP+XylgKwJkCqjdfCHg920cPH2iaA2PE4gEAQ=="
+  "notes": "Comptes Vinted : la fenêtre du cookie s'ouvre directement, connecteur trouvé tout seul",
+  "sig": "EeI0d/0JReEKphoZKW4R/+Hl6YJB/uMKrZLVNGsw0ObM+gnlisnp98hY2puuUqAZ2aD5q+fBHYdcdZNSCgZiCg=="
 }
