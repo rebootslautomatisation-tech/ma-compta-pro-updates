@@ -1,9 +1,9 @@
 {
-  "version": "2.31.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.1/MaComptaPro-Setup-2.31.1.exe",
-  "sha256": "e5c7828945c70034c3382860589b66ffad8d611eafbf8fdfd78aa35e132443e3",
-  "size": 89140652,
+  "version": "2.31.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.2/MaComptaPro-Setup-2.31.2.exe",
+  "sha256": "ff656d35535258a6dbe26c9eac202df3de98309a1af73f558f355f62419cb7a8",
+  "size": 89200397,
   "date": "2026-12-08",
-  "notes": "Comptes Vinted : la fenêtre du cookie s'ouvre directement, connecteur trouvé tout seul",
-  "sig": "EeI0d/0JReEKphoZKW4R/+Hl6YJB/uMKrZLVNGsw0ObM+gnlisnp98hY2puuUqAZ2aD5q+fBHYdcdZNSCgZiCg=="
+  "notes": "Réceptionner : les articles reconnus passent en haut, ceux à compléter en bas (encadrés en orange) ; la recherche d'un jeu montre les photos du colis et des jaquettes plus grandes.",
+  "sig": "81KpQSDU7F52Vn4FyO6QcXyZYjj9YAvNpL+4j5aLBRj5MpQWpK9HEkSZaxaRA1QUDmSDb1WK84x0tB/iSdJtCA=="
 }
