@@ -1,9 +1,9 @@
 {
-  "version": "2.31.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.2/MaComptaPro-Setup-2.31.2.exe",
-  "sha256": "ff656d35535258a6dbe26c9eac202df3de98309a1af73f558f355f62419cb7a8",
-  "size": 89200397,
+  "version": "2.31.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.3/MaComptaPro-Setup-2.31.3.exe",
+  "sha256": "88881fb49de5666b93c2ef22888f39a3404ce4591ec58f0994ddc82ebd9d7f27",
+  "size": 89176565,
   "date": "2026-12-08",
-  "notes": "Réceptionner : les articles reconnus passent en haut, ceux à compléter en bas (encadrés en orange) ; la recherche d'un jeu montre les photos du colis et des jaquettes plus grandes.",
-  "sig": "81KpQSDU7F52Vn4FyO6QcXyZYjj9YAvNpL+4j5aLBRj5MpQWpK9HEkSZaxaRA1QUDmSDb1WK84x0tB/iSdJtCA=="
+  "notes": "Réception : un jeu dont la fiche n'a pas encore de prix demande son coût estimé (obligatoire), la fiche le garde ensuite.",
+  "sig": "6hhkda4fpoCt8ThunrwwN+d+kmLnZMyAiJN+ajnf/XB0Cy/VNv5Fa5i9okzR96MKqEcmkuI9JpXBsXN2y3VbAw=="
 }
