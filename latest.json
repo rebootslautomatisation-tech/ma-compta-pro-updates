@@ -1,9 +1,9 @@
 {
-  "version": "2.30.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.30.0/MaComptaPro-Setup-2.30.0.exe",
-  "sha256": "403dee539af4dd0db15d60b67445783cc8014d3056a2c63b81d7404ee174b86e",
-  "size": 89111354,
+  "version": "2.31.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.0/MaComptaPro-Setup-2.31.0.exe",
+  "sha256": "38506511519af4cf7ac45c37a1c8487b9a3a2e085266135567048284f89d84ba",
+  "size": 89158763,
   "date": "2026-12-08",
-  "notes": "Achats : bouton « 🔑 Comptes Vinted » pour connecter un ou plusieurs comptes acheteurs en collant leur cookie (il va directement dans le connecteur Vinted_achat, jamais gardé par Vintcompt)",
-  "sig": "5TPv1wP13PrF2e8TEAqy7jRZ2UBA8gIrZ7Wq/1B4NReU866R5/hFDLiAdtOOKR3kQt9bzpdMfkWZFkABDCmqBw=="
+  "notes": "Achats : 3 grandes photos par carte, filtres Acheté / Envoyé / Reçu (livré)",
+  "sig": "gaBgIsFOiUO6Gmd2TOOfXOZSWU+h9fteKWwBa97DJ9nPJrVnvkP+XylgKwJkCqjdfCHg920cPH2iaA2PE4gEAQ=="
 }
