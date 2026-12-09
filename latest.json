@@ -1,9 +1,9 @@
 {
-  "version": "2.31.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.3/MaComptaPro-Setup-2.31.3.exe",
-  "sha256": "88881fb49de5666b93c2ef22888f39a3404ce4591ec58f0994ddc82ebd9d7f27",
-  "size": 89176565,
-  "date": "2026-12-08",
-  "notes": "Réception : un jeu dont la fiche n'a pas encore de prix demande son coût estimé (obligatoire), la fiche le garde ensuite.",
-  "sig": "6hhkda4fpoCt8ThunrwwN+d+kmLnZMyAiJN+ajnf/XB0Cy/VNv5Fa5i9okzR96MKqEcmkuI9JpXBsXN2y3VbAw=="
+  "version": "2.31.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.4/MaComptaPro-Setup-2.31.4.exe",
+  "sha256": "ee2dc62ec849185bfa0d521c9f08b50ad3e7ce394c9e89b7374060cea05b56cc",
+  "size": 89115435,
+  "date": "2026-12-09",
+  "notes": "Achats : cartes plus lisibles (texte plus grand, infos étiquetées, montants en pastilles, statut Vinted encadré)",
+  "sig": "OusICLrphQzGdVo08IgFtaBzuNcRBBLIHhJW0UINC9a+tqzvFtIFBANMQgY3nGVAjUqJ+8lMizRFVmRoqWlODw=="
 }
