@@ -1,9 +1,16 @@
 {
-  "version": "2.31.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.31.4/MaComptaPro-Setup-2.31.4.exe",
-  "sha256": "ee2dc62ec849185bfa0d521c9f08b50ad3e7ce394c9e89b7374060cea05b56cc",
-  "size": 89115435,
+  "version": "2.32.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.0/MaComptaPro-Setup-2.32.0.exe",
+  "sha256": "35e718db9eff99dda1f89ecbc98758f2b1c698ada73742fd828c855a50d4f139",
+  "size": 89194649,
   "date": "2026-12-09",
-  "notes": "Achats : cartes plus lisibles (texte plus grand, infos étiquetées, montants en pastilles, statut Vinted encadré)",
-  "sig": "OusICLrphQzGdVo08IgFtaBzuNcRBBLIHhJW0UINC9a+tqzvFtIFBANMQgY3nGVAjUqJ+8lMizRFVmRoqWlODw=="
+  "notes": "Prêt pour le Mac mini : mises à jour automatiques sur Mac, impression des bordereaux sur Mac, achats Vinted sur Mac",
+  "sig": "CHzhy4qgBF+OFK1YyzaQyzom2wjXgS4/s7eYlimuJDMz5T3l4dq/wL7rTgGMVLAgl1VIaPWmud37k/KK9XG2Cg==",
+  "mac": {
+    "version": "2.32.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.0/Vintcompt-2.32.0-mac.asar.gz",
+    "sha256": "d10c1b8102ff70e785715c4dec05bc4d80afd199700c35fa1152ba48e904a927",
+    "size": 14549187,
+    "sig": "tegdY0kxuZ+WKNOmALy0SPAIvdO49nDROf469m/FNZ4o7tlqc3hYB/N/2VAX4UfVfCzqvesddWkV/s7AMgSlDw=="
+  }
 }
