@@ -1,16 +1,16 @@
 {
-  "version": "2.32.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.4/MaComptaPro-Setup-2.32.4.exe",
-  "sha256": "5df427a0d18e436d5fd6daf0d6a333b741ad6a2812b8eeea6d8952577b993e05",
-  "size": 89116380,
+  "version": "2.32.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.5/MaComptaPro-Setup-2.32.5.exe",
+  "sha256": "14c17ed301eeb2fa2adf4002c8549aeeca4cfc6e704636f80ff13dcd696195d9",
+  "size": 89124503,
   "date": "2026-12-10",
-  "notes": "Bordereaux : sur un nouvel appareil (Mac), les bordereaux Vinted déjà lus sur l'ancien PC sont re-téléchargés depuis les mails.",
-  "sig": "qu7Ig8GXMJPg34Du20nFyLFVE3CD3qN7pPfTzhj0d/oKoQfDKOSVuv5JHBwrEM75jf2ZI/CAg+2nyH5/yvHHBA==",
+  "notes": "Mac : les bordereaux sortent enfin sur l'imprimante Munbyn (envoi direct, sans le pilote).",
+  "sig": "Xus6+sQhWnZjOhFk04xg3zcL/NGQLCM1bQwbC0VZU8GE1HUKuxvkZm/5IOSou50ZEcAmf+aX6SanpTunw5gVDw==",
   "mac": {
-    "version": "2.32.4",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.4/Vintcompt-2.32.4-mac.asar.gz",
-    "sha256": "56f162655cd0050ba795233b079563d9ce1615e4b61fc7a57bf659f4e99c3c4f",
-    "size": 14518595,
-    "sig": "EyFTRChga0cjTvDiFXu54QKXBve1yWTcm0yRlj5uNKgSna1N26z/La6PdLVWMh1tXNJpYFYky/wacyz/Ug89Bg=="
+    "version": "2.32.5",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.5/Vintcompt-2.32.5-mac.asar.gz",
+    "sha256": "1f3714c79dffc93f0ec9da406aa4359ddf4d814806d5467606474d26b235995e",
+    "size": 14519920,
+    "sig": "ZyjThqXXw7kXJt/ms+FR5BNZo5oqk9UIQ3jFw9+mbxrmN9l/yLQgCj0fT0ApR4N83XQH6kQjEQnat0kRVe/RBQ=="
   }
 }
