@@ -1,16 +1,16 @@
 {
-  "version": "2.32.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.0/MaComptaPro-Setup-2.32.0.exe",
-  "sha256": "35e718db9eff99dda1f89ecbc98758f2b1c698ada73742fd828c855a50d4f139",
-  "size": 89194649,
-  "date": "2026-12-09",
-  "notes": "Prêt pour le Mac mini : mises à jour automatiques sur Mac, impression des bordereaux sur Mac, achats Vinted sur Mac",
-  "sig": "CHzhy4qgBF+OFK1YyzaQyzom2wjXgS4/s7eYlimuJDMz5T3l4dq/wL7rTgGMVLAgl1VIaPWmud37k/KK9XG2Cg==",
+  "version": "2.32.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.1/MaComptaPro-Setup-2.32.1.exe",
+  "sha256": "0f19a90edf5ffc96454326d4fc93e528dd9a002f74b0551e000e3ef993085294",
+  "size": 89141137,
+  "date": "2026-12-10",
+  "notes": "Réception : le prix payé est réparti au prorata de tous les jeux, fiches sans prix comprises",
+  "sig": "oM4pPB7yCZJ7/3pt94Bkend8ov4D0PAYuEXF63o5HYsTYKIdFj85/waHHPDr2twlTiTA46HJpWDByPhJEZz7Aw==",
   "mac": {
-    "version": "2.32.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.0/Vintcompt-2.32.0-mac.asar.gz",
-    "sha256": "d10c1b8102ff70e785715c4dec05bc4d80afd199700c35fa1152ba48e904a927",
-    "size": 14549187,
-    "sig": "tegdY0kxuZ+WKNOmALy0SPAIvdO49nDROf469m/FNZ4o7tlqc3hYB/N/2VAX4UfVfCzqvesddWkV/s7AMgSlDw=="
+    "version": "2.32.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.1/Vintcompt-2.32.1-mac.asar.gz",
+    "sha256": "57339519331729a08a3cb595f7ab48f9bd3d78c8c53c5ca304f7c899e9b50751",
+    "size": 14549492,
+    "sig": "8vEfco/UOXfGTaYo6d6U58lE6V11n2Y4J7vuCrPlXqCY8EXOY64AyipEHcGXgz/I3EDfLp9FeGGDnrhFam1ECg=="
   }
 }
