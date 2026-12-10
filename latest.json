@@ -1,16 +1,16 @@
 {
-  "version": "2.32.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.3/MaComptaPro-Setup-2.32.3.exe",
-  "sha256": "07e98c53833e739041228b8e1be0d487a5e8c8699a12b5d059808f014c058071",
-  "size": 89205647,
+  "version": "2.32.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.4/MaComptaPro-Setup-2.32.4.exe",
+  "sha256": "5df427a0d18e436d5fd6daf0d6a333b741ad6a2812b8eeea6d8952577b993e05",
+  "size": 89116380,
   "date": "2026-12-10",
-  "notes": "Achats : un mail « Confirmation requise » ne marque plus « Récupéré » un achat dont le colis n'est pas encore parti (titre identique à un autre achat) ; l'export Vinted remet ces achats à « Acheté ».",
-  "sig": "rNJx9D6j7HmoczlsZ3eamOG5JYgJJODYjTfLPw/3wDwfdqvTMQf1rhetZ+8mbeX90Ps3/CvzzGOfyrDdarS+Bg==",
+  "notes": "Bordereaux : sur un nouvel appareil (Mac), les bordereaux Vinted déjà lus sur l'ancien PC sont re-téléchargés depuis les mails.",
+  "sig": "qu7Ig8GXMJPg34Du20nFyLFVE3CD3qN7pPfTzhj0d/oKoQfDKOSVuv5JHBwrEM75jf2ZI/CAg+2nyH5/yvHHBA==",
   "mac": {
-    "version": "2.32.3",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.3/Vintcompt-2.32.3-mac.asar.gz",
-    "sha256": "9a9d5d0b30154822adcc0cfef6934c3cc1388c2dd819003814ab7d5a6386a44c",
-    "size": 14550139,
-    "sig": "B0WaUsDpC3MLsC0uDFuA7ETaUszc1Iz/x2ZbXPQ6Wg2u/WDvIQS6pNBLUhtKnfYcyCqE3uWxH5d7SukWqJ1LBA=="
+    "version": "2.32.4",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.4/Vintcompt-2.32.4-mac.asar.gz",
+    "sha256": "56f162655cd0050ba795233b079563d9ce1615e4b61fc7a57bf659f4e99c3c4f",
+    "size": 14518595,
+    "sig": "EyFTRChga0cjTvDiFXu54QKXBve1yWTcm0yRlj5uNKgSna1N26z/La6PdLVWMh1tXNJpYFYky/wacyz/Ug89Bg=="
   }
 }
