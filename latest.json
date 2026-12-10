@@ -1,16 +1,16 @@
 {
-  "version": "2.32.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.1/MaComptaPro-Setup-2.32.1.exe",
-  "sha256": "0f19a90edf5ffc96454326d4fc93e528dd9a002f74b0551e000e3ef993085294",
-  "size": 89141137,
+  "version": "2.32.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.2/MaComptaPro-Setup-2.32.2.exe",
+  "sha256": "dc5d86ec74e6096367953ea79201375cbfa90b39861997239dd97ebc3c2f4238",
+  "size": 89187011,
   "date": "2026-12-10",
-  "notes": "Réception : le prix payé est réparti au prorata de tous les jeux, fiches sans prix comprises",
-  "sig": "oM4pPB7yCZJ7/3pt94Bkend8ov4D0PAYuEXF63o5HYsTYKIdFj85/waHHPDr2twlTiTA46HJpWDByPhJEZz7Aw==",
+  "notes": "Le n° de série (4 derniers chiffres) est obligatoire pour valider une console, à la réception comme à la saisie à la main.",
+  "sig": "v8fMbBcGHoiqtuue4FwByiwmG9qZ/Cjm5gwAJ74evfA+u77FD9fuxpVYU77kjpttXJG4rHEEUy59qzzor5OlCw==",
   "mac": {
-    "version": "2.32.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.1/Vintcompt-2.32.1-mac.asar.gz",
-    "sha256": "57339519331729a08a3cb595f7ab48f9bd3d78c8c53c5ca304f7c899e9b50751",
-    "size": 14549492,
-    "sig": "8vEfco/UOXfGTaYo6d6U58lE6V11n2Y4J7vuCrPlXqCY8EXOY64AyipEHcGXgz/I3EDfLp9FeGGDnrhFam1ECg=="
+    "version": "2.32.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.2/Vintcompt-2.32.2-mac.asar.gz",
+    "sha256": "2a6a01e172494938990ffa0c7da6da4b2e27357a7f6643e553b4b2494eb3bc6b",
+    "size": 14549796,
+    "sig": "ZZ7t+xnMK9V3nzdispJW5rGZXEhI5LH+AAZbzQzGBGwKIL2FqO9i+JlWtMYVVlme10KmQQ2v+E9uld7UyZ8KCw=="
   }
 }
