@@ -1,16 +1,16 @@
 {
-  "version": "2.32.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.2/MaComptaPro-Setup-2.32.2.exe",
-  "sha256": "dc5d86ec74e6096367953ea79201375cbfa90b39861997239dd97ebc3c2f4238",
-  "size": 89187011,
+  "version": "2.32.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.3/MaComptaPro-Setup-2.32.3.exe",
+  "sha256": "07e98c53833e739041228b8e1be0d487a5e8c8699a12b5d059808f014c058071",
+  "size": 89205647,
   "date": "2026-12-10",
-  "notes": "Le n° de série (4 derniers chiffres) est obligatoire pour valider une console, à la réception comme à la saisie à la main.",
-  "sig": "v8fMbBcGHoiqtuue4FwByiwmG9qZ/Cjm5gwAJ74evfA+u77FD9fuxpVYU77kjpttXJG4rHEEUy59qzzor5OlCw==",
+  "notes": "Achats : un mail « Confirmation requise » ne marque plus « Récupéré » un achat dont le colis n'est pas encore parti (titre identique à un autre achat) ; l'export Vinted remet ces achats à « Acheté ».",
+  "sig": "rNJx9D6j7HmoczlsZ3eamOG5JYgJJODYjTfLPw/3wDwfdqvTMQf1rhetZ+8mbeX90Ps3/CvzzGOfyrDdarS+Bg==",
   "mac": {
-    "version": "2.32.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.2/Vintcompt-2.32.2-mac.asar.gz",
-    "sha256": "2a6a01e172494938990ffa0c7da6da4b2e27357a7f6643e553b4b2494eb3bc6b",
-    "size": 14549796,
-    "sig": "ZZ7t+xnMK9V3nzdispJW5rGZXEhI5LH+AAZbzQzGBGwKIL2FqO9i+JlWtMYVVlme10KmQQ2v+E9uld7UyZ8KCw=="
+    "version": "2.32.3",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.3/Vintcompt-2.32.3-mac.asar.gz",
+    "sha256": "9a9d5d0b30154822adcc0cfef6934c3cc1388c2dd819003814ab7d5a6386a44c",
+    "size": 14550139,
+    "sig": "B0WaUsDpC3MLsC0uDFuA7ETaUszc1Iz/x2ZbXPQ6Wg2u/WDvIQS6pNBLUhtKnfYcyCqE3uWxH5d7SukWqJ1LBA=="
   }
 }
