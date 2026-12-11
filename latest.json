@@ -1,16 +1,16 @@
 {
-  "version": "2.32.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.6/MaComptaPro-Setup-2.32.6.exe",
-  "sha256": "9f9cb756e50903746b940b073cf6ac595a478f767a6ef0c298c33e950d232dff",
-  "size": 89170173,
+  "version": "2.32.7",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.7/Vintcompt-2.32.7-mac.asar.gz",
+  "sha256": "902c1d5aca4e038942cab3b84c9066b47fe7d0bfc4681ff015e0f9ce4fce3e91",
+  "size": 14520738,
   "date": "2026-12-11",
-  "notes": "Bordereaux : impression automatique activée d'elle-même sur le Mac ; les photos de bordereaux (ventes externes) s'impriment aussi toutes seules ; ventes externes reçues depuis le passage au Mac rattrapées",
-  "sig": "6Z9hLC1hTI9MqjR5DGPm306rxR1tkBkvhRNe29VzoNzfJeKyGbD57JPMcbAHXDthjd1QSSfbdg+Mfzn2GzMmBw==",
+  "notes": "Bordereaux : les logos et images des mails automatiques (avis de non-remise, VintBot, no-reply) ne s'impriment plus ; seules les vraies photos jointes sont imprimées",
+  "sig": "P1vwcSUeg66pqubw2rILEtMD2/Ufe7DW/ZuY+lROvN9pt6VexiPUMJqCTTydMdNogXMiMirA+ZkgRd6naDyqDw==",
   "mac": {
-    "version": "2.32.6",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.6/Vintcompt-2.32.6-mac.asar.gz",
-    "sha256": "731dae27cf3cefda0995276a71502b45f8b08b6d724a10c3888545add2b553cf",
-    "size": 14520435,
-    "sig": "bx0HsBF53YLlBc9nC98XXvz5nw9vfhhj64JYcA7QZaRktvHWVWC+JFA9bNcEycTc4eKFbEmAApXpNkY6XIzoAw=="
+    "version": "2.32.7",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.7/Vintcompt-2.32.7-mac.asar.gz",
+    "sha256": "902c1d5aca4e038942cab3b84c9066b47fe7d0bfc4681ff015e0f9ce4fce3e91",
+    "size": 14520738,
+    "sig": "P1vwcSUeg66pqubw2rILEtMD2/Ufe7DW/ZuY+lROvN9pt6VexiPUMJqCTTydMdNogXMiMirA+ZkgRd6naDyqDw=="
   }
 }
