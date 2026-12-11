@@ -1,16 +1,16 @@
 {
-  "version": "2.32.8",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.8/Vintcompt-2.32.8-mac.asar.gz",
-  "sha256": "4898a8d40457e110b56364c3b205ce6c03a9f9325f1f3baab1fbd2fd4b2456f5",
-  "size": 14520961,
+  "version": "2.32.9",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.9/Vintcompt-2.32.9-mac.asar.gz",
+  "sha256": "27fd4853a7cb262dcf9382a52f8c036123763bab431822b076f94ca870d362ac",
+  "size": 14521335,
   "date": "2026-12-11",
-  "notes": "Bordereaux : une photo de bordereau Chronopost (feuille A4) est recadrée comme le PDF",
-  "sig": "t4O6o0djNYluvX+CfUdEkwnQe98wQcCS0NMZgA95s3AkMCM13yfraRvhKSZ02cQnsU7aIcfLmeLdpYcIU0CSBA==",
+  "notes": "Impression Mac : l'étiquette est envoyée à la Munbyn en petites bandes ; elle ne ressort plus l'étiquette précédente",
+  "sig": "L9J18tMUwI34EWYOE3Ou2V6NlFgkVoMEq5zpikeot+NJIVR45y07isLjMZL533LA0Y38hyLeho7Z2VNSI7kqDQ==",
   "mac": {
-    "version": "2.32.8",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.8/Vintcompt-2.32.8-mac.asar.gz",
-    "sha256": "4898a8d40457e110b56364c3b205ce6c03a9f9325f1f3baab1fbd2fd4b2456f5",
-    "size": 14520961,
-    "sig": "t4O6o0djNYluvX+CfUdEkwnQe98wQcCS0NMZgA95s3AkMCM13yfraRvhKSZ02cQnsU7aIcfLmeLdpYcIU0CSBA=="
+    "version": "2.32.9",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.9/Vintcompt-2.32.9-mac.asar.gz",
+    "sha256": "27fd4853a7cb262dcf9382a52f8c036123763bab431822b076f94ca870d362ac",
+    "size": 14521335,
+    "sig": "L9J18tMUwI34EWYOE3Ou2V6NlFgkVoMEq5zpikeot+NJIVR45y07isLjMZL533LA0Y38hyLeho7Z2VNSI7kqDQ=="
   }
 }
