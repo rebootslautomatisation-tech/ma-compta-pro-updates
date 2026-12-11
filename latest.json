@@ -1,16 +1,16 @@
 {
-  "version": "2.32.7",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.7/Vintcompt-2.32.7-mac.asar.gz",
-  "sha256": "902c1d5aca4e038942cab3b84c9066b47fe7d0bfc4681ff015e0f9ce4fce3e91",
-  "size": 14520738,
+  "version": "2.32.8",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.8/Vintcompt-2.32.8-mac.asar.gz",
+  "sha256": "4898a8d40457e110b56364c3b205ce6c03a9f9325f1f3baab1fbd2fd4b2456f5",
+  "size": 14520961,
   "date": "2026-12-11",
-  "notes": "Bordereaux : les logos et images des mails automatiques (avis de non-remise, VintBot, no-reply) ne s'impriment plus ; seules les vraies photos jointes sont imprimées",
-  "sig": "P1vwcSUeg66pqubw2rILEtMD2/Ufe7DW/ZuY+lROvN9pt6VexiPUMJqCTTydMdNogXMiMirA+ZkgRd6naDyqDw==",
+  "notes": "Bordereaux : une photo de bordereau Chronopost (feuille A4) est recadrée comme le PDF",
+  "sig": "t4O6o0djNYluvX+CfUdEkwnQe98wQcCS0NMZgA95s3AkMCM13yfraRvhKSZ02cQnsU7aIcfLmeLdpYcIU0CSBA==",
   "mac": {
-    "version": "2.32.7",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.7/Vintcompt-2.32.7-mac.asar.gz",
-    "sha256": "902c1d5aca4e038942cab3b84c9066b47fe7d0bfc4681ff015e0f9ce4fce3e91",
-    "size": 14520738,
-    "sig": "P1vwcSUeg66pqubw2rILEtMD2/Ufe7DW/ZuY+lROvN9pt6VexiPUMJqCTTydMdNogXMiMirA+ZkgRd6naDyqDw=="
+    "version": "2.32.8",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.8/Vintcompt-2.32.8-mac.asar.gz",
+    "sha256": "4898a8d40457e110b56364c3b205ce6c03a9f9325f1f3baab1fbd2fd4b2456f5",
+    "size": 14520961,
+    "sig": "t4O6o0djNYluvX+CfUdEkwnQe98wQcCS0NMZgA95s3AkMCM13yfraRvhKSZ02cQnsU7aIcfLmeLdpYcIU0CSBA=="
   }
 }
