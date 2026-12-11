@@ -1,16 +1,16 @@
 {
-  "version": "2.32.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.5/MaComptaPro-Setup-2.32.5.exe",
-  "sha256": "14c17ed301eeb2fa2adf4002c8549aeeca4cfc6e704636f80ff13dcd696195d9",
-  "size": 89124503,
-  "date": "2026-12-10",
-  "notes": "Mac : les bordereaux sortent enfin sur l'imprimante Munbyn (envoi direct, sans le pilote).",
-  "sig": "Xus6+sQhWnZjOhFk04xg3zcL/NGQLCM1bQwbC0VZU8GE1HUKuxvkZm/5IOSou50ZEcAmf+aX6SanpTunw5gVDw==",
+  "version": "2.32.6",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.6/MaComptaPro-Setup-2.32.6.exe",
+  "sha256": "9f9cb756e50903746b940b073cf6ac595a478f767a6ef0c298c33e950d232dff",
+  "size": 89170173,
+  "date": "2026-12-11",
+  "notes": "Bordereaux : impression automatique activée d'elle-même sur le Mac ; les photos de bordereaux (ventes externes) s'impriment aussi toutes seules ; ventes externes reçues depuis le passage au Mac rattrapées",
+  "sig": "6Z9hLC1hTI9MqjR5DGPm306rxR1tkBkvhRNe29VzoNzfJeKyGbD57JPMcbAHXDthjd1QSSfbdg+Mfzn2GzMmBw==",
   "mac": {
-    "version": "2.32.5",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.5/Vintcompt-2.32.5-mac.asar.gz",
-    "sha256": "1f3714c79dffc93f0ec9da406aa4359ddf4d814806d5467606474d26b235995e",
-    "size": 14519920,
-    "sig": "ZyjThqXXw7kXJt/ms+FR5BNZo5oqk9UIQ3jFw9+mbxrmN9l/yLQgCj0fT0ApR4N83XQH6kQjEQnat0kRVe/RBQ=="
+    "version": "2.32.6",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.6/Vintcompt-2.32.6-mac.asar.gz",
+    "sha256": "731dae27cf3cefda0995276a71502b45f8b08b6d724a10c3888545add2b553cf",
+    "size": 14520435,
+    "sig": "bx0HsBF53YLlBc9nC98XXvz5nw9vfhhj64JYcA7QZaRktvHWVWC+JFA9bNcEycTc4eKFbEmAApXpNkY6XIzoAw=="
   }
 }
