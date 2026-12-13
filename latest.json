@@ -1,16 +1,16 @@
 {
-  "version": "2.32.10",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.10/Vintcompt-2.32.10-mac.asar.gz",
-  "sha256": "2f669f65be11b767cb6b2e945cfc5bf0fa453d66a62f4edbc6375126cded7d03",
-  "size": 14521173,
+  "version": "2.33.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.0/Vintcompt-2.33.0-mac.asar.gz",
+  "sha256": "88a2a63c83dfc60536ab8786851da33f5eab9005a21480863593c246eac538c5",
+  "size": 14524227,
   "date": "2026-12-13",
-  "notes": "Achats Vinted : Synchroniser ne bloque plus quand le cookie d'un compte acheteur a expiré (ce compte est sauté et signalé), message clair si l'export échoue.",
-  "sig": "dMNqjBVGG82emJRZFYyomJOYxrNZxp/7hLycdCpK7OkvJyiUuYiW8rR1Zedq6fi4p/FUNbP4fW3LeUDTocnDBg==",
+  "notes": "Nouvel écran Partenaire : achats faits par ses comptes acheteurs, ses articles vendus en premier, sa part de 20 % du bénéfice une fois la vente finalisée, récap par mois, versements et reste à payer.",
+  "sig": "IfkRlpZ+S4K5qpCCY6n5Jfvv/+rJy6u0ko7+nAAZZ8b4UXauOprXhxD1uVYyIav2UnI2Cgk4q2+yO/vlwA21Bw==",
   "mac": {
-    "version": "2.32.10",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.10/Vintcompt-2.32.10-mac.asar.gz",
-    "sha256": "2f669f65be11b767cb6b2e945cfc5bf0fa453d66a62f4edbc6375126cded7d03",
-    "size": 14521173,
-    "sig": "dMNqjBVGG82emJRZFYyomJOYxrNZxp/7hLycdCpK7OkvJyiUuYiW8rR1Zedq6fi4p/FUNbP4fW3LeUDTocnDBg=="
+    "version": "2.33.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.0/Vintcompt-2.33.0-mac.asar.gz",
+    "sha256": "88a2a63c83dfc60536ab8786851da33f5eab9005a21480863593c246eac538c5",
+    "size": 14524227,
+    "sig": "IfkRlpZ+S4K5qpCCY6n5Jfvv/+rJy6u0ko7+nAAZZ8b4UXauOprXhxD1uVYyIav2UnI2Cgk4q2+yO/vlwA21Bw=="
   }
 }
