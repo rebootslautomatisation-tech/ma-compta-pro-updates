@@ -1,16 +1,16 @@
 {
-  "version": "2.32.9",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.9/Vintcompt-2.32.9-mac.asar.gz",
-  "sha256": "27fd4853a7cb262dcf9382a52f8c036123763bab431822b076f94ca870d362ac",
-  "size": 14521335,
-  "date": "2026-12-11",
-  "notes": "Impression Mac : l'étiquette est envoyée à la Munbyn en petites bandes ; elle ne ressort plus l'étiquette précédente",
-  "sig": "L9J18tMUwI34EWYOE3Ou2V6NlFgkVoMEq5zpikeot+NJIVR45y07isLjMZL533LA0Y38hyLeho7Z2VNSI7kqDQ==",
+  "version": "2.32.10",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.10/Vintcompt-2.32.10-mac.asar.gz",
+  "sha256": "2f669f65be11b767cb6b2e945cfc5bf0fa453d66a62f4edbc6375126cded7d03",
+  "size": 14521173,
+  "date": "2026-12-13",
+  "notes": "Achats Vinted : Synchroniser ne bloque plus quand le cookie d'un compte acheteur a expiré (ce compte est sauté et signalé), message clair si l'export échoue.",
+  "sig": "dMNqjBVGG82emJRZFYyomJOYxrNZxp/7hLycdCpK7OkvJyiUuYiW8rR1Zedq6fi4p/FUNbP4fW3LeUDTocnDBg==",
   "mac": {
-    "version": "2.32.9",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.9/Vintcompt-2.32.9-mac.asar.gz",
-    "sha256": "27fd4853a7cb262dcf9382a52f8c036123763bab431822b076f94ca870d362ac",
-    "size": 14521335,
-    "sig": "L9J18tMUwI34EWYOE3Ou2V6NlFgkVoMEq5zpikeot+NJIVR45y07isLjMZL533LA0Y38hyLeho7Z2VNSI7kqDQ=="
+    "version": "2.32.10",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.32.10/Vintcompt-2.32.10-mac.asar.gz",
+    "sha256": "2f669f65be11b767cb6b2e945cfc5bf0fa453d66a62f4edbc6375126cded7d03",
+    "size": 14521173,
+    "sig": "dMNqjBVGG82emJRZFYyomJOYxrNZxp/7hLycdCpK7OkvJyiUuYiW8rR1Zedq6fi4p/FUNbP4fW3LeUDTocnDBg=="
   }
 }
