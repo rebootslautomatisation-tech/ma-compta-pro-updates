@@ -1,16 +1,16 @@
 {
-  "version": "2.34.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.2/Vintcompt-2.34.2-mac.asar.gz",
-  "sha256": "a1b7b0fbb29641710010162618350eb9f4ebe19da06b488f6567e21ce2913cbf",
-  "size": 14528676,
+  "version": "2.35.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.35.0/Vintcompt-2.35.0-mac.asar.gz",
+  "sha256": "4df972ec866c36909bf2cc1fe9ba7029cbfadbd360b028675fb41b604cddc7d0",
+  "size": 14529380,
   "date": "2026-12-15",
-  "notes": "Chiffre d'affaires en attente jusqu'au mail Vinted « transaction finalisée » (filet de sécurité 60 jours), pour coller au montant en attente sur Vinted.",
-  "sig": "PSUt2YeseFYUpuC63q++jh0KaS4bwPFOvsA4/SFflA6AEuD+UATV6NvhuuuEkF4YoDVDclM7NTNVWS5Qag/bDQ==",
+  "notes": "Achats : vue « ses achats » du partenaire (Tous / Les miens / partenaire), bouton Voir ses achats dans l'écran Partenaire, récap des achats par jour",
+  "sig": "zkDFfBdu8NV/QKqA38tGO7zVgJHEuPO8/2bNweXeeFF70cWx5yoZCsM7O71g89XzOEG/hQgvE9ffQnjyTTR/DQ==",
   "mac": {
-    "version": "2.34.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.2/Vintcompt-2.34.2-mac.asar.gz",
-    "sha256": "a1b7b0fbb29641710010162618350eb9f4ebe19da06b488f6567e21ce2913cbf",
-    "size": 14528676,
-    "sig": "PSUt2YeseFYUpuC63q++jh0KaS4bwPFOvsA4/SFflA6AEuD+UATV6NvhuuuEkF4YoDVDclM7NTNVWS5Qag/bDQ=="
+    "version": "2.35.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.35.0/Vintcompt-2.35.0-mac.asar.gz",
+    "sha256": "4df972ec866c36909bf2cc1fe9ba7029cbfadbd360b028675fb41b604cddc7d0",
+    "size": 14529380,
+    "sig": "zkDFfBdu8NV/QKqA38tGO7zVgJHEuPO8/2bNweXeeFF70cWx5yoZCsM7O71g89XzOEG/hQgvE9ffQnjyTTR/DQ=="
   }
 }
