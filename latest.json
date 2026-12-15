@@ -1,16 +1,16 @@
 {
-  "version": "2.35.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.35.0/Vintcompt-2.35.0-mac.asar.gz",
-  "sha256": "4df972ec866c36909bf2cc1fe9ba7029cbfadbd360b028675fb41b604cddc7d0",
-  "size": 14529380,
+  "version": "2.38.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.0/Vintcompt-2.38.0-mac.asar.gz",
+  "sha256": "1e6544049b5c12320f47d44a475c8defc96b97288fa96180d780332cc996901e",
+  "size": 14546407,
   "date": "2026-12-15",
-  "notes": "Achats : vue « ses achats » du partenaire (Tous / Les miens / partenaire), bouton Voir ses achats dans l'écran Partenaire, récap des achats par jour",
-  "sig": "zkDFfBdu8NV/QKqA38tGO7zVgJHEuPO8/2bNweXeeFF70cWx5yoZCsM7O71g89XzOEG/hQgvE9ffQnjyTTR/DQ==",
+  "notes": "Nouvelle interface : menu rangé en groupes qui se réduit en icônes, couleurs lavande, nouvel accueil en tuiles, recherche rapide (⌘K), Achats en tableau avec détail au clic, Stock en grille de jaquettes.",
+  "sig": "EFrNUEEoUN4ShTrDq3zkb7L2M3AqGvGW2ancPLtlN+WyT7vbM7ORho/ImrJDbDsrCl5Chpbp4qaMCloaz40BCQ==",
   "mac": {
-    "version": "2.35.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.35.0/Vintcompt-2.35.0-mac.asar.gz",
-    "sha256": "4df972ec866c36909bf2cc1fe9ba7029cbfadbd360b028675fb41b604cddc7d0",
-    "size": 14529380,
-    "sig": "zkDFfBdu8NV/QKqA38tGO7zVgJHEuPO8/2bNweXeeFF70cWx5yoZCsM7O71g89XzOEG/hQgvE9ffQnjyTTR/DQ=="
+    "version": "2.38.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.0/Vintcompt-2.38.0-mac.asar.gz",
+    "sha256": "1e6544049b5c12320f47d44a475c8defc96b97288fa96180d780332cc996901e",
+    "size": 14546407,
+    "sig": "EFrNUEEoUN4ShTrDq3zkb7L2M3AqGvGW2ancPLtlN+WyT7vbM7ORho/ImrJDbDsrCl5Chpbp4qaMCloaz40BCQ=="
   }
 }
