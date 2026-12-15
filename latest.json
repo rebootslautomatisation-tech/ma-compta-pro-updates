@@ -1,16 +1,16 @@
 {
-  "version": "2.33.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.1/Vintcompt-2.33.1-mac.asar.gz",
-  "sha256": "a360c6fd2115e13db1348ab5a11c7b861fea4f50e26bf8954f5b61da51e276d5",
-  "size": 14526925,
+  "version": "2.33.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.2/Vintcompt-2.33.2-mac.asar.gz",
+  "sha256": "ebbcf098d18d97c2841e9a296dccdc172f8c04d6dba7ad8650122c195f12cd08",
+  "size": 14526895,
   "date": "2026-12-15",
-  "notes": "Vintcompt se lance tout seul en fond à l'ouverture du Mac (icône dans la barre des menus, réglable dans Paramètres → Démarrage) ; fin de la demande de mot de passe du trousseau « Ma Compta Pro Safe Storage »",
-  "sig": "cHs8F/X6g6m8z1Bw8zfWdSkbj41RQ0AySZl/dAFirua69mvS+iyFJHd6m8S6HBqLL6QK1WXROsm5Ze249RuNDA==",
+  "notes": "Correctif : en plein écran, la fenêtre Vintcompt ne disparaît plus sur le côté (l'icône reste dans le Dock)",
+  "sig": "efpZqfyNv2vP0M+qq1qNRcjcrbOy3unJwCWgn9Y2R3IXE79dy16/ZpdC+ac1QjgtjiMI2xFdBEJ7ypkGAHfoCw==",
   "mac": {
-    "version": "2.33.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.1/Vintcompt-2.33.1-mac.asar.gz",
-    "sha256": "a360c6fd2115e13db1348ab5a11c7b861fea4f50e26bf8954f5b61da51e276d5",
-    "size": 14526925,
-    "sig": "cHs8F/X6g6m8z1Bw8zfWdSkbj41RQ0AySZl/dAFirua69mvS+iyFJHd6m8S6HBqLL6QK1WXROsm5Ze249RuNDA=="
+    "version": "2.33.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.2/Vintcompt-2.33.2-mac.asar.gz",
+    "sha256": "ebbcf098d18d97c2841e9a296dccdc172f8c04d6dba7ad8650122c195f12cd08",
+    "size": 14526895,
+    "sig": "efpZqfyNv2vP0M+qq1qNRcjcrbOy3unJwCWgn9Y2R3IXE79dy16/ZpdC+ac1QjgtjiMI2xFdBEJ7ypkGAHfoCw=="
   }
 }
