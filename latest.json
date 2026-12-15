@@ -1,16 +1,16 @@
 {
-  "version": "2.33.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.2/Vintcompt-2.33.2-mac.asar.gz",
-  "sha256": "ebbcf098d18d97c2841e9a296dccdc172f8c04d6dba7ad8650122c195f12cd08",
-  "size": 14526895,
+  "version": "2.34.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.0/Vintcompt-2.34.0-mac.asar.gz",
+  "sha256": "4bb2acecab01b126369ef83b2b5a8d8ec18161f19d0fcf8a548082d1981d0abf",
+  "size": 14528482,
   "date": "2026-12-15",
-  "notes": "Correctif : en plein écran, la fenêtre Vintcompt ne disparaît plus sur le côté (l'icône reste dans le Dock)",
-  "sig": "efpZqfyNv2vP0M+qq1qNRcjcrbOy3unJwCWgn9Y2R3IXE79dy16/ZpdC+ac1QjgtjiMI2xFdBEJ7ypkGAHfoCw==",
+  "notes": "Partenaire : comptes du connecteur listés (johanacheteur3), ses lots avec leur bénéfice, message à chaque vente finalisée avec le bénéfice du mois, récap le dernier jour du mois.",
+  "sig": "wVTyotc+DgTEirY1LAyCUjHvuVtvo8G7MlWH4CZgzxNCkuIRuW1ZAZYFpAJsZrVWmFmSgvljqZlH9Ju1SJj+Dw==",
   "mac": {
-    "version": "2.33.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.2/Vintcompt-2.33.2-mac.asar.gz",
-    "sha256": "ebbcf098d18d97c2841e9a296dccdc172f8c04d6dba7ad8650122c195f12cd08",
-    "size": 14526895,
-    "sig": "efpZqfyNv2vP0M+qq1qNRcjcrbOy3unJwCWgn9Y2R3IXE79dy16/ZpdC+ac1QjgtjiMI2xFdBEJ7ypkGAHfoCw=="
+    "version": "2.34.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.0/Vintcompt-2.34.0-mac.asar.gz",
+    "sha256": "4bb2acecab01b126369ef83b2b5a8d8ec18161f19d0fcf8a548082d1981d0abf",
+    "size": 14528482,
+    "sig": "wVTyotc+DgTEirY1LAyCUjHvuVtvo8G7MlWH4CZgzxNCkuIRuW1ZAZYFpAJsZrVWmFmSgvljqZlH9Ju1SJj+Dw=="
   }
 }
