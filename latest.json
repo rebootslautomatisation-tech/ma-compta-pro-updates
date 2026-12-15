@@ -1,16 +1,16 @@
 {
-  "version": "2.34.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.1/Vintcompt-2.34.1-mac.asar.gz",
-  "sha256": "0f1136875a922b770576d9fba95b3ddfeacaf9eefb69c2b05a436ae7f8c66665",
-  "size": 14528701,
+  "version": "2.34.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.2/Vintcompt-2.34.2-mac.asar.gz",
+  "sha256": "a1b7b0fbb29641710010162618350eb9f4ebe19da06b488f6567e21ce2913cbf",
+  "size": 14528676,
   "date": "2026-12-15",
-  "notes": "Ventes finalisées enfin reconnues dans les mails Vinted (bénéfice validé, partenaire), sans rafale de messages pour les anciennes.",
-  "sig": "48+nxXi2Xc4lHP9sxkb94x5w0ytDKFVPQ65hfkN57/RpCs1bDb+IBU+TZAjfRZwMeCW9CACVeeJmSA3nUWOsDA==",
+  "notes": "Chiffre d'affaires en attente jusqu'au mail Vinted « transaction finalisée » (filet de sécurité 60 jours), pour coller au montant en attente sur Vinted.",
+  "sig": "PSUt2YeseFYUpuC63q++jh0KaS4bwPFOvsA4/SFflA6AEuD+UATV6NvhuuuEkF4YoDVDclM7NTNVWS5Qag/bDQ==",
   "mac": {
-    "version": "2.34.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.1/Vintcompt-2.34.1-mac.asar.gz",
-    "sha256": "0f1136875a922b770576d9fba95b3ddfeacaf9eefb69c2b05a436ae7f8c66665",
-    "size": 14528701,
-    "sig": "48+nxXi2Xc4lHP9sxkb94x5w0ytDKFVPQ65hfkN57/RpCs1bDb+IBU+TZAjfRZwMeCW9CACVeeJmSA3nUWOsDA=="
+    "version": "2.34.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.2/Vintcompt-2.34.2-mac.asar.gz",
+    "sha256": "a1b7b0fbb29641710010162618350eb9f4ebe19da06b488f6567e21ce2913cbf",
+    "size": 14528676,
+    "sig": "PSUt2YeseFYUpuC63q++jh0KaS4bwPFOvsA4/SFflA6AEuD+UATV6NvhuuuEkF4YoDVDclM7NTNVWS5Qag/bDQ=="
   }
 }
