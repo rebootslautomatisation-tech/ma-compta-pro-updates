@@ -1,16 +1,16 @@
 {
-  "version": "2.34.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.0/Vintcompt-2.34.0-mac.asar.gz",
-  "sha256": "4bb2acecab01b126369ef83b2b5a8d8ec18161f19d0fcf8a548082d1981d0abf",
-  "size": 14528482,
+  "version": "2.34.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.1/Vintcompt-2.34.1-mac.asar.gz",
+  "sha256": "0f1136875a922b770576d9fba95b3ddfeacaf9eefb69c2b05a436ae7f8c66665",
+  "size": 14528701,
   "date": "2026-12-15",
-  "notes": "Partenaire : comptes du connecteur listés (johanacheteur3), ses lots avec leur bénéfice, message à chaque vente finalisée avec le bénéfice du mois, récap le dernier jour du mois.",
-  "sig": "wVTyotc+DgTEirY1LAyCUjHvuVtvo8G7MlWH4CZgzxNCkuIRuW1ZAZYFpAJsZrVWmFmSgvljqZlH9Ju1SJj+Dw==",
+  "notes": "Ventes finalisées enfin reconnues dans les mails Vinted (bénéfice validé, partenaire), sans rafale de messages pour les anciennes.",
+  "sig": "48+nxXi2Xc4lHP9sxkb94x5w0ytDKFVPQ65hfkN57/RpCs1bDb+IBU+TZAjfRZwMeCW9CACVeeJmSA3nUWOsDA==",
   "mac": {
-    "version": "2.34.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.0/Vintcompt-2.34.0-mac.asar.gz",
-    "sha256": "4bb2acecab01b126369ef83b2b5a8d8ec18161f19d0fcf8a548082d1981d0abf",
-    "size": 14528482,
-    "sig": "wVTyotc+DgTEirY1LAyCUjHvuVtvo8G7MlWH4CZgzxNCkuIRuW1ZAZYFpAJsZrVWmFmSgvljqZlH9Ju1SJj+Dw=="
+    "version": "2.34.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.34.1/Vintcompt-2.34.1-mac.asar.gz",
+    "sha256": "0f1136875a922b770576d9fba95b3ddfeacaf9eefb69c2b05a436ae7f8c66665",
+    "size": 14528701,
+    "sig": "48+nxXi2Xc4lHP9sxkb94x5w0ytDKFVPQ65hfkN57/RpCs1bDb+IBU+TZAjfRZwMeCW9CACVeeJmSA3nUWOsDA=="
   }
 }
