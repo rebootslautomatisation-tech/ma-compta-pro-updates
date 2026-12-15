@@ -1,16 +1,16 @@
 {
-  "version": "2.33.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.0/Vintcompt-2.33.0-mac.asar.gz",
-  "sha256": "88a2a63c83dfc60536ab8786851da33f5eab9005a21480863593c246eac538c5",
-  "size": 14524227,
-  "date": "2026-12-13",
-  "notes": "Nouvel écran Partenaire : achats faits par ses comptes acheteurs, ses articles vendus en premier, sa part de 20 % du bénéfice une fois la vente finalisée, récap par mois, versements et reste à payer.",
-  "sig": "IfkRlpZ+S4K5qpCCY6n5Jfvv/+rJy6u0ko7+nAAZZ8b4UXauOprXhxD1uVYyIav2UnI2Cgk4q2+yO/vlwA21Bw==",
+  "version": "2.33.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.1/Vintcompt-2.33.1-mac.asar.gz",
+  "sha256": "a360c6fd2115e13db1348ab5a11c7b861fea4f50e26bf8954f5b61da51e276d5",
+  "size": 14526925,
+  "date": "2026-12-15",
+  "notes": "Vintcompt se lance tout seul en fond à l'ouverture du Mac (icône dans la barre des menus, réglable dans Paramètres → Démarrage) ; fin de la demande de mot de passe du trousseau « Ma Compta Pro Safe Storage »",
+  "sig": "cHs8F/X6g6m8z1Bw8zfWdSkbj41RQ0AySZl/dAFirua69mvS+iyFJHd6m8S6HBqLL6QK1WXROsm5Ze249RuNDA==",
   "mac": {
-    "version": "2.33.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.0/Vintcompt-2.33.0-mac.asar.gz",
-    "sha256": "88a2a63c83dfc60536ab8786851da33f5eab9005a21480863593c246eac538c5",
-    "size": 14524227,
-    "sig": "IfkRlpZ+S4K5qpCCY6n5Jfvv/+rJy6u0ko7+nAAZZ8b4UXauOprXhxD1uVYyIav2UnI2Cgk4q2+yO/vlwA21Bw=="
+    "version": "2.33.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.33.1/Vintcompt-2.33.1-mac.asar.gz",
+    "sha256": "a360c6fd2115e13db1348ab5a11c7b861fea4f50e26bf8954f5b61da51e276d5",
+    "size": 14526925,
+    "sig": "cHs8F/X6g6m8z1Bw8zfWdSkbj41RQ0AySZl/dAFirua69mvS+iyFJHd6m8S6HBqLL6QK1WXROsm5Ze249RuNDA=="
   }
 }
