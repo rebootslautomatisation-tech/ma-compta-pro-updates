@@ -1,16 +1,16 @@
 {
-  "version": "2.40.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.40.0/Vintcompt-2.40.0-mac.asar.gz",
-  "sha256": "3e0b6c7765e26efe058c74baa02ab3a99897c276b19cfdb914ab093e9e8ab367",
-  "size": 14571085,
+  "version": "2.41.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.41.0/Vintcompt-2.41.0-mac.asar.gz",
+  "sha256": "f6a4dcd95ebbf27da40a5197931cc6d9057d2409d06a090b66747e89a0e36fd0",
+  "size": 14572621,
   "date": "2026-12-16",
-  "notes": "Dossier « Photos annonces » : mets tes photos en vrac, Vintcompt les sépare par article et prépare les annonces dans le Hub Vinted. Les titres suivent les fiches du stock pour que la vente se relie toute seule.",
-  "sig": "3wXRe23Ss5A8Mx00NU5Oj1jHNrSNW6OSrGya227KoAao6D+jiTWPZAsDCd9AvXn6SqSO638s+lzDtKqD0UASCA==",
+  "notes": "Page téléphone refaite : réception des colis entièrement sur le téléphone (photo, vérification, validation), tableau de bord et inventaire, avec le look de l'appli.",
+  "sig": "TnJpYnLT9hgT+sOsY29IZedegdGkbuDcWC/f26i0bNLAPphIrIoUNXi/6d3YkIStgjN10C5k1Ozv28HIhsCEBg==",
   "mac": {
-    "version": "2.40.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.40.0/Vintcompt-2.40.0-mac.asar.gz",
-    "sha256": "3e0b6c7765e26efe058c74baa02ab3a99897c276b19cfdb914ab093e9e8ab367",
-    "size": 14571085,
-    "sig": "3wXRe23Ss5A8Mx00NU5Oj1jHNrSNW6OSrGya227KoAao6D+jiTWPZAsDCd9AvXn6SqSO638s+lzDtKqD0UASCA=="
+    "version": "2.41.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.41.0/Vintcompt-2.41.0-mac.asar.gz",
+    "sha256": "f6a4dcd95ebbf27da40a5197931cc6d9057d2409d06a090b66747e89a0e36fd0",
+    "size": 14572621,
+    "sig": "TnJpYnLT9hgT+sOsY29IZedegdGkbuDcWC/f26i0bNLAPphIrIoUNXi/6d3YkIStgjN10C5k1Ozv28HIhsCEBg=="
   }
 }
