@@ -1,16 +1,16 @@
 {
-  "version": "2.38.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.2/Vintcompt-2.38.2-mac.asar.gz",
-  "sha256": "d74ff5aeb9785b7f2858dfd61b564f7bd9662c1093444376b08968ed5982589e",
-  "size": 14550128,
+  "version": "2.39.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.0/Vintcompt-2.39.0-mac.asar.gz",
+  "sha256": "490fd9883dce90db98e0c2a6a351b4e3ef8d83c21b0bc38e631c6ad36123a2ce",
+  "size": 14564181,
   "date": "2026-12-16",
-  "notes": "Achats : calendrier des achats par jour, plusieurs photos par achat, fiches sur 2 colonnes, « doublon possible » seulement si le montant est le même. Partenaire : ses lots avec photos et détail au clic.",
-  "sig": "9vFgMWm6fl+lX+1UYXkM/KWmRgf+Ac5cf3REr9U+1BWLvwjxaH3vU2luBhqj33kjL0fs++7X/u4/xxvi/aiTAg==",
+  "notes": "Comptes vendeurs Vinted reliés (ventes, colis, finalisations), bordereaux imprimés ensemble chaque jour à 16 h avec le PDF du jour, activité ventes seules 50/50 (Sacoche)",
+  "sig": "EaDsdzRWWgth9ZnTmo/e+TN8ucRXAK1SKkQidDWHXYN5WkoVcnO9RHyjil5YWke9f3IiDl4Phs2Vug/95UpyDQ==",
   "mac": {
-    "version": "2.38.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.2/Vintcompt-2.38.2-mac.asar.gz",
-    "sha256": "d74ff5aeb9785b7f2858dfd61b564f7bd9662c1093444376b08968ed5982589e",
-    "size": 14550128,
-    "sig": "9vFgMWm6fl+lX+1UYXkM/KWmRgf+Ac5cf3REr9U+1BWLvwjxaH3vU2luBhqj33kjL0fs++7X/u4/xxvi/aiTAg=="
+    "version": "2.39.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.0/Vintcompt-2.39.0-mac.asar.gz",
+    "sha256": "490fd9883dce90db98e0c2a6a351b4e3ef8d83c21b0bc38e631c6ad36123a2ce",
+    "size": 14564181,
+    "sig": "EaDsdzRWWgth9ZnTmo/e+TN8ucRXAK1SKkQidDWHXYN5WkoVcnO9RHyjil5YWke9f3IiDl4Phs2Vug/95UpyDQ=="
   }
 }
