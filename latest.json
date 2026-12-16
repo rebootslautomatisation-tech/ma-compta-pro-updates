@@ -1,16 +1,16 @@
 {
-  "version": "2.39.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.0/Vintcompt-2.39.0-mac.asar.gz",
-  "sha256": "490fd9883dce90db98e0c2a6a351b4e3ef8d83c21b0bc38e631c6ad36123a2ce",
-  "size": 14564181,
+  "version": "2.39.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.1/Vintcompt-2.39.1-mac.asar.gz",
+  "sha256": "f19848bbe8b2f82e7761475c2cf679b8d53dd44a0502edf1ffc2c229350b685a",
+  "size": 14564390,
   "date": "2026-12-16",
-  "notes": "Comptes vendeurs Vinted reliés (ventes, colis, finalisations), bordereaux imprimés ensemble chaque jour à 16 h avec le PDF du jour, activité ventes seules 50/50 (Sacoche)",
-  "sig": "EaDsdzRWWgth9ZnTmo/e+TN8ucRXAK1SKkQidDWHXYN5WkoVcnO9RHyjil5YWke9f3IiDl4Phs2Vug/95UpyDQ==",
+  "notes": "Factures Qonto : chaque commande a bien sa propre facture, même quand deux clients paient le même prix le même jour. Les factures manquantes sont créées toutes seules.",
+  "sig": "zjhtTAJ+RilNDpotMWrvDN4MqNaUyWmZXdVOzSzXMkjw42cNSOUHt4bSP7v7s7qSYS4qHSG6Yy9sb1Z62Iy3DA==",
   "mac": {
-    "version": "2.39.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.0/Vintcompt-2.39.0-mac.asar.gz",
-    "sha256": "490fd9883dce90db98e0c2a6a351b4e3ef8d83c21b0bc38e631c6ad36123a2ce",
-    "size": 14564181,
-    "sig": "EaDsdzRWWgth9ZnTmo/e+TN8ucRXAK1SKkQidDWHXYN5WkoVcnO9RHyjil5YWke9f3IiDl4Phs2Vug/95UpyDQ=="
+    "version": "2.39.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.1/Vintcompt-2.39.1-mac.asar.gz",
+    "sha256": "f19848bbe8b2f82e7761475c2cf679b8d53dd44a0502edf1ffc2c229350b685a",
+    "size": 14564390,
+    "sig": "zjhtTAJ+RilNDpotMWrvDN4MqNaUyWmZXdVOzSzXMkjw42cNSOUHt4bSP7v7s7qSYS4qHSG6Yy9sb1Z62Iy3DA=="
   }
 }
