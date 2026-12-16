@@ -1,16 +1,16 @@
 {
-  "version": "2.39.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.1/Vintcompt-2.39.1-mac.asar.gz",
-  "sha256": "f19848bbe8b2f82e7761475c2cf679b8d53dd44a0502edf1ffc2c229350b685a",
-  "size": 14564390,
+  "version": "2.40.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.40.0/Vintcompt-2.40.0-mac.asar.gz",
+  "sha256": "3e0b6c7765e26efe058c74baa02ab3a99897c276b19cfdb914ab093e9e8ab367",
+  "size": 14571085,
   "date": "2026-12-16",
-  "notes": "Factures Qonto : chaque commande a bien sa propre facture, même quand deux clients paient le même prix le même jour. Les factures manquantes sont créées toutes seules.",
-  "sig": "zjhtTAJ+RilNDpotMWrvDN4MqNaUyWmZXdVOzSzXMkjw42cNSOUHt4bSP7v7s7qSYS4qHSG6Yy9sb1Z62Iy3DA==",
+  "notes": "Dossier « Photos annonces » : mets tes photos en vrac, Vintcompt les sépare par article et prépare les annonces dans le Hub Vinted. Les titres suivent les fiches du stock pour que la vente se relie toute seule.",
+  "sig": "3wXRe23Ss5A8Mx00NU5Oj1jHNrSNW6OSrGya227KoAao6D+jiTWPZAsDCd9AvXn6SqSO638s+lzDtKqD0UASCA==",
   "mac": {
-    "version": "2.39.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.39.1/Vintcompt-2.39.1-mac.asar.gz",
-    "sha256": "f19848bbe8b2f82e7761475c2cf679b8d53dd44a0502edf1ffc2c229350b685a",
-    "size": 14564390,
-    "sig": "zjhtTAJ+RilNDpotMWrvDN4MqNaUyWmZXdVOzSzXMkjw42cNSOUHt4bSP7v7s7qSYS4qHSG6Yy9sb1Z62Iy3DA=="
+    "version": "2.40.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.40.0/Vintcompt-2.40.0-mac.asar.gz",
+    "sha256": "3e0b6c7765e26efe058c74baa02ab3a99897c276b19cfdb914ab093e9e8ab367",
+    "size": 14571085,
+    "sig": "3wXRe23Ss5A8Mx00NU5Oj1jHNrSNW6OSrGya227KoAao6D+jiTWPZAsDCd9AvXn6SqSO638s+lzDtKqD0UASCA=="
   }
 }
