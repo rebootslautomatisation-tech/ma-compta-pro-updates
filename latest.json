@@ -1,16 +1,16 @@
 {
-  "version": "2.38.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.1/Vintcompt-2.38.1-mac.asar.gz",
-  "sha256": "261fec14353b7eb20933580b1855ccf4a7ab08efaaeceac67c39da4995f1020a",
-  "size": 14547660,
+  "version": "2.38.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.2/Vintcompt-2.38.2-mac.asar.gz",
+  "sha256": "d74ff5aeb9785b7f2858dfd61b564f7bd9662c1093444376b08968ed5982589e",
+  "size": 14550128,
   "date": "2026-12-16",
-  "notes": "Comptes acheteurs Vinted : bouton « Se connecter dans une fenêtre » (fenêtre Chrome à part qui se ferme toute seule une fois connecté, plus de cookie à copier) et renouvellement automatique de la connexion toutes les 6 h sur Mac.",
-  "sig": "rD0x6bMc8TQXwofoL/waD/HtpUatQtw1z5jOG6lfFvlBGofxOz1JQvulYjjYx1t1eRRTkJ2xnLnsz+3+oEwtAQ==",
+  "notes": "Achats : calendrier des achats par jour, plusieurs photos par achat, fiches sur 2 colonnes, « doublon possible » seulement si le montant est le même. Partenaire : ses lots avec photos et détail au clic.",
+  "sig": "9vFgMWm6fl+lX+1UYXkM/KWmRgf+Ac5cf3REr9U+1BWLvwjxaH3vU2luBhqj33kjL0fs++7X/u4/xxvi/aiTAg==",
   "mac": {
-    "version": "2.38.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.1/Vintcompt-2.38.1-mac.asar.gz",
-    "sha256": "261fec14353b7eb20933580b1855ccf4a7ab08efaaeceac67c39da4995f1020a",
-    "size": 14547660,
-    "sig": "rD0x6bMc8TQXwofoL/waD/HtpUatQtw1z5jOG6lfFvlBGofxOz1JQvulYjjYx1t1eRRTkJ2xnLnsz+3+oEwtAQ=="
+    "version": "2.38.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.2/Vintcompt-2.38.2-mac.asar.gz",
+    "sha256": "d74ff5aeb9785b7f2858dfd61b564f7bd9662c1093444376b08968ed5982589e",
+    "size": 14550128,
+    "sig": "9vFgMWm6fl+lX+1UYXkM/KWmRgf+Ac5cf3REr9U+1BWLvwjxaH3vU2luBhqj33kjL0fs++7X/u4/xxvi/aiTAg=="
   }
 }
