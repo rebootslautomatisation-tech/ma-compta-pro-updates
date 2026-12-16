@@ -1,5 +1,6 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Vintcompt · lecture seule</title>
-<style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Vintcompt</title>
+<link rel="apple-touch-icon" href="icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vintcompt"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4FD"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0C17">
+<style id="base">
 :root{--b:#2F5BFF;--bs:#EEF2FF;--t:#0F1115;--t2:#5B6270;--l:#E6E8EE;--bg:#F4F5F7;--p:#fff;--r:#D92D20}
 @media (prefers-color-scheme:dark){:root{--bs:rgba(47,91,255,.16);--t:#F2F3F5;--t2:#9AA1AD;--l:#262A33;--bg:#0B0B0F;--p:#16181D}}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t)}
@@ -15,33 +16,474 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
 </style></head><body><div class="w"><div class="logo" id="lg">Vintcompt</div><div class="bar"><i></i></div><h1 id="h1">Suivi de l'activité</h1><div class="sub" id="upd">Chargement…</div><span class="pill">Lecture seule</span><div id="app"></div>
 <div class="foot">Vintcompt · Powered by Reboot SL · cette page ne peut rien modifier</div></div>
 <script>
+/* Réception : règles communes à l'appli (reception.js) et à la page téléphone (phone/phone.js, qui embarque ce fichier).
+   Aucun accès aux données ni à l'écran ici : la fiche d'un jeu est donnée par « getFiche(id) » → { name, estCost }. */
+(function (root) {
+  "use strict";
+  const r2 = (n) => Math.round((n || 0) * 100) / 100;
+  const num = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? NaN : n; };
+  const norm = (s) => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const eur = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n || 0);
+  const MODELS = ["Switch OLED", "Switch 2", "Switch originale", "Switch Lite"];
+  // check-list d'inspection : rien coché = rien noté ; cases cochées = OK, les autres sont notées « non vérifié/KO »
+  const CHECKS = {
+    console: [["test", "Testée en console, elle démarre"], ["ecran", "Écran sans rayure ni pixel mort"], ["boutons", "Boutons OK"], ["joycon", "Joy-Con sans dérive"], ["batterie", "Batterie tient la charge"]],
+    jeu: [["origine", "Cartouche d'origine (pas une fausse)"], ["test", "Testé en console"]],
+    autre: [["test", "Testé, il fonctionne"]],
+    accessoire: []
+  };
+  // accessoires (docks, chargeurs, adaptateurs…) : PAS en stock, leur part du prix va dans les charges générales
+  const ACCS = ["Dock Switch", "Dock Switch OLED", "Chargeur Switch", "Adaptateur secteur Switch", "Câble HDMI", "Support Joy-Con (grip)"];
+  // « autre article » : revendu seul, donc EN stock (manette Pro, Joy-Con, Amiibo, jeu d'une autre console…)
+  const OTHERS = ["Manette Pro Switch", "Paire de Joy-Con", "Joy-Con gauche", "Joy-Con droit", "Amiibo", "Jeu PS4", "Jeu 3DS"];
+  const TYPES = ["console", "jeu", "autre", "accessoire"];
+  const ICON = { console: "🎮 Console", jeu: "💿 Jeu", autre: "📦 Autre article", accessoire: "🔌 Accessoire" };
+  const newLine = (type) => ({ type: CHECKS[type] ? type : "jeu", model: "", serial4: "", ficheId: "", guess: "", name: "", box: false, checks: {}, note: "", newName: "", newCost: "", est: "", cost: "", ai: false, check: false });
+  // jeu sans fiche : ficheId = "new:" → on tape le nom (newName) et le coût estimé (newCost) de la fiche à créer
+  const isNew = (l) => l.type === "jeu" && String(l.ficheId || "").startsWith("new:");
+
+  function make(getFiche) {
+    // fiche existante sans coût estimé (fiche créée d'avance, sans prix) : le coût est à taper à la réception
+    const noCost = (l) => { if (l.type !== "jeu" || isNew(l) || !l.ficheId) return false; const f = getFiche(l.ficheId); return !!f && !(+f.estCost > 0); };
+    // ligne reconnue (rien à compléter) ? Les reconnues passent en haut, celles à compléter en bas.
+    const done = (l) => l.locked || (l.type === "jeu" ? !!l.ficheId && !isNew(l) && !l.check && !(noCost(l) && !(num(l.newCost) > 0)) : l.type === "console" ? !!l.model : !!String(l.name || "").trim());
+    const sortLines = (ls) => ls.filter(done).concat(ls.filter((l) => !done(l)));
+    // même objet ? (pour ne pas rajouter ce qui est déjà dans les lignes gardées)
+    function same(a, b) {
+      if (a.type !== b.type) return false;
+      if (a.type === "console") return !a.model || !b.model || a.model === b.model;
+      if (a.type === "jeu") return isNew(a) || isNew(b) ? norm(a.newName || a.guess) === norm(b.newName || b.guess) : a.ficheId === b.ficheId;
+      return norm(a.name) === norm(b.name);
+    }
+    // nouvelle analyse : les lignes de Gemini sont remplacées ; celles touchées à la main sont gardées (et pas doublées)
+    function merge(lines, fresh) {
+      const kept = lines.filter((l) => !l.ai), left = fresh.slice();
+      kept.forEach((k) => { const j = left.findIndex((x) => same(k, x)); if (j >= 0) left.splice(j, 1); });
+      return sortLines(kept.concat(left));
+    }
+    // jeu dont le coût estimé se tape dans la ligne (nouvelle fiche ou fiche sans prix) : ce coût estimé sert au prorata,
+    // le champ « coût € » du haut n'est pas un coût fixé (avant 2.32.1, un montant tapé là prenait tout et les autres jeux se partageaient le reste)
+    const needEst = (l) => l.type === "jeu" && !l.locked && (isNew(l) || noCost(l));
+    function fixedOf(l) {
+      if (l.locked) return r2(+l.lockedCost || 0);
+      if (needEst(l)) return null;
+      const s = String(l.cost == null ? "" : l.cost).trim(); if (s === "") return null;
+      const v = num(s); return isNaN(v) || v < 0 ? null : r2(v);
+    }
+    function est(l) {
+      if (l.type === "jeu") { if (isNew(l) || noCost(l)) return Math.max(0, num(l.newCost) || 0); const f = l.ficheId ? getFiche(l.ficheId) : null; return +(f && f.estCost) || 0; }
+      if (l.type === "autre") return Math.max(0, num(l.est) || 0);
+      return 0;
+    }
+    // ---------- répartition du prix payé ----------
+    // 1) les coûts tapés à la main (et les articles déjà vendus) sont gardés ;
+    // 2) le reste : jeux au coût estimé de leur fiche, « autres » à leur coût estimé, le solde sur la console
+    //    (ou, sans console, sur les accessoires) ; sans console ni accessoire : au prorata des coûts estimés.
+    // Si les coûts estimés dépassent le prix payé : au prorata, la console à 0 € (jamais plus que le prix payé au total).
+    function split(p, lines) {
+      const total = +p.total || 0, out = lines.map(() => 0), info = { over: false, squeezed: false };
+      let rest = total; const free = [];
+      lines.forEach((l, i) => { const f = fixedOf(l); if (f == null) free.push(i); else { out[i] = f; rest = r2(rest - f); } });
+      if (rest < -0.005) info.over = true;
+      rest = Math.max(0, r2(rest));
+      if (free.length) {
+        const absorb = free.some((i) => lines[i].type === "console") ? "console" : free.some((i) => lines[i].type === "accessoire") ? "accessoire" : "";
+        const abs = free.filter((i) => lines[i].type === absorb), oth = free.filter((i) => lines[i].type !== absorb);
+        const sumE = oth.reduce((s, i) => s + est(lines[i]), 0);
+        if (abs.length && sumE <= rest + 0.005) {
+          oth.forEach((i) => { out[i] = r2(est(lines[i])); });
+          const left = r2(rest - sumE), each = r2(left / abs.length);
+          abs.forEach((i, k) => { out[i] = k === abs.length - 1 ? r2(left - each * (abs.length - 1)) : each; });
+        } else {
+          if (abs.length) info.squeezed = true;
+          const base = abs.length ? oth : free, sum = base.reduce((s, i) => s + est(lines[i]), 0);
+          base.forEach((i) => { out[i] = r2(sum > 0 ? est(lines[i]) / sum * rest : rest / base.length); });
+          const last = base[base.length - 1];
+          out[last] = r2(out[last] + r2(rest - base.reduce((s, i) => s + out[i], 0)));
+        }
+      }
+      out.info = info;
+      return out;
+    }
+    // premier point qui empêche de valider : { i, msg } ou null (i = ligne concernée, -1 = l'ensemble)
+    function problem(p, lines) {
+      const multi = lines.length > 1;
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i], no = (msg) => ({ i, msg });
+        if (l.locked) continue;
+        if (l.type === "console" && !l.model) return no("Choisis le modèle de chaque console");
+        if (l.type === "jeu" && !l.ficheId) return no("Choisis le jeu de chaque ligne (ou retire la ligne)");
+        if (isNew(l) && !String(l.newName || "").trim()) return no("Donne un nom à la nouvelle fiche");
+        if (isNew(l) && multi && !(num(l.newCost) > 0) && fixedOf(l) == null) return no("Indique le coût estimé de la nouvelle fiche « " + l.newName.trim() + " » (sinon elle resterait à 0 €)");
+        if (noCost(l) && !(num(l.newCost) > 0) && fixedOf(l) == null) { const f = getFiche(l.ficheId); return no("Indique le coût estimé de « " + (f ? f.name : "ce jeu") + " » : sa fiche n'a pas encore de prix"); }
+        if (l.type === "jeu" && l.check) return no("Vérifie les jeux marqués « à vérifier » (choisis le bon jeu ou clique « C'est bien ce jeu »)");
+        if (l.type === "accessoire" && !l.name.trim()) return no("Indique le nom de chaque accessoire (ex. Dock Switch)");
+        if (l.type === "autre" && !l.name.trim()) return no("Indique le nom de chaque autre article (ex. Manette Pro)");
+        if (l.type === "console" && !/^\d{4}$/.test(l.serial4 || "")) return no("Tape les 4 derniers chiffres du n° de série de chaque console (obligatoire)");
+        if (!needEst(l) && String(l.cost || "").trim() !== "" && fixedOf(l) == null) return no("Coût d'une ligne illisible");
+      }
+      return split(p, lines).info.over ? { i: -1, msg: "Les coûts tapés dépassent le prix payé (" + eur(p.total) + ")" } : null;
+    }
+    return { noCost, done, sortLines, same, merge, needEst, fixedOf, est, split, problem };
+  }
+  root.RcCalc = { make, MODELS, CHECKS, ACCS, OTHERS, TYPES, ICON, newLine, isNew, num, r2, norm };
+})(window);
+
+/* Page téléphone de Hugo (lien own_…) : Réception, Tableau de bord, Inventaire.
+   Le Mac envoie un résumé (<id>) ; le téléphone écrit dans deux boîtes (<id>_in : pointages et réceptions validées, <id>_ph : photos) ;
+   le Mac répond dans <id>_rc (articles reconnus sur les photos, résultat de chaque réception). Voir share.js.
+   Le téléphone ne touche jamais à la base lui-même : c'est Vintcompt, sur le Mac, qui contrôle et enregistre. */
+(function () {
+  "use strict";
+  const K = window.RcCalc, CSS = ":root{--br:#6D4AFF;--brs:#EEEAFF;--brt:#5B38EE;--bg:#F6F4FD;--p:#fff;--el:#F3F0FC;--l:#EBE7F8;--l2:#DCD6F0;--t:#1A1530;--t2:#5D5775;--m:#7A7493;--li:#D9F99D;--lit:#2C4A06;--or:#FFEDD5;--ort:#9A3412;--re:#FEE2E2;--ret:#B42318;--ok:#4D7C0F;--sh:0 1px 2px rgba(26,21,48,.04),0 6px 20px -10px rgba(109,74,255,.18);--sb:env(safe-area-inset-bottom,0px);--stp:env(safe-area-inset-top,0px);color-scheme:light dark}\n@media (prefers-color-scheme:dark){:root{--brs:rgba(109,74,255,.22);--brt:#B9A8FF;--bg:#0E0C17;--p:#17142A;--el:#1D1933;--l:#2A2545;--l2:#3A3358;--t:#F3F1FB;--t2:#BDB6D6;--m:#9A93B5;--li:rgba(132,204,22,.16);--lit:#BEF264;--or:rgba(249,115,22,.18);--ort:#FDBA74;--re:rgba(248,113,113,.16);--ret:#FCA5A5;--ok:#BEF264;--sh:none}}\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 -apple-system,BlinkMacSystemFont,\"SF Pro Text\",Inter,system-ui,sans-serif}\nbody.lock{overflow:hidden}\nbutton,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}\nsvg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}\nsmall{display:block;font-size:12.5px;color:var(--m)}h2{font-size:17px;letter-spacing:-.01em;margin:24px 4px 10px}.hint{font-size:13px;color:var(--m);margin:8px 4px}.bad{color:var(--ret)!important}.good{color:var(--ok)!important}\n.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:calc(var(--stp) + 14px) 18px 10px;background:var(--bg)}\n.top h1{margin:0;font-size:27px;font-weight:800;letter-spacing:-.03em}.st{font-size:12.5px;color:var(--m);text-align:right}.st.warn{color:var(--ort);font-weight:600}\n#main{max-width:640px;margin:0 auto;padding:4px 14px calc(var(--sb) + 96px)}\n#nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;background:var(--p);border-top:1px solid var(--l);padding:8px 10px calc(var(--sb) + 8px)}\n#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:46px;justify-content:center;font-size:11.5px;font-weight:600;color:var(--m);position:relative}\n#nav button[aria-current=true]{color:var(--brt)}#nav i{position:absolute;top:-2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--br);color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;text-align:center;padding:0 5px}\n.card{background:var(--p);border:1px solid var(--l);border-radius:18px;box-shadow:var(--sh);overflow:hidden}.pad{padding:14px}.ctr{text-align:center;padding:28px 18px}.ctr h2{margin:6px 0}.emo{font-size:38px}\n.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row h2{margin:0}.mt{margin:20px 4px 10px}\n.search,.found input,.line input:not([type=checkbox]),.line select{width:100%;min-height:46px;font-size:16px;padding:10px 13px;border:1px solid var(--l2);border-radius:13px;background:var(--p);outline:none;-webkit-appearance:none;appearance:none}\n.line select{background:var(--el) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238B6CFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E\") no-repeat right 13px center;padding-right:32px;text-overflow:ellipsis}input:focus,select:focus{border-color:var(--br)!important;box-shadow:0 0 0 3px var(--brs)}::placeholder{color:var(--m);opacity:.8}\n.chips{display:flex;gap:8px;overflow-x:auto;margin:12px -14px;padding:0 14px;scrollbar-width:none}.chips::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}\n.chips button,.chip{flex-shrink:0;min-height:38px;padding:0 15px;border-radius:999px;background:var(--p);border:1px solid var(--l2);font-size:14px;font-weight:600;color:var(--t2)}.chips button[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#fff}\n.pc{display:flex;align-items:center;gap:12px;width:100%;padding:11px;margin-bottom:10px}.pc:active,.opt:active{background:var(--el)}\n.th{position:relative;width:64px;height:64px;border-radius:13px;background:var(--brs);display:grid;place-items:center;font-size:24px;flex-shrink:0;overflow:hidden}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.pm{flex:1;min-width:0}.pm b{display:block;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr{font-weight:700;align-self:flex-start;padding-top:1px}\n.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.tag{display:inline-block;flex-shrink:0;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--el);color:var(--t2)}.tag.or{background:var(--or);color:var(--ort)}.tag.li{background:var(--li);color:var(--lit)}.tag.vi{background:var(--brs);color:var(--brt)}.tag.re{background:var(--re);color:var(--ret)}\n.empty{text-align:center;color:var(--m);padding:44px 16px}.note{border-radius:13px;padding:11px 13px;font-size:14px;background:var(--brs);color:var(--brt);margin:10px 0}.note.or{background:var(--or);color:var(--ort)}.note.re{background:var(--re);color:var(--ret)}\n.lk{font-weight:700;text-decoration:underline;padding:6px 0}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:14px;background:var(--br);color:#fff;font-weight:700;position:relative}.btn:active{opacity:.85}.btn.big{width:100%;min-height:54px;font-size:16.5px}.btn.soft{background:var(--brs);color:var(--brt)}.btn.off{opacity:.5}.btn input{position:absolute;inset:0;opacity:0;width:100%;font-size:0}\n#sheet,#pick{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:translateY(28px);opacity:0;visibility:hidden;transition:transform .2s,opacity .2s,visibility 0s .2s;display:flex;flex-direction:column}#pick{z-index:11}#sheet.on,#pick.on{transform:none;opacity:1;visibility:visible;transition:transform .2s,opacity .2s}\n.sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(var(--stp) + 8px) 16px 8px 6px;background:var(--bg);border-bottom:1px solid var(--l)}.sh>div{flex:1;min-width:0}.sh b,.sh small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sh strong{font-size:17px}\n.ic{width:44px;height:44px;display:grid;place-items:center;color:var(--t2);flex-shrink:0}\n.sb{flex:1;width:100%;max-width:640px;margin:0 auto;padding:14px 14px 30px}\n.strip{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 14px;padding:0 14px;scrollbar-width:none}.strip img{height:132px;min-width:90px;border-radius:13px;background:var(--el);object-fit:cover}.strip.mine{margin-top:12px;margin-bottom:0}.strip.mine img{height:84px;min-width:60px}\n.wait{display:flex;align-items:center;gap:13px;background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px;margin:12px 0;text-align:left}.wait i{width:24px;height:24px;border-radius:50%;border:3px solid var(--brs);border-top-color:var(--br);animation:sp 1s linear infinite;flex-shrink:0}.wait.late i{border-color:var(--or);border-top-color:#F97316}@keyframes sp{to{transform:rotate(1turn)}}\n.line{margin-bottom:12px;scroll-margin-top:90px}.line.todo{border:2px solid #F97316}.line .row select{width:auto;min-width:170px;font-weight:700}.line label{display:block;font-size:13px;font-weight:600;color:var(--t2);margin-top:11px}.line label>input:not([type=checkbox]),.line label>select{margin-top:5px;font-weight:400;color:var(--t)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}\n.line .ck{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:500;color:var(--t);min-height:42px;margin-top:6px}.ck input{width:22px;height:22px;accent-color:var(--br);flex-shrink:0}\n.line details{margin-top:10px;border-top:1px solid var(--l);padding-top:4px}.line summary{min-height:40px;line-height:40px;font-size:14px;font-weight:600;color:var(--brt)}\n.pickb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;margin-top:10px;padding:10px 13px;border:1px solid var(--l2);border-radius:13px;font-weight:600}.pickb em{font-style:normal;color:var(--m)}.pickb u{text-decoration:none;font-size:13px;color:var(--brt)}\n.adds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.shake{animation:sk .4s}@keyframes sk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}\n.sf{position:sticky;bottom:0;background:var(--p);border-top:1px solid var(--l);padding:10px 14px calc(var(--sb) + 12px)}#sum{text-align:center;font-size:13.5px;font-weight:600;color:var(--t2);margin-bottom:8px}\n.names{margin:10px 0 0;padding-left:20px}.names li{margin:4px 0}\n.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:10px 6px;border-bottom:1px solid var(--l)}.opt small{flex-shrink:0}.opt.new{color:var(--brt);font-weight:700}#plist{margin-top:8px}\n.hero{background:linear-gradient(135deg,#6D4AFF,#8B6CFF);color:#fff;border-radius:22px;padding:20px;margin-top:4px;position:relative;overflow:hidden}.hero:after{content:\"\";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}.hero>span{font-size:14px;font-weight:600;opacity:.9}.hero strong{display:block;font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.hero small{color:#fff;opacity:.85}\n.kp{display:flex;gap:22px;margin-top:16px;font-size:12.5px}.kp b{display:block;font-size:17px}\n.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:13px;box-shadow:var(--sh);min-width:0}.tile span{font-size:13px;font-weight:600;color:var(--t2)}.tile b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;margin:2px 0}\n.bars{display:flex;align-items:flex-end;gap:8px}.bars div{flex:1;min-width:0;text-align:center}.bars small{font-size:11px;white-space:nowrap}.bars i{display:block;border-radius:7px 7px 3px 3px;background:#C9BCFF;margin:4px 0 6px}.bars i.now{background:var(--br)}.bars span{font-size:12px;color:var(--t2);font-weight:600}\n@media (prefers-color-scheme:dark){.bars i{background:#4A3C8C}}\n.li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--l)}.li:last-child{border:0}.li>div:first-child{min-width:0;flex:1}.li b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.am{text-align:right;flex-shrink:0}\n.prog{height:9px;border-radius:9px;background:var(--el);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--br),#A78BFA)}.card+.search{margin-top:12px}\n.yn{display:flex;gap:8px;flex-shrink:0}.yn button{width:48px;height:46px;border-radius:13px;border:1px solid var(--l2);font-size:19px;font-weight:700;text-align:center;color:var(--t2)}.yn button[aria-pressed=true]{background:#84CC16;border-color:#84CC16;color:#1B2E04}.yn .no[aria-pressed=true]{background:#DC2626;border-color:#DC2626;color:#fff}\n.found{display:flex;gap:8px}.found input{flex:1;min-width:0}\n#toast{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(var(--sb) + 96px);margin:0 auto;max-width:480px;background:#1A1530;color:#fff;border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:600;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}#toast.on{opacity:1;transform:none}\n@media (prefers-color-scheme:dark){#toast{background:#F3F1FB;color:#1A1530}}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}\n";
+  let C = null, S = null, RC = { acks: [], drafts: {}, inSeq: 0, phSeq: 0 }, OPS = [], DR = {}, DONE = {};
+  let tab = "rcv", act = 0, filt = "todo", q = "", dq = "", iq = "", seg = "resume", ifilt = "todo", open = null, pick = null, pq = "", err = "", netErr = "", dirty = false;
+  const PH = {}; // photos de la session : pid → { urls, state }
+  let queue = []; // photos envoyées, pas encore relevées par le Mac
+  const $ = (id) => document.getElementById(id);
+  const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const eur = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n || 0);
+  const eur0 = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n || 0);
+  const day = (s) => s ? new Date(s + (String(s).length === 10 ? "T12:00:00" : "")).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "—";
+  const pl = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+  const match = (t, x) => { const a = " " + K.norm(t) + " "; return K.norm(x).split(" ").filter(Boolean).every((w) => a.includes(w)); };
+  const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("vcp-" + k + "-" + C.id)) || d; } catch (x) { return d; } }, set: (k, v) => { try { localStorage.setItem("vcp-" + k + "-" + C.id, JSON.stringify(v)); } catch (x) { /* plein : tant pis */ } } };
+  const save = () => { ls.set("ops", OPS); ls.set("dr", DR); ls.set("done", DONE); };
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "à l'instant" : m < 60 ? "il y a " + m + " min" : m < 1440 ? "il y a " + Math.round(m / 60) + " h" : "il y a " + Math.round(m / 1440) + " j"; };
+  const IC = {
+    rcv: '<svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+    dash: '<svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>',
+    inv: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>',
+    cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  };
+
+  // ---------- échanges ----------
+  async function rpc(fn, body) {
+    const r = await fetch(C.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: C.key, Authorization: "Bearer " + C.key }, body: JSON.stringify(body) });
+    const t = await r.text(); if (!r.ok) throw new Error("HTTP " + r.status);
+    return t ? JSON.parse(t) : null;
+  }
+  const pull = async (id) => { const r = await rpc("mcp_share_pull", { p_id: id }); return Array.isArray(r) && r[0] || null; };
+  let stamp = "", stampOk = true, busyMain = false, busyRc = false, busyIn = false, tMain = 0, tRc = 0, tIn = 0, sentSeq = 0;
+  async function loadMain() {
+    if (busyMain) return; busyMain = true; tMain = Date.now();
+    try {
+      if (stampOk && S && stamp) { let t; try { t = await rpc("mcp_share_stamp", { p_id: C.id }); } catch (x) { if (/HTTP 4/.test(x.message)) stampOk = false; else throw x; } if (stampOk && t === stamp) { netErr = ""; return; } }
+      const row = await pull(C.id);
+      if (!row) throw Object.assign(new Error("Données introuvables : copie un nouveau lien dans Vintcompt → Paramètres."), { hard: true });
+      if (row.data && row.data.disabled) throw Object.assign(new Error("Ce lien a été désactivé : copie le nouveau dans Vintcompt → Paramètres."), { hard: true });
+      S = row.data; stamp = row.updated_at; err = ""; netErr = ""; ls.set("snap", S); ls.set("stamp", stamp);
+      OPS = OPS.filter((o) => o.seq > (S.inSeq || 0) || o.seq > RC.inSeq);
+      sw().forEach((P) => (P.buy || []).forEach((p) => { if (!p.can) delete DR[p.id]; if (DONE[p.id] && (!p.can || (S.inSeq || 0) >= DONE[p.id].seq)) delete DONE[p.id]; }));
+      save(); later();
+    } catch (x) { if (x.hard) { err = x.message; S = null; ls.set("snap", null); later(); } else { netErr = "Pas de connexion"; head(); } }
+    finally { busyMain = false; }
+  }
+  async function loadRc() {
+    if (busyRc) return; busyRc = true; tRc = Date.now();
+    try { const row = await pull(C.id + "_rc"); if (row && row.data && !row.data.disabled) { const was = JSON.stringify(RC); RC = Object.assign({ acks: [], drafts: {}, inSeq: 0, phSeq: 0 }, row.data); if (JSON.stringify(RC) !== was) { absorb(); later(); } } netErr = ""; }
+    catch (x) { netErr = "Pas de connexion"; head(); }
+    finally { busyRc = false; }
+  }
+  // réponse du Mac : lignes reconnues et résultat des réceptions
+  function absorb() {
+    queue = queue.filter((x) => x.seq > RC.phSeq);
+    Object.entries(RC.drafts).forEach(([pid, r]) => {
+      if (DONE[pid] || r.busy) return; const d = dr(pid);
+      if (d.rev !== r.rev && !d.op) { d.rev = r.rev; d.lines = calc(panelOf(pid)).merge(d.lines, (r.lines || []).map((l) => Object.assign(K.newLine(l.type), l))); d.perr = r.err || ""; }
+    });
+    Object.entries(DR).forEach(([pid, d]) => {
+      if (!d.op) return; const a = RC.acks.find((x) => x.seq === d.op);
+      if (a) {
+        if (a.ok || a.done) { DONE[pid] = { seq: a.seq, msg: a.ok ? a.msg || "Réceptionné" : "Déjà réceptionné" }; delete DR[pid]; delete PH[pid]; if (open === pid) open = null; toast(a.ok ? "✓ Colis réceptionné : " + a.msg : a.msg); tMain = 0; }
+        else { d.op = 0; d.ask = !!a.ask; d.err = a.msg; }
+      } else if (RC.inSeq >= d.op) { d.op = 0; d.err = "La validation n'est pas arrivée au Mac : valide à nouveau."; }
+    });
+    save();
+  }
+  const pendOps = () => OPS.filter((o) => o.seq > RC.inSeq);
+  async function pushOps() {
+    const p = pendOps(); if (!p.length || busyIn) return; busyIn = true; tIn = Date.now();
+    try { await rpc("mcp_share_push", { p_id: C.id + "_in", p_secret: C.w, p_data: { ops: p.slice(-1500) } }); sentSeq = p[p.length - 1].seq; netErr = ""; }
+    catch (x) { netErr = "Pas de connexion : l'envoi repartira tout seul"; }
+    finally { busyIn = false; later(); }
+    if (!netErr && pendOps().some((o) => o.seq > sentSeq)) pushOps(); // ajouté pendant l'envoi
+  }
+  function addOp(o) { o.seq = Math.max(Date.now(), (OPS.length ? OPS[OPS.length - 1].seq : 0) + 1, (RC.inSeq || 0) + 1, (S && S.inSeq || 0) + 1); OPS.push(o); save(); pushOps(); return o.seq; }
+  const photoWait = (pid) => { const d = DR[pid]; return !!(d && d.ph && (RC.phSeq < d.ph || (RC.drafts[pid] && RC.drafts[pid].busy))); };
+  function tick() {
+    if (document.hidden || !C) return; const now = Date.now();
+    const wait = pendOps().length || Object.keys(DR).some(photoWait) || Object.values(DR).some((d) => d.op);
+    if (pendOps().length && (OPS[OPS.length - 1].seq > sentSeq ? now - tIn > 8000 : now - tIn > 60000)) pushOps();
+    if (now - tRc > (wait ? 4000 : 30000)) loadRc();
+    if (now - tMain > (S && RC.inSeq > (S.inSeq || 0) ? 8000 : 60000)) loadMain();
+    if (wait) later();
+  }
+
+  // ---------- données ----------
+  const sw = () => (S && S.panels || []).filter((p) => p.kind === "switch");
+  const panelOf = (pid) => sw().find((P) => (P.buy || []).some((p) => p.id === pid)) || sw()[0] || {};
+  const buyOf = (pid) => (panelOf(pid).buy || []).find((p) => p.id === pid);
+  const calc = (P) => K.make((id) => (P.fiches || []).find((f) => f.id === id));
+  const dr = (pid) => DR[pid] || (DR[pid] = { lines: [], rev: "", ph: 0, op: 0, err: "", ask: false, perr: "" });
+  const OPEN = ["achete", "envoye", "recupere"], ST = { achete: ["Acheté", ""], envoye: ["Envoyé", "or"], recupere: ["Récupéré", "vi"], recu: ["Reçu", "li"], annule: ["Annulé", "re"] };
+  const todo = (p) => p.can && OPEN.includes(p.st) && !DONE[p.id];
+  // où en est un colis, en une phrase
+  function state(p) {
+    const d = DR[p.id], r = RC.drafts[p.id];
+    if (DONE[p.id]) return ["li", "✓ Réceptionné"];
+    if (!p.can || !d) return r && p.can ? ["vi", "À vérifier"] : null;
+    if (d.op) return ["or", "Validation envoyée au Mac…"];
+    if (d.err) return ["re", "À corriger"];
+    const f = PH[p.id]; if (f && f.state === "envoi") return ["or", "Envoi de la photo…"]; if (f && f.state === "ko") return ["re", "Photo pas envoyée"];
+    if (photoWait(p.id)) return ["or", r && r.busy ? "Analyse en cours…" : "Photo envoyée"];
+    if (d.lines.length) return ["vi", "À vérifier"];
+    return d.perr ? ["re", "Rien de reconnu"] : null;
+  }
+
+  // ---------- écran ----------
+  // rafraîchissement venu du réseau : jamais pendant une saisie (le curseur et le clavier restent en place)
+  const typing = () => { const a = document.activeElement; return !!a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "file" && a.type !== "checkbox"; };
+  function later() { if (typing()) { dirty = true; head(); } else render(); }
+  let last = {};
+  const put = (id, h) => { if (last[id] !== h) { last[id] = h; $(id).innerHTML = h; return true; } return false; };
+  function head() {
+    const t = Math.max(Date.parse(S && S.at || 0) || 0, Date.parse(RC.at || 0) || 0), old = t && Date.now() - t > 25 * 60000;
+    const h = $("st"); if (!h) return; h.className = "st" + (netErr || old ? " warn" : ""); h.textContent = netErr || (t ? (old ? "Mac vu " : "À jour ") + ago(t) : "Chargement…");
+  }
+  function render() {
+    dirty = false;
+    const y = $("sheet").scrollTop;
+    put("title", { rcv: "Réception", dash: "Tableau de bord", inv: "Inventaire" }[tab]); head();
+    put("nav", [["rcv", "Réception"], ["dash", "Tableau de bord"], ["inv", "Inventaire"]].map(([k, l]) => { const n = k === "rcv" ? sw().reduce((t, P) => t + (P.buy || []).filter(todo).length, 0) : 0; return '<button data-a="tab" data-v="' + k + '" aria-current="' + (tab === k) + '">' + IC[k] + (n ? '<i>' + n + '</i>' : "") + '<span>' + l + '</span></button>'; }).join(""));
+    put("main", err ? '<div class="note re">' + e(err) + '</div>' : !S ? '<div class="empty">Chargement de tes données…</div>' : tab === "rcv" ? rcvHtml() : tab === "dash" ? dashHtml() : invHtml());
+    const p = open && buyOf(open); if (open && !p) open = null;
+    $("sheet").classList.toggle("on", !!p); document.body.classList.toggle("lock", !!p);
+    if (put("sheet", p ? sheetHtml(p) : "")) $("sheet").scrollTop = p ? y : 0;
+    const pk = !!p && pick != null; $("pick").classList.toggle("on", pk); put("pick", pk ? pickHtml() : "");
+  }
+  const chips = (list, cur, a) => '<div class="chips">' + list.map(([k, l]) => '<button data-a="' + a + '" data-v="' + k + '" aria-pressed="' + (String(cur) === String(k)) + '">' + l + '</button>').join("") + '</div>';
+  const search = (id, v, ph) => '<input class="search" id="' + id + '" type="search" placeholder="' + ph + '" value="' + e(v) + '" autocomplete="off">';
+
+  // ---------- 1. Réception ----------
+  function rcvHtml() {
+    const P = sw()[0]; if (!P) return '<div class="empty">Aucune activité Switch.</div>';
+    if (!P.buy) return '<div class="note">Mets Vintcompt à jour sur le Mac (2.41.0) pour réceptionner depuis le téléphone.</div>';
+    const n = P.buy.filter(todo).length;
+    return search("q", q, "Vendeur, montant, article…") + chips([["todo", "À réceptionner · " + n], ["recu", "Reçus"], ["all", "Tous"]], filt, "filt") + '<div id="rlist">' + rlist(P) + '</div>';
+  }
+  function rlist(P) {
+    const list = P.buy.filter((p) => (q ? true : filt === "all" || (filt === "todo" ? todo(p) : p.st === "recu" || DONE[p.id])) && (!q || match([p.title, p.seller, p.account, p.names.join(" "), p.total, String(p.total).replace(".", ","), p.date, day(p.date)].join(" "), q)));
+    const hot = (p) => { const s = p.can && state(p); return s && s[0] !== "li" ? 0 : 1; };
+    if (filt === "todo" && !q) list.sort((a, b) => hot(a) - hot(b) || rank(b) - rank(a));
+    return list.slice(0, 120).map(card).join("") + (list.length > 120 ? '<p class="hint">… ' + (list.length - 120) + ' autres : utilise la recherche.</p>' : "") || '<div class="empty"><b>' + (q ? "Aucun achat trouvé" : filt === "todo" ? "Rien à réceptionner 🎉" : "Rien ici") + '</b></div>';
+  }
+  const rank = (p) => p.st === "recupere" ? 2 : p.st === "envoye" ? 1 : 0;
+  const name = (p) => p.title || p.names.join(", ") || "Achat " + p.from;
+  const img = (u, c) => '<img class="' + (c || "") + '" src="' + e(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+  const tag = (s) => '<span class="tag ' + s[1] + '">' + s[0] + '</span>';
+  function card(p) {
+    const s = state(p), st = ST[p.st] || ["", ""];
+    return '<button class="card pc" data-a="open" data-v="' + e(p.id) + '"><span class="th">📦' + (p.ph[0] ? img(p.ph[0]) : "") + '</span><span class="pm"><b>' + e(name(p)) + '</b><small>' + e([p.seller, day(p.date), p.account].filter(Boolean).join(" · ")) + '</small><span class="tags">' + (s ? tag([s[1], s[0]]) : tag(st)) + (p.refund ? tag(["remboursé " + eur(p.refund), "or"]) : "") + '</span></span><span class="pr">' + eur(p.total) + '</span></button>';
+  }
+  function sheetHtml(p) {
+    const P = panelOf(p.id), k = calc(P), d = DR[p.id] || { lines: [] }, f = PH[p.id] || { urls: [] }, r = RC.drafts[p.id], st = ST[p.st] || ["", ""];
+    let h = '<header class="sh"><button class="ic" data-a="close" aria-label="Retour">' + IC.back + '</button><div><b>' + e(name(p)) + '</b><small>' + e([p.seller, day(p.date), p.account && "compte " + p.account].filter(Boolean).join(" · ")) + '</small></div><strong>' + eur(p.total) + '</strong></header><div class="sb">';
+    if (p.ph.length) h += '<div class="strip">' + p.ph.map((u) => img(u)).join("") + '</div>';
+    if (!p.can || DONE[p.id]) return h + '<div class="card pad"><div class="row"><b>' + (DONE[p.id] ? "Réceptionné" : p.n > 1 ? pl(p.n, "article") : "Article") + '</b>' + tag(DONE[p.id] ? ["Reçu", "li"] : st) + '</div>' + (p.names.length ? '<ul class="names">' + p.names.map((x) => '<li>' + e(x) + '</li>').join("") + '</ul>' : '<p class="hint">' + e(DONE[p.id] ? DONE[p.id].msg : "") + '</p>') + '</div><p class="hint">Pour corriger ou annuler une réception : Vintcompt → Achats, sur le Mac.</p></div>';
+    if (d.op) return h + waitHtml("Validation envoyée", "Le Mac contrôle et met en stock.", d.op) + '</div>';
+    const sending = f.state === "envoi", w = photoWait(p.id);
+    h += '<label class="btn big' + (d.lines.length || w || sending ? " soft" : "") + (sending ? " off" : "") + '">' + IC.cam + (f.urls.length || r || d.lines.length ? "Ajouter une photo" : "Prendre le colis en photo") + '<input type="file" accept="image/*" multiple data-c="photo"' + (sending ? " disabled" : "") + '></label>';
+    if (f.urls.length) h += '<div class="strip mine">' + f.urls.map((u) => img(u)).join("") + '</div>';
+    if (sending) h += '<div class="wait"><i></i><div><b>Envoi de la photo…</b></div></div>';
+    else if (f.state === "ko") h += '<div class="note re">La photo n\'est pas partie (' + e(f.msg) + '). <button class="lk" data-a="rephoto">Réessayer</button></div>';
+    else if (w) h += r && r.busy ? '<div class="wait"><i></i><div><b>Analyse de la photo…</b><small>10 à 30 secondes</small></div></div>' : waitHtml("Photo envoyée", "Le Mac va l'analyser.", d.ph);
+    if (d.perr && !w) h += '<div class="note or">' + e(d.perr) + '</div>';
+    if (d.err) h += '<div class="note re">' + e(d.err) + (d.ask ? ' <button class="lk" data-a="force">Valider quand même</button>' : "") + '</div>';
+    const costs = k.split(p, d.lines), left = d.lines.filter((l) => !k.done(l)).length;
+    if (d.lines.length) h += '<div class="row mt"><h2>' + pl(d.lines.length, "article") + '</h2>' + (left ? tag([left + " à compléter", "or"]) : tag(["✓ tout est reconnu", "li"])) + '</div>' + d.lines.map((l, i) => lineHtml(P, k, l, i, costs[i])).join("");
+    else if (!w && !sending) h += '<p class="hint">Les articles reconnus sur la photo s\'affichent ici. Tu peux aussi les ajouter à la main :</p>';
+    h += '<div class="adds">' + K.TYPES.map((t) => '<button class="chip" data-a="add" data-v="' + t + '">+ ' + { console: "Console", jeu: "Jeu", autre: "Autre article", accessoire: "Accessoire" }[t] + '</button>').join("") + '</div>' +
+      '<datalist id="dl-autre">' + K.OTHERS.map((x) => '<option value="' + e(x) + '">').join("") + '</datalist><datalist id="dl-accessoire">' + K.ACCS.map((x) => '<option value="' + e(x) + '">').join("") + '</datalist></div>';
+    if (d.lines.length) h += '<footer class="sf"><div id="sum">' + sumHtml(p, costs) + '</div><button class="btn big" data-a="valid">Valider la réception</button></footer>';
+    return h;
+  }
+  const waitHtml = (t, s, since) => { const late = Date.now() - Math.max(since, Date.parse(RC.at || 0) || 0) > 75000; return '<div class="wait' + (late ? " late" : "") + '"><i></i><div><b>' + t + '</b><small>' + (late ? "Le Mac ne répond pas : vérifie qu'il est allumé avec Vintcompt ouvert. Rien n'est perdu, ça passera tout seul." : s) + '</small></div></div>'; };
+  function sumHtml(p, costs) {
+    const t = K.r2(costs.reduce((s, x) => s + x, 0)), ok = Math.abs(t - p.total) < 0.011;
+    return '<span class="' + (ok ? "" : "bad") + '">Réparti ' + eur(t) + ' / payé ' + eur(p.total) + '</span>' + (costs.info.over ? '<small class="bad">Les coûts tapés dépassent le prix payé.</small>' : costs.info.squeezed ? '<small>Coûts estimés au-dessus du prix payé : réduits au prorata, console à 0 €.</small>' : "");
+  }
+  const inp = (i, f, v, ph, x) => '<input data-f="' + f + '" data-i="' + i + '" value="' + e(v) + '" placeholder="' + e(ph) + '" autocomplete="off" ' + (x || "") + '>';
+  const DEC = 'inputmode="decimal" maxlength="9"';
+  function lineHtml(P, k, l, i, cost) {
+    const need = k.needEst(l), f = l.type === "jeu" && !K.isNew(l) && l.ficheId && (P.fiches || []).find((x) => x.id === l.ficheId);
+    let h = '<div class="card pad line' + (k.done(l) ? "" : " todo") + '" id="l' + i + '"><div class="row"><select data-f="type" data-i="' + i + '" aria-label="Type">' + K.TYPES.map((t) => '<option value="' + t + '"' + (t === l.type ? " selected" : "") + '>' + K.ICON[t] + '</option>').join("") + '</select><button class="ic" data-a="del" data-v="' + i + '" aria-label="Retirer">' + IC.x + '</button></div>';
+    if (l.type === "console") h += '<div class="two"><label>Modèle<select data-f="model" data-i="' + i + '"><option value="">Choisis…</option>' + K.MODELS.map((m) => '<option' + (m === l.model ? " selected" : "") + '>' + m + '</option>').join("") + '</select></label><label>N° de série (4 derniers)' + inp(i, "serial4", l.serial4, "1234", 'inputmode="numeric" maxlength="4"') + '</label></div>';
+    else if (l.type === "jeu") {
+      h += '<button class="pickb" data-a="pick" data-v="' + i + '"><span>' + (K.isNew(l) ? "Nouvelle fiche" + (l.newName ? " « " + e(l.newName) + " »" : "") : f ? e(f.name) : '<em>Choisis le jeu…</em>') + '</span><u>Changer</u></button>';
+      if (l.check && f) h += '<div class="note or">Vu sur la photo : « ' + e(l.guess) + ' ». <button class="lk" data-a="okline" data-v="' + i + '">C\'est bien ce jeu</button></div>';
+      if (K.isNew(l)) h += '<label>Nom de la fiche' + inp(i, "newName", l.newName, "ex. NBA 2K23", 'maxlength="80"') + '</label>';
+      if (need) h += '<label>Coût estimé du jeu €' + inp(i, "newCost", l.newCost, "obligatoire", DEC) + '</label>';
+    } else h += '<label>' + (l.type === "autre" ? "Article" : "Accessoire (va dans les charges)") + inp(i, "name", l.name, l.type === "autre" ? "ex. Manette Pro" : "ex. Dock Switch", 'maxlength="80" list="dl-' + l.type + '"') + '</label>' + (l.type === "autre" ? '<label>Coût estimé €' + inp(i, "est", l.est, "ex. 15", DEC) + '</label>' : "");
+    if (l.type === "jeu" || l.type === "autre") h += '<label class="ck"><input type="checkbox" data-f="box" data-i="' + i + '"' + (l.box ? " checked" : "") + '>Boîte présente</label>';
+    h += need ? '<p class="hint">Coût calculé : <b class="cost" data-i="' + i + '">' + eur(cost) + '</b></p>' : '<label>Coût € <span class="hint">(vide = calcul automatique)</span><input class="cin" data-f="cost" data-i="' + i + '" value="' + e(l.cost) + '" placeholder="' + K.r2(cost).toFixed(2).replace(".", ",") + '" autocomplete="off" ' + DEC + '></label>';
+    if (K.CHECKS[l.type].length || l.type === "autre") h += '<details data-i="' + i + '"' + (l.open ? " open" : "") + '><summary>État et remarque' + (l.note || Object.values(l.checks).some(Boolean) ? " ✓" : "") + '</summary><p class="hint">Coche ce qui est OK, le reste est noté comme défaut. Rien de coché = rien de noté.</p>' + K.CHECKS[l.type].map(([c, t]) => '<label class="ck"><input type="checkbox" data-f="chk" data-k="' + c + '" data-i="' + i + '"' + (l.checks[c] ? " checked" : "") + '>' + t + '</label>').join("") + '<label>Remarque' + inp(i, "note", l.note, "facultatif", 'maxlength="300"') + '</label></details>';
+    return h + '</div>';
+  }
+  function pickHtml() {
+    const l = dr(open).lines[pick]; if (!l) { pick = null; return ""; }
+    return '<header class="sh"><button class="ic" data-a="unpick" aria-label="Retour">' + IC.back + '</button><div><b>Choisis le jeu</b>' + (l.guess ? '<small>Vu sur la photo : ' + e(l.guess) + '</small>' : "") + '</div></header><div class="sb">' + search("pq", pq, "Rechercher un jeu…") + '<div id="plist">' + plist() + '</div></div>';
+  }
+  function plist() {
+    const all = panelOf(open).fiches || [], x = pq.trim(), list = all.filter((f) => !x || match(f.name, x)), same = all.some((f) => K.norm(f.name) === K.norm(x));
+    return (x && same ? "" : '<button class="opt new" data-a="picknew">＋ ' + (x ? "Créer la fiche « " + e(x) + " »" : "Créer une nouvelle fiche") + '</button>') + list.slice(0, 150).map((f) => '<button class="opt" data-a="pickok" data-v="' + e(f.id) + '"><span>' + e(f.name) + '</span><small>' + (f.estCost ? eur(f.estCost) : "sans prix") + '</small></button>').join("");
+  }
+  const refreshSum = () => { const p = buyOf(open); if (!p) return; const c = calc(panelOf(open)).split(p, dr(open).lines), s = $("sum"); if (s) s.innerHTML = sumHtml(p, c);
+    document.querySelectorAll("#sheet .cin").forEach((x) => { x.placeholder = K.r2(c[+x.dataset.i]).toFixed(2).replace(".", ","); }); document.querySelectorAll("#sheet .cost").forEach((x) => { x.textContent = eur(c[+x.dataset.i]); }); };
+
+  function shrink(f) {
+    return new Promise((ok, ko) => { const u = URL.createObjectURL(f), im = new Image(); im.onerror = () => { URL.revokeObjectURL(u); ko(new Error("photo illisible")); };
+      im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.75)); }; im.src = u; });
+  }
+  let chain = Promise.resolve();
+  async function takePhotos(pid, files) {
+    const f = PH[pid] = PH[pid] || { urls: [] }; f.state = "envoi"; render();
+    try { const add = []; for (const x of files.slice(0, 6)) add.push(await shrink(x)); f.urls = f.urls.concat(add).slice(-6); f.wait = (f.wait || []).concat(add).slice(-6); } catch (x) { f.state = "ko"; f.msg = x.message; render(); return; }
+    sendPhotos(pid);
+  }
+  function sendPhotos(pid) {
+    const f = PH[pid]; if (!f || !f.wait || !f.wait.length) return; f.state = "envoi"; render();
+    chain = chain.then(async () => {
+      const photos = f.wait.slice(), box = C.id + "_ph", lastPh = ls.get("ph", 0);
+      try {
+        // photos envoyées avant un rechargement de la page et pas encore relevées par le Mac : on les garde dans la boîte
+        if (lastPh > RC.phSeq && !queue.some((x) => x.seq === lastPh)) { const row = await pull(box); queue = ((row && row.data && row.data.items) || []).filter((x) => x.seq > RC.phSeq && !queue.some((y) => y.seq === x.seq)).concat(queue); }
+        if (queue.length >= 12) throw new Error("le Mac n'a pas encore pris les 12 photos précédentes");
+        const seq = Math.max(Date.now(), lastPh + 1, RC.phSeq + 1), items = queue.concat([{ seq, act: panelOf(pid).act, pid, photos, add: true }]);
+        await rpc("mcp_share_push", { p_id: box, p_secret: C.w, p_data: { items } });
+        queue = items; ls.set("ph", seq); const d = dr(pid); d.ph = seq; d.perr = ""; f.wait = f.wait.slice(photos.length); f.state = "ok"; save(); tRc = 0;
+      } catch (x) { f.state = "ko"; f.msg = /HTTP|fetch|load|network/i.test(x.message) ? "pas de connexion" : x.message; }
+      later();
+    });
+  }
+  function validate(force) {
+    const pid = open, p = buyOf(pid), P = panelOf(pid), d = dr(pid), pb = calc(P).problem(p, d.lines);
+    if (pb) { toast(pb.msg); const x = $("l" + pb.i); if (x) { x.scrollIntoView({ block: "center", behavior: "smooth" }); x.classList.add("shake"); setTimeout(() => x.classList.remove("shake"), 600); } return; }
+    if (!C.w) { toast("Ce lien ne permet pas de valider : copie le lien dans Vintcompt → Paramètres"); return; }
+    const lines = d.lines.map((l) => ({ type: l.type, model: l.model, serial4: l.serial4, ficheId: l.ficheId, name: l.name, box: l.box, checks: l.checks, note: l.note, newName: l.newName, newCost: l.newCost, est: l.est, cost: l.cost, check: l.check }));
+    d.err = ""; d.ask = false; d.op = addOp({ act: P.act, rcv: { pid, lines, force: !!force } }); save(); tRc = 0; render();
+  }
+
+  // ---------- 2. Tableau de bord ----------
+  function dashHtml() {
+    const ps = S.panels || [], P = ps[Math.min(act, ps.length - 1)]; if (!P) return '<div class="empty">Aucune activité.</div>';
+    const t = P.totals || {}, sales = P.sales || [];
+    let h = ps.length > 1 ? chips(ps.map((x, i) => [i, e(x.activity)]), act, "act") : "";
+    const now = new Date(), months = [];
+    for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push({ k: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"), l: d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", ""), ca: 0, b: 0, n: 0 }); }
+    sales.forEach((s) => { const m = months.find((x) => x.k === String(s.date).slice(0, 7)); if (m) { m.ca += s.amount; m.b += s.amount - s.cost; m.n++; } });
+    const m = months[5], pm = months[4], max = Math.max(1, ...months.map((x) => x.ca));
+    h += '<div class="hero"><span>Bénéfice du mois</span><strong>' + eur0(m.b) + '</strong><small>mois dernier : ' + eur0(pm.b) + '</small><div class="kp"><span><b>' + eur0(m.ca) + '</b>chiffre d\'affaires</span><span><b>' + m.n + '</b>vente' + (m.n > 1 ? "s" : "") + '</span><span><b>' + (m.ca ? Math.round(m.b / m.ca * 100) : 0) + ' %</b>de marge</span></div></div>';
+    h += chips([["resume", "Résumé"], ["ventes", "Ventes"], ["stock", "Stock"]].concat((P.purchases || []).length ? [["cmd", "Commandes"]] : []).concat([["charges", "Charges"]]), seg, "seg");
+    if (seg !== "resume") return h + search("dq", dq, "Rechercher…") + '<div id="dlist">' + dlist(P) + '</div>';
+    const tile = (l, v, s) => '<div class="tile"><span>' + l + '</span><b>' + v + '</b><small>' + s + '</small></div>';
+    h += '<div class="tiles">' + tile("En attente Vinted", eur0(t.caAtt), pl(t.ventesAtt || 0, "vente") + " à valider") + tile("Stock", eur0(t.stockValue), pl(t.pieces || 0, "pièce") + " au prix d'achat") + tile("Bénéfice total", eur0(t.benef), pl(t.ventes || 0, "vente") + " validée" + (t.ventes > 1 ? "s" : "")) + tile("CA total", eur0(t.ca), "depuis le début") + '</div>';
+    if (P.share) { const n = P.names || {}; h += '<h2>Répartition</h2><div class="tiles">' + tile("Part de " + e(n.me), eur(P.share.me), "+ " + eur(P.share.meWait) + " en attente") + tile("Part de " + e(n.friend), eur(P.share.friend), "+ " + eur(P.share.friendWait) + " en attente") + '</div>'; }
+    h += '<h2>Chiffre d\'affaires, 6 mois</h2><div class="card pad bars">' + months.map((x) => '<div><small>' + eur0(x.ca) + '</small><i style="height:' + Math.max(3, Math.round(x.ca / max * 96)) + 'px"' + (x === m ? ' class="now"' : "") + '></i><span>' + x.l + '</span></div>').join("") + '</div>';
+    if ((P.ship || []).length) h += '<h2>À expédier · ' + P.ship.length + '</h2><div class="card">' + P.ship.map((x) => '<div class="li"><div><b>' + e(x.name) + '</b><small>' + e([x.carrier, x.home ? "domicile" : "point relais", "vendu le " + day(x.date)].filter(Boolean).join(" · ")) + '</small></div>' + tag(x.age >= 3 ? [x.age + " j", "or"] : [x.age + " j", ""]) + '</div>').join("") + '</div>';
+    return h + (sales.length ? '<h2>Dernières ventes</h2><div class="card">' + sales.slice(0, 8).map(saleLi).join("") + '</div>' : '<div class="empty">Pas encore de vente.</div>');
+  }
+  const saleLi = (s) => { const b = K.r2(s.amount - s.cost); return '<div class="li"><div><b>' + e(s.name || s.sku) + '</b><small>' + e([day(s.date), s.account, s.owner].filter(Boolean).join(" · ")) + (s.finalized ? "" : " · en attente") + '</small></div><div class="am"><b>' + eur(s.amount) + '</b><small class="' + (b < 0 ? "bad" : "good") + '">' + (b < 0 ? "−" : "+") + eur(Math.abs(b)) + '</small></div></div>'; };
+  function dlist(P) {
+    const li = (a, b, r, r2) => '<div class="li"><div><b>' + e(a) + '</b><small>' + e(b) + '</small></div><div class="am"><b>' + r + '</b><small>' + (r2 || "") + '</small></div></div>', ok = (...x) => !dq || match(x.join(" "), dq);
+    const rows = seg === "ventes" ? (P.sales || []).filter((s) => ok(s.name, s.sku, s.account, s.owner)).map(saleLi)
+      : seg === "stock" ? (P.stock || []).filter((p) => ok(p.name, p.sku, p.size, p.color, p.owner)).map((p) => li(p.name || p.sku, [p.sku, p.size, p.color, p.owner, p.sub].filter(Boolean).join(" · "), "× " + p.qty, eur(p.cost) + " pièce"))
+      : seg === "cmd" ? (P.purchases || []).filter((p) => ok(p.supplier, p.lines)).map((p) => li(p.supplier || "Commande", day(p.date) + " · " + p.lines, eur(p.total)))
+      : (P.charges || []).filter((c) => ok(c.label)).map((c) => li(c.label, day(c.date), eur(c.amount)));
+    return rows.length ? '<div class="card">' + rows.slice(0, 200).join("") + '</div>' + (rows.length > 200 ? '<p class="hint">… ' + (rows.length - 200) + ' autres : utilise la recherche.</p>' : "") : '<div class="empty">Rien à afficher.</div>';
+  }
+
+  // ---------- 3. Inventaire ----------
+  // pointages pas encore revenus du Mac : affichés tout de suite
+  const fresh = (P) => OPS.filter((o) => o.act === P.act && !o.rcv && o.seq > (S.inSeq || 0));
+  function invItems(P) { const v = {}; fresh(P).forEach((o) => { if (o.id) v[o.id] = o.v; }); return (P.inv.items || []).map((x) => Object.assign({}, x, { v: x.id in v ? v[x.id] : x.st || "" })); }
+  function invHtml() {
+    const P = sw()[0]; if (!P || !P.inv) return '<div class="empty">Aucune activité Switch.</div>';
+    if (P.inv.none) return '<div class="card pad ctr"><div class="emo">📋</div><h2>Pas d\'inventaire en cours</h2><p class="hint">' + (P.inv.last ? "Le dernier date du " + day(P.inv.last) + "." : "Tu pointes chaque article : présent ou absent.") + '</p>' + (fresh(P).some((o) => o.start) ? waitHtml("Démarrage demandé", "Le Mac prépare la liste.", fresh(P).find((o) => o.start).seq) : '<button class="btn big" data-a="start">Commencer l\'inventaire</button>') + '</div>';
+    const it = invItems(P), ok = it.filter((x) => x.v === "ok").length, ko = it.filter((x) => x.v === "ko").length, left = it.length - ok - ko, found = (P.inv.found || []).concat(fresh(P).filter((o) => o.found).map((o) => o.found)), w = pendOps().filter((o) => !o.rcv).length;
+    return '<div class="card pad"><div class="row"><b>' + (ok + ko) + ' / ' + it.length + ' pointés</b><small class="hint">commencé le ' + day(P.inv.startedAt) + '</small></div><div class="prog"><i style="width:' + (it.length ? (ok + ko) / it.length * 100 : 100) + '%"></i></div>' + (left ? "" : '<p class="hint">Tout est pointé ✓ Sur le Mac : Stock → Inventaire → Terminer' + (ko ? " (il te demandera quoi faire des " + pl(ko, "absent") + ")" : "") + '.</p>') + (w ? '<p class="hint">' + pl(w, "pointage") + " en route vers le Mac…</p>" : "") + '</div>' +
+      search("iq", iq, "Nom ou n° de série…") + chips([["todo", "À vérifier · " + left], ["ok", "Présents · " + ok], ["ko", "Absents · " + ko], ["all", "Tous"]], ifilt, "ifilt") + '<div id="ilist">' + ilist(P) + '</div>' +
+      '<h2>Trouvé, mais pas dans la liste ?</h2><div class="found"><input id="fnd" placeholder="Nom de l\'article" maxlength="120" autocomplete="off"><button class="btn" data-a="found">Noter</button></div>' + (found.length ? '<p class="hint">Notés : ' + found.map(e).join(", ") + '. À saisir comme achat sur le Mac.</p>' : "");
+  }
+  function ilist(P) {
+    const list = invItems(P).filter((x) => (iq ? match(x.name + " " + x.serial, iq) : ifilt === "all" || (ifilt === "todo" ? !x.v : x.v === ifilt))).sort((a, b) => a.name.localeCompare(b.name));
+    return list.length ? '<div class="card">' + list.map((x) => '<div class="li"><div><b>' + e(x.name) + '</b><small>' + e([x.serial && "n° " + x.serial, x.days + " j en stock"].filter(Boolean).join(" · ")) + '</small></div><div class="yn"><button data-a="mark" data-v="ok" data-id="' + e(x.id) + '" aria-pressed="' + (x.v === "ok") + '" aria-label="Présent">✓</button><button class="no" data-a="mark" data-v="ko" data-id="' + e(x.id) + '" aria-pressed="' + (x.v === "ko") + '" aria-label="Absent">✕</button></div></div>').join("") + '</div>' : '<div class="empty">' + (iq ? "Aucun article trouvé." : ifilt === "todo" ? "Tout est pointé ✓" : "Rien ici.") + '</div>';
+  }
+
+  // ---------- actions ----------
+  let tt = 0; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 4200); }
+  const edit = (fn) => { fn(dr(open)); DR[open].err = ""; save(); render(); };
+  const ACT = {
+    tab: (v) => { tab = v; window.scrollTo(0, 0); }, act: (v) => { act = +v; seg = "resume"; dq = ""; }, filt: (v) => { filt = v; q = ""; }, seg: (v) => { seg = v; dq = ""; }, ifilt: (v) => { ifilt = v; iq = ""; },
+    open: (v) => { open = v; pick = null; $("sheet").scrollTop = 0; }, close: () => { open = null; }, unpick: () => { pick = null; },
+    add: (v) => edit((d) => { d.lines.push(K.newLine(v)); if (v === "jeu") { pick = d.lines.length - 1; pq = ""; } }),
+    del: (v) => edit((d) => { d.lines.splice(+v, 1); }),
+    okline: (v) => edit((d) => { d.lines[+v].check = false; d.lines[+v].ai = false; }),
+    pick: (v) => { pick = +v; pq = ""; },
+    pickok: (v) => edit((d) => { const l = d.lines[pick]; Object.assign(l, { ficheId: v, check: false, ai: false, newName: "", newCost: "" }); pick = null; }),
+    picknew: () => edit((d) => { const l = d.lines[pick]; Object.assign(l, { ficheId: "new:", newName: pq.trim().slice(0, 80) || l.newName || l.guess, check: false, ai: false, cost: "" }); pick = null; }),
+    rephoto: () => { const f = PH[open]; if (f && f.wait && f.wait.length) sendPhotos(open); else { f.state = ""; } },
+    valid: () => validate(false), force: () => validate(true),
+    start: () => { addOp({ act: sw()[0].act, start: true }); },
+    mark: (v, el) => { const P = sw()[0], x = invItems(P).find((i) => i.id === el.dataset.id); addOp({ act: P.act, id: el.dataset.id, v: x && x.v === v ? "" : v }); },
+    found: () => { const t = $("fnd").value.trim().slice(0, 120); if (t) { $("fnd").value = ""; last.main = null; addOp({ act: sw()[0].act, found: t }); } }
+  };
+  function retype(l, t) {
+    const P = panelOf(open), f = l.type === "jeu" && (P.fiches || []).find((x) => x.id === l.ficheId), label = l.type === "jeu" ? (f ? f.name : l.newName || l.guess) : l.type === "console" ? "" : l.name;
+    Object.assign(l, { type: t, checks: {}, ai: false, check: false });
+    if (t === "jeu") { const g = (P.fiches || []).find((x) => K.norm(x.name) === K.norm(label)); l.ficheId = g ? g.id : label ? "new:" : ""; if (!g) l.newName = label; } else if (t !== "console") l.name = label || l.name;
+  }
+  function onField(el, done) {
+    const l = open && DR[open] && DR[open].lines[+el.dataset.i], f = el.dataset.f; if (!l) return;
+    if (f === "type") { if (done && l.type !== el.value) { el.blur(); edit(() => retype(l, el.value)); } return; }
+    if (f === "model") { if (done) { el.blur(); edit(() => { l.model = el.value; l.ai = false; }); } return; }
+    if (f === "box") l.box = el.checked; else if (f === "chk") l.checks[el.dataset.k] = el.checked;
+    else if (["serial4", "newName", "newCost", "name", "est", "cost", "note"].includes(f)) { if (f === "serial4") { const v = el.value.replace(/\D/g, "").slice(0, 4); if (v !== el.value) el.value = v; } l[f] = el.value; }
+    else return;
+    l.ai = false; save(); refreshSum();
+  }
+
+  function start(conf) {
+    C = conf; const b = $("base"); if (b) b.remove();
+    const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    document.body.innerHTML = '<header class="top"><h1 id="title"></h1><span id="st" class="st"></span></header><main id="main"></main><nav id="nav"></nav><section id="sheet"></section><section id="pick"></section><div id="toast" role="status"></div>';
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(C.url) || !C.id) { err = "Lien incomplet : copie un nouveau lien dans Vintcompt → Paramètres."; render(); return; }
+    OPS = ls.get("ops", []); DR = ls.get("dr", {}); DONE = ls.get("done", {}); S = ls.get("snap", null); stamp = S ? ls.get("stamp", "") : "";
+    document.addEventListener("click", (ev) => { const x = ev.target.closest("[data-a]"); if (!x) return; const a = ACT[x.dataset.a]; if (!a) return; if (typing()) document.activeElement.blur(); a(x.dataset.v, x); render(); });
+    document.addEventListener("input", (ev) => {
+      const t = ev.target; if (t.dataset.f) { onField(t, false); return; }
+      const P = sw()[0], put2 = (id, h) => { const x = $(id); if (x) x.innerHTML = h; };
+      if (t.id === "q") { q = t.value; put2("rlist", rlist(P)); } else if (t.id === "pq") { pq = t.value; put2("plist", plist()); } else if (t.id === "iq") { iq = t.value; put2("ilist", ilist(P)); } else if (t.id === "dq") { dq = t.value; put2("dlist", dlist(S.panels[Math.min(act, S.panels.length - 1)])); } else return;
+      dirty = true; last = {};
+    });
+    document.addEventListener("change", (ev) => { const t = ev.target; if (t.dataset.c === "photo") { const fs = Array.from(t.files || []); if (fs.length && open) takePhotos(open, fs); } else if (t.dataset.f) onField(t, true); });
+    // une section dépliée le reste quand l'écran se redessine
+    document.addEventListener("toggle", (ev) => { const t = ev.target, l = t.tagName === "DETAILS" && open && DR[open] && DR[open].lines[+t.dataset.i]; if (l) l.open = t.open; }, true);
+    // la saisie change les lignes : l'écran est redessiné quand le clavier se ferme (après un éventuel appui sur un bouton)
+    document.addEventListener("focusout", (ev) => { if (ev.target.dataset && ev.target.dataset.f) dirty = true; setTimeout(() => { if (dirty && !typing()) render(); }, 350); });
+    document.addEventListener("error", (ev) => { if (ev.target.tagName === "IMG") ev.target.remove(); }, true);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { tMain = tRc = 0; tick(); } });
+    render(); loadRc().then(loadMain); setInterval(tick, 1500); setInterval(head, 30000);
+  }
+  window.VCPhone = { start };
+})();
+
+</script>
+<script>
 let C=null;
 if(!C){const h=new URLSearchParams(location.hash.slice(1));C={url:h.get("u")||"",key:h.get("k")||"",id:h.get("i")||"",w:h.get("w")||""};}
-let S=null,act=0,tab="ventes",q="",OPS=[],syncErr="";
-try{OPS=JSON.parse(localStorage.getItem("vc-ops-"+C.id)||"[]")}catch(x){OPS=[]}
-function fresh(){const t=Date.parse((S&&S.at)||0)||0;return OPS.filter(o=>o.seq>t)}
-function stOf(P,it){let v=it.st||"";fresh().forEach(o=>{if(o.act===P.act&&o.id===it.id)v=o.v});return v}
-async function sync(){try{const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_push",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify({p_id:C.id+"_in",p_secret:C.w,p_data:{ops:OPS.slice(-500)}})});if(!r.ok)throw new Error("HTTP "+r.status);syncErr=""}catch(x){syncErr="Envoi impossible pour l’instant : vérifie ta connexion, on réessaie tout seul."}render()}
-function addOp(o){const last=OPS.length?OPS[OPS.length-1].seq:0;o.seq=Math.max(Date.now(),last+1);OPS.push(o);OPS=OPS.slice(-500);try{localStorage.setItem("vc-ops-"+C.id,JSON.stringify(OPS))}catch(x){}render();sync()}
-function invHtml(P){const I=P.inv;
-if(I.none)return '<div class="card" style="padding:18px"><p style="margin-top:0">Pas d’inventaire en cours'+(I.last?" (dernier le "+dt(I.last)+")":"")+'.</p><button class="btn" data-start="1">Commencer l’inventaire</button>'+(fresh().some(o=>o.start&&o.act===P.act)?'<p class="m">Demande envoyée : la liste apparaît dès que le PC l’a reçue (environ 1 min).</p>':"")+'</div>';
-const items=I.items.map(it=>Object.assign({},it,{v:stOf(P,it)}));const ok=items.filter(x=>x.v==="ok").length,ko=items.filter(x=>x.v==="ko").length,todo=items.length-ok-ko;const pend=fresh().length;
-let h='<div class="tiles" style="margin-top:0">'+tile("À vérifier",String(todo),"sur "+items.length,1)+tile("Présents",String(ok))+tile("Absents",String(ko))+'</div>';
-if(syncErr)h+='<div class="err">'+e(syncErr)+'</div>';else if(pend)h+='<p class="m">'+pend+' pointage(s) envoyé(s) au PC · mise à jour sous 1 min.</p>';
-h+='<div style="display:flex;gap:8px;margin:6px 0 12px"><input id="fnd" placeholder="Article trouvé, pas dans la liste…" style="margin:0"><button class="btn" data-found="1">Ajouter</button></div>';
-const fl=(I.found||[]).concat(fresh().filter(o=>o.found&&o.act===P.act).map(o=>o.found));if(fl.length)h+='<p class="m">Notés : '+fl.map(e).join(", ")+' (à saisir comme achat sur le PC)</p>';
-const list=items.filter(x=>m([x.name,x.serial].join(" "))).sort((a,b)=>(a.v?1:0)-(b.v?1:0)||a.name.localeCompare(b.name));
-h+='<div class="card">'+list.map(x=>'<div class="irow"><div style="min-width:0;flex:1"><b>'+e(x.name)+'</b><div class="m">'+e([x.serial?"n° "+x.serial:"",x.days+" j en stock"].filter(Boolean).join(" · "))+'</div></div><button class="ib'+(x.v==="ok"?" on":"")+'" data-id="'+x.id+'" data-v="ok">✓</button><button class="ib ko'+(x.v==="ko"?" on":"")+'" data-id="'+x.id+'" data-v="ko">✗</button></div>').join("")+'</div>';
-return h}
-let PH={};
-function rcvHtml(P){let h='<p class="m" style="margin-top:0">Prends le colis en photo : le PC l’analyse tout seul, puis tu valides sur le PC (Achats → Réceptionner).</p><div class="card">';
-h+=(P.rcv||[]).map(x=>{const st=x.phone?"✓ photo reçue sur le PC"+(x.seen?" ("+x.seen+" article"+(x.seen>1?"s":"")+" vus)":"")+" · à valider sur le PC":PH[x.id]==="envoi"?"Envoi en cours…":PH[x.id]==="ok"?"Photo envoyée · le PC la reçoit dans la minute":PH[x.id]?"⚠ "+PH[x.id]:"";
-return '<div class="irow"><div style="min-width:0;flex:1"><b>'+e(x.label)+' · '+eur(x.total)+'</b><div class="m">'+dt(x.date)+(st?" · "+e(st):"")+'</div></div><label class="ib" style="width:auto;padding:0 12px;display:inline-flex;align-items:center;font-size:15px">📷<input type="file" accept="image/*" data-rcv="'+e(x.id)+'" style="display:none"></label></div>'}).join("")+'</div>';return h}
-function shrinkPh(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onerror=()=>ko(new Error("photo illisible"));r.onload=()=>{const im=new Image();im.onerror=()=>ko(new Error("format de photo non reconnu"));im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",0.72))};im.src=r.result};r.readAsDataURL(f)})}
-async function sendPhoto(P,id,f){PH[id]="envoi";render();try{const photo=await shrinkPh(f);const H={"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key};
-const g=await fetch(C.url+"/rest/v1/rpc/mcp_share_pull",{method:"POST",headers:H,body:JSON.stringify({p_id:C.id+"_ph"})});const rows=g.ok?await g.json():[];
-let items=((rows&&rows[0]&&rows[0].data&&rows[0].data.items)||[]).filter(x=>x&&x.seq>(S.phSeq||0)&&x.pid!==id);items.push({seq:Date.now(),act:P.act,pid:id,photo});items=items.slice(-4);
-const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_push",{method:"POST",headers:H,body:JSON.stringify({p_id:C.id+"_ph",p_secret:C.w,p_data:{items}})});if(!r.ok)throw new Error("HTTP "+r.status);PH[id]="ok"}catch(x){PH[id]="Envoi impossible ("+(x.message||x)+"), réessaie"}render()}
+let S=null,act=0,tab="ventes",q="";
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(n||0);
 const dt=s=>s?new Date(s+(String(s).length===10?"T12:00:00":"")).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}):"—";
@@ -57,10 +499,8 @@ if(P.share)h+='<h2>Répartition de l\'argent des ventes</h2><div class="tiles" s
 if(P.ship&&P.ship.length)h+='<h2>À expédier ('+P.ship.length+')</h2>'+P.ship.map(x=>'<div class="ship'+(x.age>=3?" late":"")+'"><b>'+e(x.name)+'</b><div class="m">'+e([x.carrier,x.home?"domicile":"point relais",x.address,"vendu le "+dt(x.date)].filter(Boolean).join(" · "))+'</div></div>').join("");
 const acc={};(P.sales||[]).forEach(s=>{if(s.account)acc[s.account]=(acc[s.account]||0)+s.amount});const al=Object.entries(acc).sort((a,b)=>b[1]-a[1]);
 if(al.length>1||(al.length&&P.share))h+='<h2>Chiffre d\'affaires par compte</h2><div class="card"><table>'+al.map(([k,v])=>'<tr><td>'+e(k)+'</td><td class="r"><b>'+eur(v)+'</b></td></tr>').join("")+'</table></div>';
-const canInv=P.kind==="switch"&&P.inv&&C.w;const canRcv=P.kind==="switch"&&C.w&&P.rcv&&P.rcv.length;const TB=(canInv?[["inventaire","Inventaire"]]:[]).concat(canRcv?[["reception","Réception"]]:[]).concat([["ventes","Ventes"],["stock","Stock"]]).concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
+const TB=[["ventes","Ventes"],["stock","Stock"]].concat(P.purchases&&P.purchases.length?[["achats","Commandes"]]:[]).concat([["charges","Charges"]]);if(!TB.some(x=>x[0]===tab))tab="ventes";
 h+='<div class="tabs">'+TB.map(([k,l])=>'<button data-t="'+k+'" class="'+(tab===k?"on":"")+'">'+l+'</button>').join("")+'</div><h2></h2><input id="q" placeholder="Rechercher…" value="'+e(q)+'">';
-if(tab==="inventaire"){h+=invHtml(P);document.getElementById("app").innerHTML=h;bind(P);return}
-if(tab==="reception"){h+=rcvHtml(P);document.getElementById("app").innerHTML=h;bind(P);return}
 h+='<div class="card"><table>';
 const sales=P.sales||[],hasSku=sales.some(s=>s.sku),hasOw=sales.some(s=>s.owner),hasAcc=sales.some(s=>s.account);
 if(tab==="ventes"){h+='<tr><th>Date</th>'+(hasSku?'<th>SKU</th>':'')+'<th>Article</th>'+(hasAcc?'<th>Compte</th>':'')+(hasOw?'<th>À qui</th>':'')+'<th class="r">Prix</th><th class="r">Marge</th></tr>'+sales.filter(s=>m([s.sku,s.name,s.account,s.owner].join(" "))).slice(0,500).map(s=>'<tr><td>'+dt(s.date)+'</td>'+(hasSku?'<td><b>'+e(s.sku)+'</b></td>':'')+'<td>'+e(s.name)+(s.finalized?"":' <span class="m">· en attente Vinted</span>')+'</td>'+(hasAcc?'<td>'+e(s.account)+'</td>':'')+(hasOw?'<td>'+e(s.owner)+'</td>':'')+'<td class="r">'+eur(s.amount)+'</td><td class="r'+(s.amount-s.cost<0?" neg":"")+'">'+eur(s.amount-s.cost)+'</td></tr>').join("")}
@@ -70,15 +510,12 @@ if(tab==="achats"){h+='<tr><th>Date</th><th>Fournisseur</th><th>Détail</th><th 
 if(tab==="charges"){h+='<tr><th>Date</th><th>Charge</th><th class="r">Montant</th></tr>'+(P.charges||[]).filter(c=>m(c.label)).map(c=>'<tr><td>'+dt(c.date)+'</td><td>'+e(c.label)+'</td><td class="r">'+eur(c.amount)+'</td></tr>').join("")}
 h+='</table></div>';document.getElementById("app").innerHTML=h;bind(P)}
 function bind(P){
-document.querySelectorAll(".ib").forEach(b=>b.onclick=()=>{const it=P.inv.items.find(x=>x.id===b.dataset.id);const cur=stOf(P,it);addOp({act:P.act,id:b.dataset.id,v:cur===b.dataset.v?"":b.dataset.v})});
-document.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>addOp({act:P.act,start:true}));
-document.querySelectorAll("[data-rcv]").forEach(i=>i.onchange=()=>{if(i.files&&i.files[0])sendPhoto(P,i.dataset.rcv,i.files[0])});
-document.querySelectorAll("[data-found]").forEach(b=>b.onclick=()=>{const f=document.getElementById("fnd");const t=(f.value||"").trim().slice(0,120);if(t)addOp({act:P.act,found:t})});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});document.querySelectorAll(".acts button").forEach(b=>b.onclick=()=>{act=+b.dataset.a;tab="ventes";q="";render()});
 const i=document.getElementById("q");i.oninput=()=>{q=i.value;const p=i.selectionStart;render();const j=document.getElementById("q");j.focus();j.setSelectionRange(p,p)}}
 async function load(){try{if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(C.url)||!C.id)throw new Error("Lien incomplet : demande un nouveau lien.");
 const r=await fetch(C.url+"/rest/v1/rpc/mcp_share_pull",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify({p_id:C.id})});const j=await r.json();
 if(!r.ok||!Array.isArray(j)||!j.length)throw new Error("Données introuvables : le partage a peut-être été désactivé.");S=j[0].data;if(S&&S.disabled)throw new Error("Le partage a été désactivé.");document.getElementById("upd").textContent="Mis à jour le "+new Date(j[0].updated_at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"});render()}
 catch(x){document.getElementById("upd").textContent="";document.getElementById("app").innerHTML='<div class="err">⚠ '+e(x.message||x)+'</div>'}}
-load();setInterval(load,60000);
+// lien perso (own_…) : c'est la page téléphone complète (phone/phone.js, ajoutée par tools/viewer.js)
+if(/^own_/.test(C.id)&&window.VCPhone)VCPhone.start(C);else{load();setInterval(load,60000)}
 </script></body></html>
