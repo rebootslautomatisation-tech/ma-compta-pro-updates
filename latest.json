@@ -1,16 +1,16 @@
 {
-  "version": "2.38.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.0/Vintcompt-2.38.0-mac.asar.gz",
-  "sha256": "1e6544049b5c12320f47d44a475c8defc96b97288fa96180d780332cc996901e",
-  "size": 14546407,
-  "date": "2026-12-15",
-  "notes": "Nouvelle interface : menu rangé en groupes qui se réduit en icônes, couleurs lavande, nouvel accueil en tuiles, recherche rapide (⌘K), Achats en tableau avec détail au clic, Stock en grille de jaquettes.",
-  "sig": "EFrNUEEoUN4ShTrDq3zkb7L2M3AqGvGW2ancPLtlN+WyT7vbM7ORho/ImrJDbDsrCl5Chpbp4qaMCloaz40BCQ==",
+  "version": "2.38.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.1/Vintcompt-2.38.1-mac.asar.gz",
+  "sha256": "261fec14353b7eb20933580b1855ccf4a7ab08efaaeceac67c39da4995f1020a",
+  "size": 14547660,
+  "date": "2026-12-16",
+  "notes": "Comptes acheteurs Vinted : bouton « Se connecter dans une fenêtre » (fenêtre Chrome à part qui se ferme toute seule une fois connecté, plus de cookie à copier) et renouvellement automatique de la connexion toutes les 6 h sur Mac.",
+  "sig": "rD0x6bMc8TQXwofoL/waD/HtpUatQtw1z5jOG6lfFvlBGofxOz1JQvulYjjYx1t1eRRTkJ2xnLnsz+3+oEwtAQ==",
   "mac": {
-    "version": "2.38.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.0/Vintcompt-2.38.0-mac.asar.gz",
-    "sha256": "1e6544049b5c12320f47d44a475c8defc96b97288fa96180d780332cc996901e",
-    "size": 14546407,
-    "sig": "EFrNUEEoUN4ShTrDq3zkb7L2M3AqGvGW2ancPLtlN+WyT7vbM7ORho/ImrJDbDsrCl5Chpbp4qaMCloaz40BCQ=="
+    "version": "2.38.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.38.1/Vintcompt-2.38.1-mac.asar.gz",
+    "sha256": "261fec14353b7eb20933580b1855ccf4a7ab08efaaeceac67c39da4995f1020a",
+    "size": 14547660,
+    "sig": "rD0x6bMc8TQXwofoL/waD/HtpUatQtw1z5jOG6lfFvlBGofxOz1JQvulYjjYx1t1eRRTkJ2xnLnsz+3+oEwtAQ=="
   }
 }
