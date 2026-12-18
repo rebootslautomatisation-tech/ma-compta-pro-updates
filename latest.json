@@ -1,16 +1,16 @@
 {
-  "version": "2.43.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.1/Vintcompt-2.43.1-mac.asar.gz",
-  "sha256": "2d3819a2b3ad1939750905d3b4ef3458bd56fc5ac832bb50893908a2fa13e13d",
-  "size": 14579309,
+  "version": "2.43.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.2/Vintcompt-2.43.2-mac.asar.gz",
+  "sha256": "4cda0581e8bc424fb36d28ab7e67646cfc5063b25e44ab3de322d6151eaeb12c",
+  "size": 14579461,
   "date": "2026-12-18",
-  "notes": "Comptes Vinted actualisés en arrière-plan : Chrome ne passe plus devant la fenêtre en cours",
-  "sig": "MnfVcB5alxWk2QimagxlX9CSicfg7egsQ48Z9PKxz2XEokAwUn5MzrWTIgPU6X+3Vzoji/d2qBnj58H+NgkzDQ==",
+  "notes": "Achats des comptes acheteurs relevés tout seuls toutes les heures, en arrière-plan",
+  "sig": "/uaAp8kX26VXadhnM4Go4ToWqOBw1BhiwGQfPT2KCOj8TxVyHJypkbtaVZWsO2lrlVDjKCUrYRu2lFjGwq/0DQ==",
   "mac": {
-    "version": "2.43.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.1/Vintcompt-2.43.1-mac.asar.gz",
-    "sha256": "2d3819a2b3ad1939750905d3b4ef3458bd56fc5ac832bb50893908a2fa13e13d",
-    "size": 14579309,
-    "sig": "MnfVcB5alxWk2QimagxlX9CSicfg7egsQ48Z9PKxz2XEokAwUn5MzrWTIgPU6X+3Vzoji/d2qBnj58H+NgkzDQ=="
+    "version": "2.43.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.2/Vintcompt-2.43.2-mac.asar.gz",
+    "sha256": "4cda0581e8bc424fb36d28ab7e67646cfc5063b25e44ab3de322d6151eaeb12c",
+    "size": 14579461,
+    "sig": "/uaAp8kX26VXadhnM4Go4ToWqOBw1BhiwGQfPT2KCOj8TxVyHJypkbtaVZWsO2lrlVDjKCUrYRu2lFjGwq/0DQ=="
   }
 }
