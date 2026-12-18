@@ -1,16 +1,16 @@
 {
-  "version": "2.42.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.1/Vintcompt-2.42.1-mac.asar.gz",
-  "sha256": "380cf8209ef80c20f69468e324113302bae6e03998a1ee35a03ef2dbc20f8cef",
-  "size": 14573946,
+  "version": "2.42.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.2/Vintcompt-2.42.2-mac.asar.gz",
+  "sha256": "c40cbae47725fea5b48ebbb413ac433e81dbb7eaacb74dc9bfd43e29a0c30dca",
+  "size": 14574325,
   "date": "2026-12-18",
-  "notes": "Page téléphone : « Analyse de la photo… » s'affiche dès la 1re photo d'un colis (avant, rien pendant l'analyse). Console : plus d'état ni de remarque à remplir sur le téléphone non plus.",
-  "sig": "fXITZW2dbCWrds59oe/UZarYRxqBc6EzQMHqhRSwaHD+wL7WcjWsCRjLEpR8c11276QgfG7xeLnPNp1GtYA+Cg==",
+  "notes": "Synchro : un compte vendeur rattaché (ex. Sacoche) n'est plus perdu quand l'autre appareil envoie une base plus récente ; ventes réappliquées après la synchro",
+  "sig": "BTNSHb5SflZD4stBsEioA+ONVQaGhePt+K4DQeNApj3Lqgx4sinqd18lSx9YNk5GpKcplmOSYviEifm8r7uaAw==",
   "mac": {
-    "version": "2.42.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.1/Vintcompt-2.42.1-mac.asar.gz",
-    "sha256": "380cf8209ef80c20f69468e324113302bae6e03998a1ee35a03ef2dbc20f8cef",
-    "size": 14573946,
-    "sig": "fXITZW2dbCWrds59oe/UZarYRxqBc6EzQMHqhRSwaHD+wL7WcjWsCRjLEpR8c11276QgfG7xeLnPNp1GtYA+Cg=="
+    "version": "2.42.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.2/Vintcompt-2.42.2-mac.asar.gz",
+    "sha256": "c40cbae47725fea5b48ebbb413ac433e81dbb7eaacb74dc9bfd43e29a0c30dca",
+    "size": 14574325,
+    "sig": "BTNSHb5SflZD4stBsEioA+ONVQaGhePt+K4DQeNApj3Lqgx4sinqd18lSx9YNk5GpKcplmOSYviEifm8r7uaAw=="
   }
 }
