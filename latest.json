@@ -1,16 +1,16 @@
 {
-  "version": "2.42.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.0/Vintcompt-2.42.0-mac.asar.gz",
-  "sha256": "fd44f14d0fc9c72865c5ea902be3f1a38d86f7380420173a66514f809227d2ae",
-  "size": 14573877,
-  "date": "2026-12-17",
-  "notes": "Nouveau bouton « Imprimer les colis à faire » (écran À expédier) : les bordereaux Vinted et ceux des ventes externes sont récupérés en fond, plus rien ne s'imprime tout seul, et un clic sort tous ceux pas encore imprimés. Réception d'une console : plus d'inspection ni de remarque à remplir.",
-  "sig": "XPpCZGnQRE0svDdoWpSOUYav/q1w52cFPjBJThzvdMJcjnsQHw2aaVysHvhrg8FApDqYQdjUoOefuuIiXI4VCw==",
+  "version": "2.42.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.1/Vintcompt-2.42.1-mac.asar.gz",
+  "sha256": "380cf8209ef80c20f69468e324113302bae6e03998a1ee35a03ef2dbc20f8cef",
+  "size": 14573946,
+  "date": "2026-12-18",
+  "notes": "Page téléphone : « Analyse de la photo… » s'affiche dès la 1re photo d'un colis (avant, rien pendant l'analyse). Console : plus d'état ni de remarque à remplir sur le téléphone non plus.",
+  "sig": "fXITZW2dbCWrds59oe/UZarYRxqBc6EzQMHqhRSwaHD+wL7WcjWsCRjLEpR8c11276QgfG7xeLnPNp1GtYA+Cg==",
   "mac": {
-    "version": "2.42.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.0/Vintcompt-2.42.0-mac.asar.gz",
-    "sha256": "fd44f14d0fc9c72865c5ea902be3f1a38d86f7380420173a66514f809227d2ae",
-    "size": 14573877,
-    "sig": "XPpCZGnQRE0svDdoWpSOUYav/q1w52cFPjBJThzvdMJcjnsQHw2aaVysHvhrg8FApDqYQdjUoOefuuIiXI4VCw=="
+    "version": "2.42.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.1/Vintcompt-2.42.1-mac.asar.gz",
+    "sha256": "380cf8209ef80c20f69468e324113302bae6e03998a1ee35a03ef2dbc20f8cef",
+    "size": 14573946,
+    "sig": "fXITZW2dbCWrds59oe/UZarYRxqBc6EzQMHqhRSwaHD+wL7WcjWsCRjLEpR8c11276QgfG7xeLnPNp1GtYA+Cg=="
   }
 }
