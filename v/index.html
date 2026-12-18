@@ -298,7 +298,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     if (f.urls.length) h += '<div class="strip mine">' + f.urls.map((u) => img(u)).join("") + '</div>';
     if (sending) h += '<div class="wait"><i></i><div><b>Envoi de la photo…</b></div></div>';
     else if (f.state === "ko") h += '<div class="note re">La photo n\'est pas partie (' + e(f.msg) + '). <button class="lk" data-a="rephoto">Réessayer</button></div>';
-    else if (w) h += r && r.busy ? '<div class="wait"><i></i><div><b>Analyse de la photo…</b><small>10 à 30 secondes</small></div></div>' : waitHtml("Photo envoyée", "Le Mac va l'analyser.", d.ph);
+    else if (w) h += r && r.busy ? '<div class="wait"><i></i><div><b>Analyse de la photo…</b><small>En général moins d\'une minute (plus si Google est chargé)</small></div></div>' : waitHtml("Photo envoyée", "Le Mac va l'analyser.", d.ph);
     if (d.perr && !w) h += '<div class="note or">' + e(d.perr) + '</div>';
     if (d.err) h += '<div class="note re">' + e(d.err) + (d.ask ? ' <button class="lk" data-a="force">Valider quand même</button>' : "") + '</div>';
     const costs = k.split(p, d.lines), left = d.lines.filter((l) => !k.done(l)).length;
@@ -328,7 +328,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     } else h += '<label>' + (l.type === "autre" ? "Article" : "Accessoire (va dans les charges)") + inp(i, "name", l.name, l.type === "autre" ? "ex. Manette Pro" : "ex. Dock Switch", 'maxlength="80" list="dl-' + l.type + '"') + '</label>' + (l.type === "autre" ? '<label>Coût estimé €' + inp(i, "est", l.est, "ex. 15", DEC) + '</label>' : "");
     if (l.type === "jeu" || l.type === "autre") h += '<label class="ck"><input type="checkbox" data-f="box" data-i="' + i + '"' + (l.box ? " checked" : "") + '>Boîte présente</label>';
     h += need ? '<p class="hint">Coût calculé : <b class="cost" data-i="' + i + '">' + eur(cost) + '</b></p>' : '<label>Coût € <span class="hint">(vide = calcul automatique)</span><input class="cin" data-f="cost" data-i="' + i + '" value="' + e(l.cost) + '" placeholder="' + K.r2(cost).toFixed(2).replace(".", ",") + '" autocomplete="off" ' + DEC + '></label>';
-    if (K.CHECKS[l.type].length || l.type === "autre") h += '<details data-i="' + i + '"' + (l.open ? " open" : "") + '><summary>État et remarque' + (l.note || Object.values(l.checks).some(Boolean) ? " ✓" : "") + '</summary><p class="hint">Coche ce qui est OK, le reste est noté comme défaut. Rien de coché = rien de noté.</p>' + K.CHECKS[l.type].map(([c, t]) => '<label class="ck"><input type="checkbox" data-f="chk" data-k="' + c + '" data-i="' + i + '"' + (l.checks[c] ? " checked" : "") + '>' + t + '</label>').join("") + '<label>Remarque' + inp(i, "note", l.note, "facultatif", 'maxlength="300"') + '</label></details>';
+    if (l.type !== "console" && (K.CHECKS[l.type].length || l.type === "autre")) h += '<details data-i="' + i + '"' + (l.open ? " open" : "") + '><summary>État et remarque' + (l.note || Object.values(l.checks).some(Boolean) ? " ✓" : "") + '</summary><p class="hint">Coche ce qui est OK, le reste est noté comme défaut. Rien de coché = rien de noté.</p>' + K.CHECKS[l.type].map(([c, t]) => '<label class="ck"><input type="checkbox" data-f="chk" data-k="' + c + '" data-i="' + i + '"' + (l.checks[c] ? " checked" : "") + '>' + t + '</label>').join("") + '<label>Remarque' + inp(i, "note", l.note, "facultatif", 'maxlength="300"') + '</label></details>';
     return h + '</div>';
   }
   function pickHtml() {
