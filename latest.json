@@ -1,16 +1,16 @@
 {
-  "version": "2.42.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.2/Vintcompt-2.42.2-mac.asar.gz",
-  "sha256": "c40cbae47725fea5b48ebbb413ac433e81dbb7eaacb74dc9bfd43e29a0c30dca",
-  "size": 14574325,
+  "version": "2.43.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.0/Vintcompt-2.43.0-mac.asar.gz",
+  "sha256": "6f8678daf7f7463a29972aaee60078a5280af95da6e3430ec172ff2a914910ad",
+  "size": 14575595,
   "date": "2026-12-18",
-  "notes": "Synchro : un compte vendeur rattaché (ex. Sacoche) n'est plus perdu quand l'autre appareil envoie une base plus récente ; ventes réappliquées après la synchro",
-  "sig": "BTNSHb5SflZD4stBsEioA+ONVQaGhePt+K4DQeNApj3Lqgx4sinqd18lSx9YNk5GpKcplmOSYviEifm8r7uaAw==",
+  "notes": "Ventes vêtements reliées plus largement (type d'article seul, SKU contredit par le type, titre proche, article le plus vendu) ; bouton « Tout reprendre » dans Comptes vendeurs",
+  "sig": "ep/tmKAJiGoUK5U6pDXlkryPRyW0CBUaLVYbgP5zVVN7RL/s5Df2QlQzSLXGkfbPkxV9zbXTbWenFlwJUYztBg==",
   "mac": {
-    "version": "2.42.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.42.2/Vintcompt-2.42.2-mac.asar.gz",
-    "sha256": "c40cbae47725fea5b48ebbb413ac433e81dbb7eaacb74dc9bfd43e29a0c30dca",
-    "size": 14574325,
-    "sig": "BTNSHb5SflZD4stBsEioA+ONVQaGhePt+K4DQeNApj3Lqgx4sinqd18lSx9YNk5GpKcplmOSYviEifm8r7uaAw=="
+    "version": "2.43.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.0/Vintcompt-2.43.0-mac.asar.gz",
+    "sha256": "6f8678daf7f7463a29972aaee60078a5280af95da6e3430ec172ff2a914910ad",
+    "size": 14575595,
+    "sig": "ep/tmKAJiGoUK5U6pDXlkryPRyW0CBUaLVYbgP5zVVN7RL/s5Df2QlQzSLXGkfbPkxV9zbXTbWenFlwJUYztBg=="
   }
 }
