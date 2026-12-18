@@ -1,16 +1,16 @@
 {
-  "version": "2.43.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.0/Vintcompt-2.43.0-mac.asar.gz",
-  "sha256": "6f8678daf7f7463a29972aaee60078a5280af95da6e3430ec172ff2a914910ad",
-  "size": 14575595,
+  "version": "2.43.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.1/Vintcompt-2.43.1-mac.asar.gz",
+  "sha256": "2d3819a2b3ad1939750905d3b4ef3458bd56fc5ac832bb50893908a2fa13e13d",
+  "size": 14579309,
   "date": "2026-12-18",
-  "notes": "Ventes vêtements reliées plus largement (type d'article seul, SKU contredit par le type, titre proche, article le plus vendu) ; bouton « Tout reprendre » dans Comptes vendeurs",
-  "sig": "ep/tmKAJiGoUK5U6pDXlkryPRyW0CBUaLVYbgP5zVVN7RL/s5Df2QlQzSLXGkfbPkxV9zbXTbWenFlwJUYztBg==",
+  "notes": "Comptes Vinted actualisés en arrière-plan : Chrome ne passe plus devant la fenêtre en cours",
+  "sig": "MnfVcB5alxWk2QimagxlX9CSicfg7egsQ48Z9PKxz2XEokAwUn5MzrWTIgPU6X+3Vzoji/d2qBnj58H+NgkzDQ==",
   "mac": {
-    "version": "2.43.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.0/Vintcompt-2.43.0-mac.asar.gz",
-    "sha256": "6f8678daf7f7463a29972aaee60078a5280af95da6e3430ec172ff2a914910ad",
-    "size": 14575595,
-    "sig": "ep/tmKAJiGoUK5U6pDXlkryPRyW0CBUaLVYbgP5zVVN7RL/s5Df2QlQzSLXGkfbPkxV9zbXTbWenFlwJUYztBg=="
+    "version": "2.43.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.1/Vintcompt-2.43.1-mac.asar.gz",
+    "sha256": "2d3819a2b3ad1939750905d3b4ef3458bd56fc5ac832bb50893908a2fa13e13d",
+    "size": 14579309,
+    "sig": "MnfVcB5alxWk2QimagxlX9CSicfg7egsQ48Z9PKxz2XEokAwUn5MzrWTIgPU6X+3Vzoji/d2qBnj58H+NgkzDQ=="
   }
 }
