@@ -1,16 +1,16 @@
 {
-  "version": "2.43.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.2/Vintcompt-2.43.2-mac.asar.gz",
-  "sha256": "4cda0581e8bc424fb36d28ab7e67646cfc5063b25e44ab3de322d6151eaeb12c",
-  "size": 14579461,
-  "date": "2026-12-18",
-  "notes": "Achats des comptes acheteurs relevés tout seuls toutes les heures, en arrière-plan",
-  "sig": "/uaAp8kX26VXadhnM4Go4ToWqOBw1BhiwGQfPT2KCOj8TxVyHJypkbtaVZWsO2lrlVDjKCUrYRu2lFjGwq/0DQ==",
+  "version": "2.43.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.3/Vintcompt-2.43.3-mac.asar.gz",
+  "sha256": "9a6e5ba2a77de5648119e6fb3133fa83249f0c9ff1c87ce8ec33ff4340e56ca3",
+  "size": 14580119,
+  "date": "2026-12-19",
+  "notes": "Plus d'alerte « Socket timeout » en boucle : une coupure de la boîte mail est rattrapée et notée au journal.",
+  "sig": "BNUnQ8D7KJ6BswYVSOE+zKTZLFeAn7C/tKIhC90sv6Igo2YQO/CV5f5/LJkSugp9kdFCw4J5bX64kfMwxl64AA==",
   "mac": {
-    "version": "2.43.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.2/Vintcompt-2.43.2-mac.asar.gz",
-    "sha256": "4cda0581e8bc424fb36d28ab7e67646cfc5063b25e44ab3de322d6151eaeb12c",
-    "size": 14579461,
-    "sig": "/uaAp8kX26VXadhnM4Go4ToWqOBw1BhiwGQfPT2KCOj8TxVyHJypkbtaVZWsO2lrlVDjKCUrYRu2lFjGwq/0DQ=="
+    "version": "2.43.3",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.3/Vintcompt-2.43.3-mac.asar.gz",
+    "sha256": "9a6e5ba2a77de5648119e6fb3133fa83249f0c9ff1c87ce8ec33ff4340e56ca3",
+    "size": 14580119,
+    "sig": "BNUnQ8D7KJ6BswYVSOE+zKTZLFeAn7C/tKIhC90sv6Igo2YQO/CV5f5/LJkSugp9kdFCw4J5bX64kfMwxl64AA=="
   }
 }
