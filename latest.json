@@ -1,16 +1,16 @@
 {
-  "version": "2.43.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.3/Vintcompt-2.43.3-mac.asar.gz",
-  "sha256": "9a6e5ba2a77de5648119e6fb3133fa83249f0c9ff1c87ce8ec33ff4340e56ca3",
-  "size": 14580119,
-  "date": "2026-12-19",
-  "notes": "Plus d'alerte « Socket timeout » en boucle : une coupure de la boîte mail est rattrapée et notée au journal.",
-  "sig": "BNUnQ8D7KJ6BswYVSOE+zKTZLFeAn7C/tKIhC90sv6Igo2YQO/CV5f5/LJkSugp9kdFCw4J5bX64kfMwxl64AA==",
+  "version": "2.44.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.0/Vintcompt-2.44.0-mac.asar.gz",
+  "sha256": "341a96de8a046315dd1a0849235433d93cbfbda7575ceab9dee798aee2da5c36",
+  "size": 14581264,
+  "date": "2026-12-24",
+  "notes": "Nouveau réglage « Appareil secondaire » (Paramètres → Démarrage) pour un 2e ordinateur : aucune tâche automatique n'y tourne, et la synchro demande avant de remplacer les données si les deux ordinateurs ont changé.",
+  "sig": "uHPZBlpXvrJmS5X5RoAYDNMPZZgWC5/oz2TrNvTt5ctsAMcL8tMLvVRB+fUVTPlxNOKk9LgJkemPDyR+kDLLCQ==",
   "mac": {
-    "version": "2.43.3",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.43.3/Vintcompt-2.43.3-mac.asar.gz",
-    "sha256": "9a6e5ba2a77de5648119e6fb3133fa83249f0c9ff1c87ce8ec33ff4340e56ca3",
-    "size": 14580119,
-    "sig": "BNUnQ8D7KJ6BswYVSOE+zKTZLFeAn7C/tKIhC90sv6Igo2YQO/CV5f5/LJkSugp9kdFCw4J5bX64kfMwxl64AA=="
+    "version": "2.44.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.0/Vintcompt-2.44.0-mac.asar.gz",
+    "sha256": "341a96de8a046315dd1a0849235433d93cbfbda7575ceab9dee798aee2da5c36",
+    "size": 14581264,
+    "sig": "uHPZBlpXvrJmS5X5RoAYDNMPZZgWC5/oz2TrNvTt5ctsAMcL8tMLvVRB+fUVTPlxNOKk9LgJkemPDyR+kDLLCQ=="
   }
 }
