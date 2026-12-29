@@ -1,16 +1,16 @@
 {
-  "version": "2.44.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.0/Vintcompt-2.44.0-mac.asar.gz",
-  "sha256": "341a96de8a046315dd1a0849235433d93cbfbda7575ceab9dee798aee2da5c36",
-  "size": 14581264,
-  "date": "2026-12-24",
-  "notes": "Nouveau réglage « Appareil secondaire » (Paramètres → Démarrage) pour un 2e ordinateur : aucune tâche automatique n'y tourne, et la synchro demande avant de remplacer les données si les deux ordinateurs ont changé.",
-  "sig": "uHPZBlpXvrJmS5X5RoAYDNMPZZgWC5/oz2TrNvTt5ctsAMcL8tMLvVRB+fUVTPlxNOKk9LgJkemPDyR+kDLLCQ==",
+  "version": "2.44.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.1/Vintcompt-2.44.1-mac.asar.gz",
+  "sha256": "0a9619cd14a30b4cccf514465a1c35ca363a7bacfd420acf37badc2cbe982eff",
+  "size": 14581996,
+  "date": "2026-12-29",
+  "notes": "Synchronisation en ligne allégée : seule la date est demandée tant que rien n'a changé, et la sauvegarde est compressée avant l'envoi.",
+  "sig": "JNi4BHAw6EaM05kOEymLiFKftKiirMtf23+Ls0Fnig1AzHHbGsEFhhLxIz7EEXWaEUe9MWK0dm/WzZOaXt3gAA==",
   "mac": {
-    "version": "2.44.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.0/Vintcompt-2.44.0-mac.asar.gz",
-    "sha256": "341a96de8a046315dd1a0849235433d93cbfbda7575ceab9dee798aee2da5c36",
-    "size": 14581264,
-    "sig": "uHPZBlpXvrJmS5X5RoAYDNMPZZgWC5/oz2TrNvTt5ctsAMcL8tMLvVRB+fUVTPlxNOKk9LgJkemPDyR+kDLLCQ=="
+    "version": "2.44.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.1/Vintcompt-2.44.1-mac.asar.gz",
+    "sha256": "0a9619cd14a30b4cccf514465a1c35ca363a7bacfd420acf37badc2cbe982eff",
+    "size": 14581996,
+    "sig": "JNi4BHAw6EaM05kOEymLiFKftKiirMtf23+Ls0Fnig1AzHHbGsEFhhLxIz7EEXWaEUe9MWK0dm/WzZOaXt3gAA=="
   }
 }
