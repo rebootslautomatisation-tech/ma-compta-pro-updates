@@ -1,16 +1,16 @@
 {
-  "version": "2.44.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.1/Vintcompt-2.44.1-mac.asar.gz",
-  "sha256": "0a9619cd14a30b4cccf514465a1c35ca363a7bacfd420acf37badc2cbe982eff",
-  "size": 14581996,
+  "version": "2.49.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.0/Vintcompt-2.49.0-mac.asar.gz",
+  "sha256": "832be6386500a8385e0502eedd6e0193580ea731e0ccc7c27ca00adf63eb8df1",
+  "size": 14593494,
   "date": "2026-12-29",
-  "notes": "Synchronisation en ligne allégée : seule la date est demandée tant que rien n'a changé, et la sauvegarde est compressée avant l'envoi.",
-  "sig": "JNi4BHAw6EaM05kOEymLiFKftKiirMtf23+Ls0Fnig1AzHHbGsEFhhLxIz7EEXWaEUe9MWK0dm/WzZOaXt3gAA==",
+  "notes": "Contenu des colis prévu d'après les photos de l'annonce et vente latente. Page de suivi pour Johan. Réception au téléphone sans le Mac, avec les mêmes catégories que l'écran Achats. Catégories par console : Switch, PS4, PS5, PS3, 3DS.",
+  "sig": "D+bs1ZPq/3viFDch9p7y1yYJzvvbDEOJGcWc7lKe8TnS/SRLySV7U4Oth0w3A/x2KgWYDWTYddxXlvU4H3V+CA==",
   "mac": {
-    "version": "2.44.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.44.1/Vintcompt-2.44.1-mac.asar.gz",
-    "sha256": "0a9619cd14a30b4cccf514465a1c35ca363a7bacfd420acf37badc2cbe982eff",
-    "size": 14581996,
-    "sig": "JNi4BHAw6EaM05kOEymLiFKftKiirMtf23+Ls0Fnig1AzHHbGsEFhhLxIz7EEXWaEUe9MWK0dm/WzZOaXt3gAA=="
+    "version": "2.49.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.0/Vintcompt-2.49.0-mac.asar.gz",
+    "sha256": "832be6386500a8385e0502eedd6e0193580ea731e0ccc7c27ca00adf63eb8df1",
+    "size": 14593494,
+    "sig": "D+bs1ZPq/3viFDch9p7y1yYJzvvbDEOJGcWc7lKe8TnS/SRLySV7U4Oth0w3A/x2KgWYDWTYddxXlvU4H3V+CA=="
   }
 }
