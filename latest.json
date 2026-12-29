@@ -1,16 +1,16 @@
 {
-  "version": "2.49.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.0/Vintcompt-2.49.0-mac.asar.gz",
-  "sha256": "832be6386500a8385e0502eedd6e0193580ea731e0ccc7c27ca00adf63eb8df1",
-  "size": 14593494,
+  "version": "2.49.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.1/Vintcompt-2.49.1-mac.asar.gz",
+  "sha256": "46761aaab492f22c4e179abb8759813e151e59d51151030954c8a919d7158190",
+  "size": 14593899,
   "date": "2026-12-29",
-  "notes": "Contenu des colis prévu d'après les photos de l'annonce et vente latente. Page de suivi pour Johan. Réception au téléphone sans le Mac, avec les mêmes catégories que l'écran Achats. Catégories par console : Switch, PS4, PS5, PS3, 3DS.",
-  "sig": "D+bs1ZPq/3viFDch9p7y1yYJzvvbDEOJGcWc7lKe8TnS/SRLySV7U4Oth0w3A/x2KgWYDWTYddxXlvU4H3V+CA==",
+  "notes": "Une console compte pour une seule ligne à la réception et dans le contenu prévu : dock, chargeur, câbles et housse sont compris avec elle. Les accessoires achetés seuls restent à part.",
+  "sig": "0sReSpHVkd240VMvKEZVpohdYoAYfhQAA2oNboa3zoHDoDfD77+lI+Ut0SM+Kfkv8z5E6zx1LtzAwcQ7lASsBQ==",
   "mac": {
-    "version": "2.49.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.0/Vintcompt-2.49.0-mac.asar.gz",
-    "sha256": "832be6386500a8385e0502eedd6e0193580ea731e0ccc7c27ca00adf63eb8df1",
-    "size": 14593494,
-    "sig": "D+bs1ZPq/3viFDch9p7y1yYJzvvbDEOJGcWc7lKe8TnS/SRLySV7U4Oth0w3A/x2KgWYDWTYddxXlvU4H3V+CA=="
+    "version": "2.49.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.1/Vintcompt-2.49.1-mac.asar.gz",
+    "sha256": "46761aaab492f22c4e179abb8759813e151e59d51151030954c8a919d7158190",
+    "size": 14593899,
+    "sig": "0sReSpHVkd240VMvKEZVpohdYoAYfhQAA2oNboa3zoHDoDfD77+lI+Ut0SM+Kfkv8z5E6zx1LtzAwcQ7lASsBQ=="
   }
 }
