@@ -72,9 +72,9 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     const names = (fiches || []).slice(0, 400).join(" | ");
     return (annonce ? "Photo" + (n > 1 ? "s" : "") + " de l'annonce Vinted d'un achat pas encore" : n > 1 ? "Photos (" + n + ") d'un même colis" : "Photo d'un colis") + " reçu par un revendeur de consoles et jeux vidéo. Liste chaque objet vendable que tu vois : consoles (modèle parmi : " + MODELS.join(", ") + " ; une Switch « V1 » ou « V2 » est une Switch originale ; si tu ne peux pas savoir le modèle, mets \"inconnu\"), jeux (titre exact de la jaquette ou de la cartouche, sans la console, et la console du jeu dans \"console\" : \"Switch\", \"PS4\", \"PS5\", \"PS3\" ou \"3DS\", lue sur le bandeau de la boîte ou la forme de la cartouche), " +
       "autres articles revendus seuls (type \"autre\" : manette Pro, Joy-Con seuls, Amiibo, jeu d'une console qui n'est pas dans cette liste) et accessoires (type \"accessoire\" : dock, chargeur, adaptateur secteur, câble, grip). " +
-      "Une ligne par exemplaire (2 fois le même jeu = 2 lignes). " + (n > 1 ? "Un objet visible sur plusieurs photos ne compte qu'une fois. " : "") + "Si une console est sur la photo, ne liste pas son dock, son chargeur ni ses Joy-Con (ils vont avec elle). Ignore l'emballage. " +
+      "Une ligne par exemplaire (2 fois le même jeu = 2 lignes). " + (n > 1 ? "Un objet visible sur plusieurs photos ne compte qu'une fois. " : "") + "Si une console est sur la photo, ne liste aucun accessoire (dock, chargeur, câble, housse, pochette, grip, dragonne) ni ses Joy-Con : ils vont avec elle. Ignore l'emballage. " +
       (names ? "Si un jeu correspond à un nom de cette liste, reprends ce nom exactement (les fiches des jeux qui ne sont pas sur Switch finissent par leur console, ex. « FIFA 20 PS4 » : ne prends jamais la fiche d'une autre console) : " + names + ". " : "") +
-      (annonce ? "Titre de l'annonce (écrit par le vendeur, simple indication, dans n'importe quelle langue) : « " + String(annonce.title || "").replace(/[«»]/g, "").slice(0, 160) + " ». Liste seulement ce que l'acheteur va recevoir : un jeu affiché à l'écran de la console, ou un objet du décor, n'est pas vendu. N'invente aucun jeu que tu ne vois pas : si le titre annonce plus de jeux ou d'articles que ce que tu peux identifier, mets la différence dans \"missing\" (nombre, sinon 0), à côté de \"items\". " : "") +
+      (annonce ? "Titre de l'annonce (écrit par le vendeur, simple indication, dans n'importe quelle langue) : « " + String(annonce.title || "").replace(/[«»]/g, "").slice(0, 160) + " ». Liste seulement ce que l'acheteur va recevoir : un jeu affiché à l'écran de la console, ou un objet du décor, n'est pas vendu. N'invente aucun jeu que tu ne vois pas : si le titre annonce plus de jeux ou d'articles que ce que tu peux identifier (sans compter les accessoires vendus avec une console), mets la différence dans \"missing\" (nombre, sinon 0), à côté de \"items\". " : "") +
       'Réponds UNIQUEMENT avec du JSON : {"items":[{"type":"console","model":"Switch OLED"},{"type":"jeu","name":"Mario Kart 8 Deluxe","console":"Switch","box":true},{"type":"autre","name":"Manette Pro Switch","box":false},{"type":"accessoire","name":"Dock Switch","box":false}]}';
   }
   // réponse de Gemini → objets vus : [{type, model|name, box}], avec .miss = annoncés mais illisibles (annonce seulement)
@@ -120,9 +120,14 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     if (/switch 2\b|^2$/.test(n)) return "Switch 2";
     return "";
   }
+  // Une console compte pour une seule ligne, tous ses accessoires compris (demande de Hugo, 30/12/2026) : dock, chargeur, housse…
+  // vus avec elle ne font pas de ligne. Sans console, un accessoire garde sa ligne (charges). Manette Pro et Joy-Con en plus : à part.
+  const ACC_RE = /\b(dock|station|chargeur|charger|adaptateur|cables?|hdmi|housse|pochette|sacoche|etui|coque|grip|dragonnes?|verre trempe|carte (micro ?)?sd|micro ?sd)\b/;
+  const isAcc = (l) => l.type === "accessoire" || (l.type === "autre" && ACC_RE.test(norm(l.name)) && !/\bmanette|\bamiibo|\bjeu\b/.test(norm(l.name)));
+  const bundle = (lines, all) => (all || lines).some((l) => l.type === "console") ? lines.filter((l) => !isAcc(l)) : lines;
   // lignes proposées par Gemini : marquées « ai » (remplacées si on relance l'analyse, tant qu'on ne les a pas touchées)
   function toLines(items, fiches) {
-    return (items || []).map((it) => {
+    return bundle((items || []).map((it) => {
       const l = newLine(it.type); l.ai = true;
       if (l.type === "accessoire" || l.type === "autre") { l.name = String(it.name || "").slice(0, 80); l.box = !!it.box; }
       else if (l.type === "console") l.model = modelOf(it.model);
@@ -132,7 +137,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
         if (!l.ficheId && l.guess) { l.ficheId = "new:"; l.newName = l.guess; }
       }
       return l;
-    });
+    }));
   }
 
   function make(getFiche) {
@@ -150,7 +155,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     }
     // nouvelle analyse : les lignes de Gemini sont remplacées ; celles touchées à la main sont gardées (et pas doublées)
     function merge(lines, fresh) {
-      const kept = lines.filter((l) => !l.ai), left = fresh.slice();
+      const kept = lines.filter((l) => !l.ai), left = bundle(fresh, kept.concat(fresh)).slice(); // console déjà saisie à la main : ses accessoires vont avec
       kept.forEach((k) => { const j = left.findIndex((x) => same(k, x)); if (j >= 0) left.splice(j, 1); });
       return sortLines(kept.concat(left));
     }
