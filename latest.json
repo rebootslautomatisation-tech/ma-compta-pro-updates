@@ -1,16 +1,16 @@
 {
-  "version": "2.49.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.1/Vintcompt-2.49.1-mac.asar.gz",
-  "sha256": "46761aaab492f22c4e179abb8759813e151e59d51151030954c8a919d7158190",
-  "size": 14593899,
-  "date": "2026-12-29",
-  "notes": "Une console compte pour une seule ligne à la réception et dans le contenu prévu : dock, chargeur, câbles et housse sont compris avec elle. Les accessoires achetés seuls restent à part.",
-  "sig": "0sReSpHVkd240VMvKEZVpohdYoAYfhQAA2oNboa3zoHDoDfD77+lI+Ut0SM+Kfkv8z5E6zx1LtzAwcQ7lASsBQ==",
+  "version": "2.49.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.2/Vintcompt-2.49.2-mac.asar.gz",
+  "sha256": "80b2248623b9a95231bcd80d54169cc1c8372f6f4132b1a63ea5fd807c1e3b99",
+  "size": 14585687,
+  "date": "2026-12-30",
+  "notes": "Analyse de marché supprimée : plus d'écran ni de recherches sur Vinted. Les prix viennent seulement de tes propres ventes.",
+  "sig": "LILvS8jSCYwWR5N8e/q0B7sGfgWtVEt0PNPk92spbp8Gydoq6IoWSUvZBNC1jWWszuUI8NxglOccOoOys/XvAw==",
   "mac": {
-    "version": "2.49.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.1/Vintcompt-2.49.1-mac.asar.gz",
-    "sha256": "46761aaab492f22c4e179abb8759813e151e59d51151030954c8a919d7158190",
-    "size": 14593899,
-    "sig": "0sReSpHVkd240VMvKEZVpohdYoAYfhQAA2oNboa3zoHDoDfD77+lI+Ut0SM+Kfkv8z5E6zx1LtzAwcQ7lASsBQ=="
+    "version": "2.49.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.2/Vintcompt-2.49.2-mac.asar.gz",
+    "sha256": "80b2248623b9a95231bcd80d54169cc1c8372f6f4132b1a63ea5fd807c1e3b99",
+    "size": 14585687,
+    "sig": "LILvS8jSCYwWR5N8e/q0B7sGfgWtVEt0PNPk92spbp8Gydoq6IoWSUvZBNC1jWWszuUI8NxglOccOoOys/XvAw=="
   }
 }
