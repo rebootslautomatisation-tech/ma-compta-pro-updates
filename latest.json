@@ -1,16 +1,16 @@
 {
-  "version": "2.49.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.2/Vintcompt-2.49.2-mac.asar.gz",
-  "sha256": "80b2248623b9a95231bcd80d54169cc1c8372f6f4132b1a63ea5fd807c1e3b99",
-  "size": 14585687,
+  "version": "2.50.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.50.0/Vintcompt-2.50.0-mac.asar.gz",
+  "sha256": "3ff6abb5a5fad8e3c6518595ea1a136e96bcf517a90f8c7b756d2dc5201ca988",
+  "size": 14561488,
   "date": "2026-12-30",
-  "notes": "Analyse de marché supprimée : plus d'écran ni de recherches sur Vinted. Les prix viennent seulement de tes propres ventes.",
-  "sig": "LILvS8jSCYwWR5N8e/q0B7sGfgWtVEt0PNPk92spbp8Gydoq6IoWSUvZBNC1jWWszuUI8NxglOccOoOys/XvAw==",
+  "notes": "Le Hub Vinted est supprimé (menu, écran, « Créer les annonces »). Tes comptes et tes annonces sont gardés. Écran Annonces : boutons Photos et C'est en ligne.",
+  "sig": "fwFeXG+t0sR1tIQ5tFwUlw9jAa/CCapjTQUnznzvmzK1YgIcXLI2cw5gtFYPVOPnKznAnEYVGIn+q+kBz/k9CQ==",
   "mac": {
-    "version": "2.49.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.49.2/Vintcompt-2.49.2-mac.asar.gz",
-    "sha256": "80b2248623b9a95231bcd80d54169cc1c8372f6f4132b1a63ea5fd807c1e3b99",
-    "size": 14585687,
-    "sig": "LILvS8jSCYwWR5N8e/q0B7sGfgWtVEt0PNPk92spbp8Gydoq6IoWSUvZBNC1jWWszuUI8NxglOccOoOys/XvAw=="
+    "version": "2.50.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.50.0/Vintcompt-2.50.0-mac.asar.gz",
+    "sha256": "3ff6abb5a5fad8e3c6518595ea1a136e96bcf517a90f8c7b756d2dc5201ca988",
+    "size": 14561488,
+    "sig": "fwFeXG+t0sR1tIQ5tFwUlw9jAa/CCapjTQUnznzvmzK1YgIcXLI2cw5gtFYPVOPnKznAnEYVGIn+q+kBz/k9CQ=="
   }
 }
