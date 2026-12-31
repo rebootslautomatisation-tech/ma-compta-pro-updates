@@ -1,16 +1,16 @@
 {
-  "version": "2.52.2",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.2/Vintcompt-2.52.2-mac.asar.gz",
-  "sha256": "549ba5089936933b0594328b1088de8b7afa32df8f2381d54dd1a710ab767823",
-  "size": 14541322,
+  "version": "2.52.3",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.3/Vintcompt-2.52.3-mac.asar.gz",
+  "sha256": "4b88aa6e486af7defb92108f9c4964dd10990261583792e9d014408508742271",
+  "size": 14541444,
   "date": "2026-12-31",
-  "notes": "Achats et remboursements lus par le serveur Vinted achats, plus dans les mails. Compte acheteur à reconnecter signalé.",
-  "sig": "SWiQ8MhFRZFtrZllKYQe6lRsqsPjiBe2Kxw/je/OSG8Qe9Mb1CkOZZt1wfTUJdjWy75jkYXkHCx4iaSIBesLDA==",
+  "notes": "Les ventes sont reconnues même quand le titre contient le numéro de l'annonce (#001, #002…).",
+  "sig": "l1nro7LyrtcLBZ9zDyrefzLPr0EDZbAWXJ4mjJIVb5df6NXglU5UjMJnEOBNEXv0ouP9522FX7IjIl6SRGHkBg==",
   "mac": {
-    "version": "2.52.2",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.2/Vintcompt-2.52.2-mac.asar.gz",
-    "sha256": "549ba5089936933b0594328b1088de8b7afa32df8f2381d54dd1a710ab767823",
-    "size": 14541322,
-    "sig": "SWiQ8MhFRZFtrZllKYQe6lRsqsPjiBe2Kxw/je/OSG8Qe9Mb1CkOZZt1wfTUJdjWy75jkYXkHCx4iaSIBesLDA=="
+    "version": "2.52.3",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.3/Vintcompt-2.52.3-mac.asar.gz",
+    "sha256": "4b88aa6e486af7defb92108f9c4964dd10990261583792e9d014408508742271",
+    "size": 14541444,
+    "sig": "l1nro7LyrtcLBZ9zDyrefzLPr0EDZbAWXJ4mjJIVb5df6NXglU5UjMJnEOBNEXv0ouP9522FX7IjIl6SRGHkBg=="
   }
 }
