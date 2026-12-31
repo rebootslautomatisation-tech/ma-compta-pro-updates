@@ -1,16 +1,16 @@
 {
-  "version": "2.52.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.1/Vintcompt-2.52.1-mac.asar.gz",
-  "sha256": "69aa7dad1349c871964bc6d1e936066dab6928c139e84e60d8e1e0ac420347ff",
-  "size": 14535973,
+  "version": "2.52.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.2/Vintcompt-2.52.2-mac.asar.gz",
+  "sha256": "549ba5089936933b0594328b1088de8b7afa32df8f2381d54dd1a710ab767823",
+  "size": 14541322,
   "date": "2026-12-31",
-  "notes": "Stock : chaque console montre si son annonce Vinted est en ligne, en brouillon ou absente, avec le bénéfice prévu. Vintcompt ne se fige plus si le Mac bloque le dossier Documents.",
-  "sig": "chJ5gtGX2BGjaszwyhwQEdY803F3RuxPbhXpn6moOm+bDXC/Wp4NeLxRkM/Ye1FNOVAho9wKDULAzyuJEK0BDg==",
+  "notes": "Achats et remboursements lus par le serveur Vinted achats, plus dans les mails. Compte acheteur à reconnecter signalé.",
+  "sig": "SWiQ8MhFRZFtrZllKYQe6lRsqsPjiBe2Kxw/je/OSG8Qe9Mb1CkOZZt1wfTUJdjWy75jkYXkHCx4iaSIBesLDA==",
   "mac": {
-    "version": "2.52.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.1/Vintcompt-2.52.1-mac.asar.gz",
-    "sha256": "69aa7dad1349c871964bc6d1e936066dab6928c139e84e60d8e1e0ac420347ff",
-    "size": 14535973,
-    "sig": "chJ5gtGX2BGjaszwyhwQEdY803F3RuxPbhXpn6moOm+bDXC/Wp4NeLxRkM/Ye1FNOVAho9wKDULAzyuJEK0BDg=="
+    "version": "2.52.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.2/Vintcompt-2.52.2-mac.asar.gz",
+    "sha256": "549ba5089936933b0594328b1088de8b7afa32df8f2381d54dd1a710ab767823",
+    "size": 14541322,
+    "sig": "SWiQ8MhFRZFtrZllKYQe6lRsqsPjiBe2Kxw/je/OSG8Qe9Mb1CkOZZt1wfTUJdjWy75jkYXkHCx4iaSIBesLDA=="
   }
 }
