@@ -1,16 +1,16 @@
 {
-  "version": "2.53.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.0/Vintcompt-2.53.0-mac.asar.gz",
-  "sha256": "791bb2861bb5cf47b92e72e7b6de0db7f30dcc0de317e0487ee121245d578072",
-  "size": 14553440,
+  "version": "2.53.1",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.1/Vintcompt-2.53.1-mac.asar.gz",
+  "sha256": "90301643de81aaef19cfa50559f9858c7c5ddf8c7b01aad31f21fcf334a20a3b",
+  "size": 14553573,
   "date": "2026-12-31",
-  "notes": "Nouvel écran eBay : annonces numérotées, ventes et frais, retrait automatique de l'annonce eBay quand l'article part sur Vinted.",
-  "sig": "xZQCqucuU0+yIOgjdl056Mz+gIClXKhGpHU9rQjHYaAlsyrRRqLf38UnpaDM4V7NcIxsk9lRMdmkoQkOVLPgAA==",
+  "notes": "Synchronisation du MacBook : la sauvegarde en ligne est prise telle quelle, la question ne revient plus.",
+  "sig": "sSaBhvUgUYslpGEKzc4bWg/XvO3E3M9Jk25gV5lvr6pV0rChXosAV8G8RBjKKSSyrnMXy/US0D40qtK5DW2RCA==",
   "mac": {
-    "version": "2.53.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.0/Vintcompt-2.53.0-mac.asar.gz",
-    "sha256": "791bb2861bb5cf47b92e72e7b6de0db7f30dcc0de317e0487ee121245d578072",
-    "size": 14553440,
-    "sig": "xZQCqucuU0+yIOgjdl056Mz+gIClXKhGpHU9rQjHYaAlsyrRRqLf38UnpaDM4V7NcIxsk9lRMdmkoQkOVLPgAA=="
+    "version": "2.53.1",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.1/Vintcompt-2.53.1-mac.asar.gz",
+    "sha256": "90301643de81aaef19cfa50559f9858c7c5ddf8c7b01aad31f21fcf334a20a3b",
+    "size": 14553573,
+    "sig": "sSaBhvUgUYslpGEKzc4bWg/XvO3E3M9Jk25gV5lvr6pV0rChXosAV8G8RBjKKSSyrnMXy/US0D40qtK5DW2RCA=="
   }
 }
