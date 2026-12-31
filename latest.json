@@ -1,16 +1,16 @@
 {
-  "version": "2.53.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.1/Vintcompt-2.53.1-mac.asar.gz",
-  "sha256": "90301643de81aaef19cfa50559f9858c7c5ddf8c7b01aad31f21fcf334a20a3b",
-  "size": 14553573,
+  "version": "2.53.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.2/Vintcompt-2.53.2-mac.asar.gz",
+  "sha256": "8ebbe08c02b79f890952e5a012f7fcf34fbf2aa9509210e5f21e90fdee256673",
+  "size": 14553905,
   "date": "2026-12-31",
-  "notes": "Synchronisation du MacBook : la sauvegarde en ligne est prise telle quelle, la question ne revient plus.",
-  "sig": "sSaBhvUgUYslpGEKzc4bWg/XvO3E3M9Jk25gV5lvr6pV0rChXosAV8G8RBjKKSSyrnMXy/US0D40qtK5DW2RCA==",
+  "notes": "Imprimer les colis à faire depuis le fond d'écran du Mac mini.",
+  "sig": "brqMJnpPHTy/qnnowvhHd4G5VRAFhBY5qnf2AAL/pv+C/mnPMdBwLt00/c+Hj3qxFKbYMHaoUMMrbscxAz5JAg==",
   "mac": {
-    "version": "2.53.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.1/Vintcompt-2.53.1-mac.asar.gz",
-    "sha256": "90301643de81aaef19cfa50559f9858c7c5ddf8c7b01aad31f21fcf334a20a3b",
-    "size": 14553573,
-    "sig": "sSaBhvUgUYslpGEKzc4bWg/XvO3E3M9Jk25gV5lvr6pV0rChXosAV8G8RBjKKSSyrnMXy/US0D40qtK5DW2RCA=="
+    "version": "2.53.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.2/Vintcompt-2.53.2-mac.asar.gz",
+    "sha256": "8ebbe08c02b79f890952e5a012f7fcf34fbf2aa9509210e5f21e90fdee256673",
+    "size": 14553905,
+    "sig": "brqMJnpPHTy/qnnowvhHd4G5VRAFhBY5qnf2AAL/pv+C/mnPMdBwLt00/c+Hj3qxFKbYMHaoUMMrbscxAz5JAg=="
   }
 }
