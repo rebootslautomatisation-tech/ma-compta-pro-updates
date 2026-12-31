@@ -1,16 +1,16 @@
 {
-  "version": "2.50.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.50.0/Vintcompt-2.50.0-mac.asar.gz",
-  "sha256": "3ff6abb5a5fad8e3c6518595ea1a136e96bcf517a90f8c7b756d2dc5201ca988",
-  "size": 14561488,
-  "date": "2026-12-30",
-  "notes": "Le Hub Vinted est supprimé (menu, écran, « Créer les annonces »). Tes comptes et tes annonces sont gardés. Écran Annonces : boutons Photos et C'est en ligne.",
-  "sig": "fwFeXG+t0sR1tIQ5tFwUlw9jAa/CCapjTQUnznzvmzK1YgIcXLI2cw5gtFYPVOPnKznAnEYVGIn+q+kBz/k9CQ==",
+  "version": "2.51.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.51.0/Vintcompt-2.51.0-mac.asar.gz",
+  "sha256": "65c5e4f08ea8ccf923053b67929655514c08857e891d3f59a28dc3673c6e72b8",
+  "size": 14533177,
+  "date": "2026-12-31",
+  "notes": "Écran Annonces et bot Telegram retirés (données gardées).",
+  "sig": "+B2VebsoHYOIoNXikZtaJK2e90dEA/HYw1NfHf6h8pLcqptY+z0hMyqu/ygQ+/g6uqrn/VLeXIFXM3rW/2vnDQ==",
   "mac": {
-    "version": "2.50.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.50.0/Vintcompt-2.50.0-mac.asar.gz",
-    "sha256": "3ff6abb5a5fad8e3c6518595ea1a136e96bcf517a90f8c7b756d2dc5201ca988",
-    "size": 14561488,
-    "sig": "fwFeXG+t0sR1tIQ5tFwUlw9jAa/CCapjTQUnznzvmzK1YgIcXLI2cw5gtFYPVOPnKznAnEYVGIn+q+kBz/k9CQ=="
+    "version": "2.51.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.51.0/Vintcompt-2.51.0-mac.asar.gz",
+    "sha256": "65c5e4f08ea8ccf923053b67929655514c08857e891d3f59a28dc3673c6e72b8",
+    "size": 14533177,
+    "sig": "+B2VebsoHYOIoNXikZtaJK2e90dEA/HYw1NfHf6h8pLcqptY+z0hMyqu/ygQ+/g6uqrn/VLeXIFXM3rW/2vnDQ=="
   }
 }
