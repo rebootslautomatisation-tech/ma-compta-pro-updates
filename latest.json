@@ -1,16 +1,16 @@
 {
-  "version": "2.52.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.3/Vintcompt-2.52.3-mac.asar.gz",
-  "sha256": "4b88aa6e486af7defb92108f9c4964dd10990261583792e9d014408508742271",
-  "size": 14541444,
+  "version": "2.53.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.0/Vintcompt-2.53.0-mac.asar.gz",
+  "sha256": "791bb2861bb5cf47b92e72e7b6de0db7f30dcc0de317e0487ee121245d578072",
+  "size": 14553440,
   "date": "2026-12-31",
-  "notes": "Les ventes sont reconnues même quand le titre contient le numéro de l'annonce (#001, #002…).",
-  "sig": "l1nro7LyrtcLBZ9zDyrefzLPr0EDZbAWXJ4mjJIVb5df6NXglU5UjMJnEOBNEXv0ouP9522FX7IjIl6SRGHkBg==",
+  "notes": "Nouvel écran eBay : annonces numérotées, ventes et frais, retrait automatique de l'annonce eBay quand l'article part sur Vinted.",
+  "sig": "xZQCqucuU0+yIOgjdl056Mz+gIClXKhGpHU9rQjHYaAlsyrRRqLf38UnpaDM4V7NcIxsk9lRMdmkoQkOVLPgAA==",
   "mac": {
-    "version": "2.52.3",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.52.3/Vintcompt-2.52.3-mac.asar.gz",
-    "sha256": "4b88aa6e486af7defb92108f9c4964dd10990261583792e9d014408508742271",
-    "size": 14541444,
-    "sig": "l1nro7LyrtcLBZ9zDyrefzLPr0EDZbAWXJ4mjJIVb5df6NXglU5UjMJnEOBNEXv0ouP9522FX7IjIl6SRGHkBg=="
+    "version": "2.53.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.0/Vintcompt-2.53.0-mac.asar.gz",
+    "sha256": "791bb2861bb5cf47b92e72e7b6de0db7f30dcc0de317e0487ee121245d578072",
+    "size": 14553440,
+    "sig": "xZQCqucuU0+yIOgjdl056Mz+gIClXKhGpHU9rQjHYaAlsyrRRqLf38UnpaDM4V7NcIxsk9lRMdmkoQkOVLPgAA=="
   }
 }
