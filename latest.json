@@ -1,16 +1,16 @@
 {
-  "version": "2.53.5",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.5/Vintcompt-2.53.5-mac.asar.gz",
-  "sha256": "03676aa3c4bfee5aa7c50fb667850defebadb16920fa222cefdc69aa2a3adfae",
-  "size": 14558489,
+  "version": "2.54.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.54.0/Vintcompt-2.54.0-mac.asar.gz",
+  "sha256": "0947264f833803486b841af5098686c93f86dd90697f1a86e10ff4e6cd54a4f5",
+  "size": 14605594,
   "date": "2027-01-01",
-  "notes": "eBay : adresse de départ complète pour mettre les annonces en ligne",
-  "sig": "Lg4tHLlZVOwd9pb6Ssj49AOE2wCN1sHHft8Fx2neVYn5sycAzSuGYr5/bXtVzn7sEq1Mn1/9x/6bH+2gytQNBQ==",
+  "notes": "Nouveau style : bandeaux illustrés, animations et finitions sur tous les écrans",
+  "sig": "l9Bpuzj1fKwzA/JdrvSUoQ33WsZ8V39OZon697IYmTgtNyhi5zMz70cE7/wQJsFUQ8h/xbH2blboHk5WY0svAA==",
   "mac": {
-    "version": "2.53.5",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.5/Vintcompt-2.53.5-mac.asar.gz",
-    "sha256": "03676aa3c4bfee5aa7c50fb667850defebadb16920fa222cefdc69aa2a3adfae",
-    "size": 14558489,
-    "sig": "Lg4tHLlZVOwd9pb6Ssj49AOE2wCN1sHHft8Fx2neVYn5sycAzSuGYr5/bXtVzn7sEq1Mn1/9x/6bH+2gytQNBQ=="
+    "version": "2.54.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.54.0/Vintcompt-2.54.0-mac.asar.gz",
+    "sha256": "0947264f833803486b841af5098686c93f86dd90697f1a86e10ff4e6cd54a4f5",
+    "size": 14605594,
+    "sig": "l9Bpuzj1fKwzA/JdrvSUoQ33WsZ8V39OZon697IYmTgtNyhi5zMz70cE7/wQJsFUQ8h/xbH2blboHk5WY0svAA=="
   }
 }
