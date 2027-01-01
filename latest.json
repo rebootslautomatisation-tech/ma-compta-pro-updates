@@ -1,16 +1,16 @@
 {
-  "version": "2.54.0",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.54.0/Vintcompt-2.54.0-mac.asar.gz",
-  "sha256": "0947264f833803486b841af5098686c93f86dd90697f1a86e10ff4e6cd54a4f5",
-  "size": 14605594,
+  "version": "2.55.0",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.0/Vintcompt-2.55.0-mac.asar.gz",
+  "sha256": "2dac4ee505c0c63a1ea1526373124158d284a11408cbcd5775a335df8d6774e2",
+  "size": 14608687,
   "date": "2027-01-01",
-  "notes": "Nouveau style : bandeaux illustrés, animations et finitions sur tous les écrans",
-  "sig": "l9Bpuzj1fKwzA/JdrvSUoQ33WsZ8V39OZon697IYmTgtNyhi5zMz70cE7/wQJsFUQ8h/xbH2blboHk5WY0svAA==",
+  "notes": "Nouveau style Banque : blanc et vert, accueil refait, dernières ventes avec leur état",
+  "sig": "B7DxUoetXUDI5IcDELtL9UTpDZRLOgf9vr1U5EQMrgGkzFfv6lmCVE453MacgTXaeyRbgeKZAm6OZofknqQpDw==",
   "mac": {
-    "version": "2.54.0",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.54.0/Vintcompt-2.54.0-mac.asar.gz",
-    "sha256": "0947264f833803486b841af5098686c93f86dd90697f1a86e10ff4e6cd54a4f5",
-    "size": 14605594,
-    "sig": "l9Bpuzj1fKwzA/JdrvSUoQ33WsZ8V39OZon697IYmTgtNyhi5zMz70cE7/wQJsFUQ8h/xbH2blboHk5WY0svAA=="
+    "version": "2.55.0",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.0/Vintcompt-2.55.0-mac.asar.gz",
+    "sha256": "2dac4ee505c0c63a1ea1526373124158d284a11408cbcd5775a335df8d6774e2",
+    "size": 14608687,
+    "sig": "B7DxUoetXUDI5IcDELtL9UTpDZRLOgf9vr1U5EQMrgGkzFfv6lmCVE453MacgTXaeyRbgeKZAm6OZofknqQpDw=="
   }
 }
