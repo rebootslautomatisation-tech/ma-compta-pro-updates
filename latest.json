@@ -1,16 +1,16 @@
 {
-  "version": "2.53.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.3/Vintcompt-2.53.3-mac.asar.gz",
-  "sha256": "795cb3f39d81de5230f3b42cad26a6c1352dea1386aca5102746dedbe71aa0df",
-  "size": 14555329,
+  "version": "2.53.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.4/Vintcompt-2.53.4-mac.asar.gz",
+  "sha256": "aae7091a3eff0397db5e0a3cf83e7ffa3ae279411ff1471c687adb5cdaac9f7b",
+  "size": 14558117,
   "date": "2027-01-01",
-  "notes": "eBay : la connexion peut se faire depuis l'appareil secondaire, elle est envoyée chiffrée au Mac principal.",
-  "sig": "5RyysJY1ctQ1PoQVtdE4+d9tlMnRZ9NsSa+SYY5qkfL0MY0KiZhrNwXdPYSYRWECd1s8K3mARTq/Zf91+UihDw==",
+  "notes": "Écran Fiscal à la date d'encaissement, jeux du stock reliés à leurs annonces avec leurs photos, détail des refus eBay",
+  "sig": "8zGXLGYmwRnjQOT33JWuwMpbPXB1jDV+nkdfzE1g7fNvThDuqR8Y2QRvR9r7I/yP8PLk0cLrakoAM0myZZJ5Ag==",
   "mac": {
-    "version": "2.53.3",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.3/Vintcompt-2.53.3-mac.asar.gz",
-    "sha256": "795cb3f39d81de5230f3b42cad26a6c1352dea1386aca5102746dedbe71aa0df",
-    "size": 14555329,
-    "sig": "5RyysJY1ctQ1PoQVtdE4+d9tlMnRZ9NsSa+SYY5qkfL0MY0KiZhrNwXdPYSYRWECd1s8K3mARTq/Zf91+UihDw=="
+    "version": "2.53.4",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.53.4/Vintcompt-2.53.4-mac.asar.gz",
+    "sha256": "aae7091a3eff0397db5e0a3cf83e7ffa3ae279411ff1471c687adb5cdaac9f7b",
+    "size": 14558117,
+    "sig": "8zGXLGYmwRnjQOT33JWuwMpbPXB1jDV+nkdfzE1g7fNvThDuqR8Y2QRvR9r7I/yP8PLk0cLrakoAM0myZZJ5Ag=="
   }
 }
