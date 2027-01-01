@@ -1,16 +1,16 @@
 {
-  "version": "2.55.1",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.1/Vintcompt-2.55.1-mac.asar.gz",
-  "sha256": "c91b52661b4898e2d7f0a195c04607000078f521e73ad9f8df3144bc216a43da",
-  "size": 14608750,
+  "version": "2.55.2",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.2/Vintcompt-2.55.2-mac.asar.gz",
+  "sha256": "c74a808aecefc0b68dafd2bf099f3403f0cc2c80aba5773551492f8903a49ff7",
+  "size": 14608832,
   "date": "2027-01-01",
-  "notes": "Accueil : ventes conclues et ventes en cours affichées séparément, avec leur nombre et leur montant",
-  "sig": "4vS82ImPjmTo7sjhwfytFuihoK8gLmMVIjoyJafryCUzAkub4Uj0XWG2z7IWg1LoU9mV4VaenuKDAkMJIzPdBQ==",
+  "notes": "Une vente déjà facturée s'affiche bien avec sa facture, même sur le Mac qui n'est pas relié à Qonto.",
+  "sig": "Phk0RGigX6ij9GAWeFAZhi47nq/fvXAGiCXsxVtYM0my5ro19lGHjhhVrS04KRMO9yOVZuSPySmDBCFfgtkGBg==",
   "mac": {
-    "version": "2.55.1",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.1/Vintcompt-2.55.1-mac.asar.gz",
-    "sha256": "c91b52661b4898e2d7f0a195c04607000078f521e73ad9f8df3144bc216a43da",
-    "size": 14608750,
-    "sig": "4vS82ImPjmTo7sjhwfytFuihoK8gLmMVIjoyJafryCUzAkub4Uj0XWG2z7IWg1LoU9mV4VaenuKDAkMJIzPdBQ=="
+    "version": "2.55.2",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.2/Vintcompt-2.55.2-mac.asar.gz",
+    "sha256": "c74a808aecefc0b68dafd2bf099f3403f0cc2c80aba5773551492f8903a49ff7",
+    "size": 14608832,
+    "sig": "Phk0RGigX6ij9GAWeFAZhi47nq/fvXAGiCXsxVtYM0my5ro19lGHjhhVrS04KRMO9yOVZuSPySmDBCFfgtkGBg=="
   }
 }
