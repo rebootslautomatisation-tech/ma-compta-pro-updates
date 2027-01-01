@@ -1,16 +1,16 @@
 {
-  "version": "2.55.3",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.3/Vintcompt-2.55.3-mac.asar.gz",
-  "sha256": "6e8f6d6f73eac740de87370e21a097174c7cbafaa15c1708528c3b61fa679d8f",
-  "size": 14609011,
+  "version": "2.55.4",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.4/Vintcompt-2.55.4-mac.asar.gz",
+  "sha256": "a6f05ff3bc9b3108f2570f124112cd2018490b9e51a654def675b54a0ce018fb",
+  "size": 14609307,
   "date": "2027-01-01",
-  "notes": "Sur le MacBook, l'écran À expédier indique que les bordereaux sont sur le Mac principal.",
-  "sig": "2u31c8cO8nUlyko7WyHUg7JwqQy2tVysLTwK4619Iajr7vMQ9hxdS5W4cWSeYBidz3ZWHJChtlGt1P2scZD4AA==",
+  "notes": "Accueil : quand une année est choisie (2027), la courbe et son total ne montrent plus les ventes de l'année d'avant.",
+  "sig": "a7v9qmfKb1Hh+dywGRyqoR3RbaAZMfnTNn0FfLLXGwRGyhX7bexrv4vCOrkKrJXC/JmREHI8rGmGgJ+QJ8oMDA==",
   "mac": {
-    "version": "2.55.3",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.3/Vintcompt-2.55.3-mac.asar.gz",
-    "sha256": "6e8f6d6f73eac740de87370e21a097174c7cbafaa15c1708528c3b61fa679d8f",
-    "size": 14609011,
-    "sig": "2u31c8cO8nUlyko7WyHUg7JwqQy2tVysLTwK4619Iajr7vMQ9hxdS5W4cWSeYBidz3ZWHJChtlGt1P2scZD4AA=="
+    "version": "2.55.4",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.4/Vintcompt-2.55.4-mac.asar.gz",
+    "sha256": "a6f05ff3bc9b3108f2570f124112cd2018490b9e51a654def675b54a0ce018fb",
+    "size": 14609307,
+    "sig": "a7v9qmfKb1Hh+dywGRyqoR3RbaAZMfnTNn0FfLLXGwRGyhX7bexrv4vCOrkKrJXC/JmREHI8rGmGgJ+QJ8oMDA=="
   }
 }
