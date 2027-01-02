@@ -14,7 +14,7 @@
      Les photos restent dans le téléphone (IndexedDB) ; ouverte depuis la page Vintcompt de Hugo, elle les envoie au Mac mini (boîte <id>_pa, accusé <id>_pb). Mode d'emploi : CLAUDE.md « Photo auto ». -->
 <style>
 :root{--br:#6D4AFF;--bg:#0E0C17;--p:#17142A;--el:#241F3D;--t:#F3F1FB;--m:#A9A2C4;--ok:#A3E635;--or:#FDBA74;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
 button,select{font:inherit;color:inherit;border:0;background:var(--el);border-radius:13px;min-height:44px;padding:0 14px;touch-action:manipulation}
@@ -37,12 +37,12 @@ header b{font-size:17px}
 label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}label select{max-width:62%}input[type=range]{width:55%;accent-color:var(--br);height:32px}
 #sheet{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5}#sheet.on{display:flex}
 #list{flex:1;overflow-y:auto;padding:4px 14px 20px}
-.art{background:var(--p);border-radius:16px;padding:11px;margin-bottom:10px}.art h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.art h3 span{color:var(--ok);font-weight:600}
+.art{background:var(--p);border-radius:16px;padding:11px;margin-bottom:10px}.art h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}.art h3 span{color:var(--ok);font-weight:600}
 .ph{display:flex;gap:8px;overflow-x:auto}.ph div{position:relative;flex:none}.ph img{width:96px;height:128px;object-fit:cover;border-radius:10px;display:block;background:#000}
-.ph div>button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.ph button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(14,12,23,.82);font-style:normal}
-#mode{display:flex;gap:4px;margin:8px 14px 0;padding:4px;background:var(--p);border-radius:15px}#mode button{flex:1;padding:0 4px;min-height:44px;background:none;font-size:14px;color:var(--m);white-space:nowrap}#mode button[aria-pressed=true]{background:var(--el);color:var(--t)}
-#strip{position:absolute;left:10px;right:96px;bottom:10px;display:flex;flex-wrap:wrap;gap:5px}#strip span,#strip button{padding:5px 10px;min-height:0;border-radius:99px;background:rgba(14,12,23,.82);font-size:13px;font-weight:600;color:var(--m)}#strip .ok{color:var(--ok)}#strip .now{background:var(--br);color:#fff}#strip button{min-height:44px;color:var(--t)}
-.ph select{display:block;width:96px;min-height:44px;margin-top:4px;padding:0 4px;font-size:13px}.art h3 span.miss{color:var(--or)}.r button{font-size:15px}
+.ph div>button:not(.raw){position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.ph button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(14,12,23,.82);font-style:normal}
+#strip{align-items:center;position:absolute;left:10px;right:96px;bottom:10px;display:flex;flex-wrap:wrap;gap:5px}#strip span,#strip button{padding:5px 10px;min-height:0;border-radius:99px;background:rgba(14,12,23,.82);font-size:13px;font-weight:600;color:var(--m)}#strip .ok{color:var(--ok)}#strip .now{background:var(--br);color:#fff}#strip button{min-height:44px;color:var(--t)}
+.art h3 select{max-width:60%;font-size:15px;min-height:44px;margin:-6px 0}.ph select{display:block;width:96px;min-height:44px;margin-top:4px;padding:0 4px;font-size:13px}.art h3 span.miss{color:var(--or)}.r button{font-size:15px}
+.art input{margin:6px 0 8px;width:100%;min-height:44px;border:0;border-radius:11px;padding:0 12px;background:var(--el);color:inherit;font:inherit;font-size:16px}.art p{margin:0 2px 10px;font-size:14px;color:var(--m)}.art p.w,.ph em{color:var(--or)}.ph em{display:block;font-style:normal;font-size:13px;font-weight:600;margin-top:4px;width:96px}.ph .raw{width:96px;min-height:44px;margin-top:4px;padding:0 2px;font-size:13px}#strip .id{background:var(--el);color:var(--t)}
 .hint{font-size:14px;color:var(--m);margin:0}
 #auto{width:26px;height:26px;accent-color:var(--br)}#auto+*{flex:1}
 #big{position:fixed;inset:0;z-index:9;background:#000;display:none;place-items:center;padding:0;border-radius:0;width:100%;height:100%}#big.on{display:grid}#big img{max-width:100%;max-height:100%;object-fit:contain}
@@ -52,15 +52,18 @@ label{display:flex;align-items:center;justify-content:space-between;gap:12px;fon
 <body>
 <header><b>Photo auto</b><button id="gal" type="button">Photos (0)</button></header>
 <div id="view"><div id="frame"><canvas id="prev"></canvas><div id="flash"></div><div id="strip" hidden></div><div id="msg" role="status">Appuie sur Démarrer, table vide</div><button id="last" type="button" aria-label="Voir les photos" hidden><img alt=""></button></div></div>
-<div id="mode" role="group" aria-label="Ce que je photographie"><button data-m="jeux" type="button">Jeux</button><button data-m="sw" type="button">Switch</button><button data-m="lite" type="button">Switch Lite</button><button data-m="libre" type="button">Simple</button></div>
 <div id="bar">
   <div id="set">
+    <label for="md">Reconnaissance <select id="md"><option value="auto" selected>Automatique</option><option value="libre">Aucune (mode Simple)</option></select></label>
     <label for="n" id="nl">Photos par article (mode Simple) <select id="n"><option value="1">1</option><option value="2" selected>2 (devant, dos)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="0">Libre : table vide = jeu suivant</option></select></label>
     <label for="sp">Attente avant la photo <select id="sp"><option value="500">Courte</option><option value="900" selected>Normale</option><option value="1600">Longue</option></select></label>
     <label for="se">Petits objets <select id="se"><option value="1" selected>Normal</option><option value="0.5">Plus sensible</option><option value="2">Moins sensible</option></select></label>
+    <label for="fl">Refaire les photos ratées <select id="fl"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
+    <label for="pr">Recadrer et éclaircir <select id="pr"><option value="1" selected>Oui</option><option value="0">Non</option></select></label>
     <label for="z">Zoom <input id="z" type="range" min="1" max="3" step="0.05" value="1"></label>
     <label for="cam">Objectif <select id="cam"></select></label>
     <label for="vo">Son <select id="vo"><option value="2" selected>Voix et bips</option><option value="1">Bips seulement</option><option value="0">Aucun</option></select></label>
+    <label for="nx">Prochain numéro d'annonce <input id="nx" type="number" inputmode="numeric" min="1" max="999" style="width:96px;min-height:44px;border:0;border-radius:11px;padding:0 10px;background:var(--el);color:inherit;font:inherit"></label>
     <button id="rot" type="button">Tourner l'image</button>
   </div>
   <div class="r"><button id="opt" type="button" aria-expanded="false">Réglages</button><button id="shot" type="button">Photo</button><button id="skip" type="button">Passer</button><button id="next" type="button">Suivant</button></div>
@@ -69,6 +72,7 @@ label{display:flex;align-items:center;justify-content:space-between;gap:12px;fon
 <div id="sheet" role="dialog" aria-label="Photos prises"><header><b id="sht">Photos</b><button id="close" type="button">Retour</button></header><div id="list"></div>
   <div id="bar2" style="padding:10px 14px calc(var(--sb) + 12px);display:grid;gap:10px"><p class="hint" id="info" role="status"></p><button id="send" class="go" type="button" hidden>Envoyer</button><label id="autol" hidden>Envoyer tout seul dès qu'un article est complet <input id="auto" type="checkbox"></label><button id="save" type="button">Enregistrer</button><button id="wipe" type="button">Effacer les photos enregistrées</button></div></div>
 <button id="big" type="button" aria-label="Fermer la photo"><img alt=""></button>
+<script src="rccalc.js"></script><!-- règles communes des noms de jeux, copiées par tools/viewer.js -->
 <script>
 (() => {
 "use strict";
@@ -81,14 +85,14 @@ let db = null, photos = []; // {id, art, blob, at, saved}
 const openDb = () => new Promise((ok) => { try { const r = indexedDB.open("photo-auto", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (_) { ok(null); } });
 const tx = (fn) => new Promise((ok, ko) => { if (!db) return ok(null); const t = db.transaction("p", "readwrite"), q = fn(t.objectStore("p")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ko(t.error || new Error("mémoire")); });
 // Safari perd parfois les Blob d'IndexedDB : on garde les octets
-const put = async (p) => tx((s) => s.put({ id: p.id, art: p.art, at: p.at, saved: p.saved, buf: p.buf, view: p.view, mode: p.mode, feat: p.feat, sent: p.sent }));
+const put = async (p) => tx((s) => s.put({ id: p.id, art: p.art, at: p.at, saved: p.saved, buf: p.buf, view: p.view, mode: p.mode, feat: p.feat, sent: p.sent, lt: p.lt, bad: p.bad, redo: p.redo, raw: p.raw, whole: p.whole }));
 const mk = (r) => ({ ...r, blob: new Blob([r.buf], { type: "image/jpeg" }) });
 const urls = new Map(), url = (p) => { if (!urls.has(p.id)) urls.set(p.id, URL.createObjectURL(p.blob)); return urls.get(p.id); };
 const drop = async (p) => { await tx((s) => s.delete(p.id)); photos = photos.filter((x) => x !== p); if (urls.has(p.id)) { URL.revokeObjectURL(urls.get(p.id)); urls.delete(p.id); } };
 
 // ---------- réglages ----------
-let rot = +(LS("rot") || 0), mode = LS("mode") || "jeux";
-for (const k of ["n", "sp", "se", "z", "vo"]) { if (LS(k) !== null) $(k).value = LS(k); $(k).onchange = $(k).oninput = () => { LS(k, $(k).value); if (k === "z") reset(); }; }
+let rot = +(LS("rot") || 0), mode = LS("mode") === "libre" ? "libre" : "jeux"; // jeux / sw : choisi tout seul (sniff) ; libre : sans reconnaissance
+for (const k of ["n", "sp", "se", "z", "vo", "fl", "pr"]) { if (LS(k) !== null) $(k).value = LS(k); $(k).onchange = $(k).oninput = () => { LS(k, $(k).value); if (k === "z") reset(); }; }
 const perArt = () => +$("n").value;
 
 // ---------- séries de photos ----------
@@ -105,22 +109,27 @@ const V = {
   sw_joy: ["Joy-Con", "les Joy-Con sur leur support", "joycon"], sw_home: ["Accueil", "l'écran d'accueil", "accueil"], sw_stg: ["Stick gauche", "le test du stick gauche", "stick-gauche"],
   sw_std: ["Stick droit", "le test du stick droit", "stick-droit"], sw_serie: ["N° de série", "le numéro de série", "serie"], libre: ["Photo", "l'article", "photo"],
 };
-const console_ = () => mode === "sw" || mode === "lite";
+const console_ = () => mode === "sw";
+let fix = {}; try { fix = JSON.parse(LS("fix") || "{}"); } catch (_) {} // Switch ou Lite corrigé à la main : { article: "sw" | "lite" }
+let inf = {}; try { inf = JSON.parse(LS("inf") || "{}"); } catch (_) {} // par article : { num, name, serial, warn, ok, tries, sid }
+const info = (a) => (inf[a] = inf[a] || {}), keep = () => LS("inf", JSON.stringify(inf));
 let skips = {}; try { skips = JSON.parse(LS("skips") || "{}"); } catch (_) {}
 const of = (a) => photos.filter((p) => p.art === a);
-// type de l'article : réglage du moment pour une console, 1re photo pour un jeu
-const kind = (a) => { const f = of(a)[0]; if (!f) return console_() ? mode : null; return f.mode === "jeux" ? (f.view || "").split("_")[0] : f.mode === "sw" || f.mode === "lite" ? f.mode : null; };
+// type de l'article : 1re photo pour un jeu ; console : correction, sinon test des sticks ou Joy-Con seuls = Switch, sinon avis moyen de l'IA sur ses photos
+const lite = (a) => { const l = of(a); if (fix[a]) return fix[a] === "lite"; if (l.some((p) => p.mode === "lite")) return true; if (l.some((p) => /_(stg|std|joy)$/.test(p.view))) return false; const s = l.filter((p) => p.lt != null); return s.length > 0 && s.reduce((t, p) => t + p.lt, 0) / s.length > 0; };
+const kind = (a) => { const f = of(a)[0]; if (!f) return console_() ? "sw" : null; return f.mode === "jeux" ? (f.view || "").split("_")[0] : f.mode === "sw" || f.mode === "lite" ? (lite(a) ? "lite" : "sw") : null; };
 const serie = (a) => SER[kind(a)] || null;
-function left(a) { const s = serie(a); if (!s) return null; const d = of(a).map((p) => p.view).concat(skips[a] || []); return s.filter((v) => { const i = d.indexOf(v); if (i < 0) return true; d.splice(i, 1); return false; }); }
+function left(a) { const s = serie(a); if (!s) return null; const d = of(a).filter((p) => !p.redo).map((p) => p.view).concat(skips[a] || []); return s.filter((v) => { const i = d.indexOf(v); if (i < 0) return true; d.splice(i, 1); return false; }); }
 const names = (l) => [...new Set(l)].map((v) => V[v][1]).join(" et ");
 const full = (a) => { if (!of(a).length) return false; const l = left(a); return l ? !l.length : perArt() > 0 && of(a).length >= perArt(); };
-function setMode(m, quiet) { mode = m; LS("mode", m); for (const b of $("mode").children) b.setAttribute("aria-pressed", b.dataset.m === m); $("nl").hidden = m !== "libre"; $("skip").disabled = m === "libre"; if (quiet) return; if (of(art).length) art++; reset(); strip(); if (!running) return; if (console_()) ask(); }
-for (const b of $("mode").children) b.onclick = () => setMode(b.dataset.m);
+$("md").value = mode === "libre" ? "libre" : "auto"; const mdUi = () => { const l = mode === "libre"; $("nl").hidden = !l; $("skip").disabled = l; }; mdUi();
+$("md").onchange = () => { mode = $("md").value === "libre" ? "libre" : "jeux"; LS("mode", mode); mdUi(); if (running) halt("Réglage changé"); reset(); if (of(art).length) art++; strip(); if (mode !== "libre") loadIa().catch(() => {}); };
 function strip() {
   const el = $("strip"), s = serie(art), l = left(art), sk = (skips[art] || []).slice(); el.hidden = !s; if (!s) return;
   const todo = l.slice(), out = []; let first = true;
   for (const v of [...new Set(s)]) { const n = s.filter((x) => x === v).length, r = todo.filter((x) => x === v).length, e = document.createElement("span"); e.textContent = V[v][0] + (n > 1 ? " " + (n - r) + "/" + n : ""); if (!r) { e.className = "ok"; e.textContent += sk.includes(v) ? " –" : " ✓"; } else if (first) { e.className = "now"; first = false; } out.push(e); }
-  if (kind(art) === "cart" || kind(art) === "box") { const b = document.createElement("button"); b.type = "button"; b.textContent = kind(art) === "cart" ? "Erreur ? C'est en boîte" : "Erreur ? C'est sans boîte"; b.onclick = swapKind; out.push(b); }
+  { const a = count(art) ? art : art - 1, i = inf[a] || {}, t = [i.num && "#" + i.num, i.name || (i.serial && "n° " + i.serial)].filter(Boolean).join(" · "); if (t) { const e = document.createElement("span"); e.className = "id"; e.textContent = t; out.unshift(e); } }
+  const o = { cart: "box", box: "cart", sw: "lite", lite: "sw" }[kind(art)]; if (o && count(art)) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Erreur ? C'est " + { cart: "sans boîte", box: "en boîte", sw: "une Switch", lite: "une Switch Lite" }[o]; b.onclick = async () => { await retype(art, o); moved = true; ask(); }; out.push(b); }
   el.replaceChildren(...out);
 }
 $("rot").onclick = () => { rot = (rot + 90) % 360; LS("rot", rot); reset(); };
@@ -174,6 +183,20 @@ function sharp() { // netteté : attend la fin de la mise au point
   for (let y = 48; y < h - 48; y++) for (let x = 32; x < w - 32; x++) { const i = (y * w + x) * 4 + 1; s += Math.abs(4 * d[i] - d[i - 4] - d[i + 4] - d[i - w * 4] - d[i + w * 4]); }
   return s;
 }
+// Photo floue ? Détails très fins comparés aux détails moyens, dans les deux sens (un bougé ne floute que dans un sens).
+// Réglé sur ses 654 photos : nettes 0,44 et plus, floutées exprès 0,31 et moins (bougées : 99 % sous 0,39).
+const qc = document.createElement("canvas");
+function quality() {
+  const w = 480, h = 640; qc.width = w; qc.height = h; const g = qc.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(pc, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, L = new Float32Array(w * h); let white = 0;
+  for (let i = 0; i < L.length; i++) { const k = i * 4; L[i] = 0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]; if (d[k] > 248 && d[k + 1] > 248 && d[k + 2] > 248) white++; }
+  const top = (H, n) => { let c = n * 0.005, i = H.length; while (c > 0 && i > 0) c -= H[--i]; return i / 8; }, one = (st) => {
+    const A = new Uint32Array(2049), B = new Uint32Array(2049); let n = 0;
+    for (let y = 10; y < h - 10; y++) for (let x = 10; x < w - 10; x++) { const i = y * w + x, b = (L[i - st] + L[i] + L[i + st]) / 3, c = (L[i - 4 * st] + L[i - 3 * st] + L[i - 2 * st] + 3 * b + L[i + 2 * st] + L[i + 3 * st] + L[i + 4 * st]) / 9; A[Math.abs(L[i] - b) * 8 | 0]++; B[Math.abs(b - c) * 8 | 0]++; n++; }
+    return top(A, n) / (top(B, n) + 1); };
+  return { net: Math.min(one(1), one(w)), white: white / L.length };
+}
+let FLOU = 0.34; /* baisse toute seule si cet iPhone ne fait pas mieux */ const REFLET = 0.012; // reflet : blanc complètement brûlé (aucune de ses photos de jeux n'en a) ; jeux seulement, un écran de console peut être blanc
 // Part de l'image qui a changé. Le rapport médian corrige l'exposition automatique de l'iPhone.
 function diff(a, b, thr) {
   const q = []; for (let i = 0; i < N; i += 7) if (b[i] > 12) q.push(a[i] / b[i]);
@@ -202,11 +225,20 @@ function classify(v, k) {
   const mine = ex.filter((e) => e.k === k); if (mine.length) { const u = unit(v); for (const e of mine) { let c = 0; for (let i = 0; i < u.length; i++) c += u[i] * e.v[i]; if (c > 0.88) s[h.cl.indexOf(e.view)] += 150 * (c - 0.88); } }
   const M = Math.max(...s), x = s.map((t) => Math.exp(t - M)), S = x.reduce((a, b) => a + b); const p = {}; h.cl.forEach((c, i) => { p[c] = x[i] / S; }); return p;
 }
-function learn(p, view) { // correction : gardée dans le téléphone, sert dès la photo suivante
-  if (p.feat && ia) { ex.push({ k: view.startsWith("sw_") ? "consoles" : "jeux", view, v: Array.from(unit(p.feat), (x) => +x.toFixed(4)) }); ex = ex.slice(-60); LS("ex", JSON.stringify(ex)); }
+function learn(p, view, k) { // correction : gardée dans le téléphone, sert dès la photo suivante
+  if (p.feat && ia) { ex.push({ k: k || (view.startsWith("sw_") ? "consoles" : "jeux"), view, v: Array.from(unit(p.feat), (x) => +x.toFixed(4)) }); ex = ex.slice(-60); LS("ex", JSON.stringify(ex)); }
 }
 async function relabel(p, view) { learn(p, view); p.view = view; await put(p).catch(() => {}); strip(); }
-async function swapKind() { const to = kind(art) === "cart" ? "box" : "cart"; if (!ia) return; for (const p of of(art)) await relabel(p, to + "_" + (to === "cart" && p.view === "box_in" ? "ar" : p.view.split("_")[1])); moved = true; ask(); }
+async function retype(a, to) { // type corrigé à la main : tout l'article suit, et l'IA retient
+  const con = to === "sw" || to === "lite", was = kind(a), l = of(a);
+  if (con) { fix[a] = to; LS("fix", JSON.stringify(fix)); } else { delete fix[a]; LS("fix", JSON.stringify(fix)); }
+  for (const [i, p] of l.entries()) {
+    if (con) { if (p.mode !== "sw") { p.mode = "sw"; p.view = i ? "sw_main" : "sw_ens"; } else learn(p, to, "lite"); await put(p).catch(() => {}); }
+    else if (was === "cart" || was === "box") await relabel(p, to + "_" + (to === "cart" && p.view === "box_in" ? "ar" : p.view.split("_")[1]));
+    else { p.mode = "jeux"; p.view = to + "_" + (i ? (to === "box" && i === 1 && l.length > 2 ? "in" : "ar") : "av"); await put(p).catch(() => {}); }
+  }
+  strip();
+}
 // Cadre carré autour de l'article (ce qui diffère de la table vide), un peu élargi
 function box(f) {
   const q = []; for (let i = 0; i < N; i += 7) if (bg[i] > 12) q.push(f[i] / bg[i]); q.sort((a, b) => a - b); const g = Math.min(2, Math.max(0.5, q[q.length >> 1] || 1));
@@ -228,10 +260,27 @@ const reset = () => { bg = prev = shot = front = seen = null; since = 0; moved =
 const label = (a) => (kind(a) === "sw" || kind(a) === "lite" ? "Console " : "Article ") + a;
 const where = () => { const a = full(art) ? art + 1 : art, l = left(a); if (l && of(a).length) return label(a) + ", montre " + V[l[0]][1]; const n = perArt(), c = count(a); return label(a) + (mode === "libre" && n ? ", photo " + (c + 1) + " sur " + n : ""); };
 const ask = () => { const l = left(art); if (l && l.length) { const t = "Montre " + V[l[0]][1]; say(t, label(art), "#6D4AFF"); speak(t); } else say("Pose un article", where(), "#6D4AFF"); };
+const doneMsg = () => { const n = (inf[art] || {}).num; say(label(art) + " fini", "Passe au suivant" + (n ? " (annonce #" + n + ")" : ""), "#A3E635"); speak("C'est bon, suivant"); };
 const fresh = () => { if (full(art)) { art++; return true; } return false; };
+
+// Jeu ou console ? Image entière, plusieurs avis de suite. Change de suivi tout seul ; un article pas fini est signalé d'abord.
+let gen = null, genN = 0, genAt = 0, genF = null, toldAt = 0;
+function sniff(now) {
+  if (now - genAt < 350) return false; genAt = now; const f = look(), still = genF && diff(f, genF, 14).n < 0.07; genF = f; if (!still) { genN = 0; return false; }
+  draw(bc, 448); const p = classify(feat(bc), "genre"), g = p.console > 0.8 ? "sw" : p.console < 0.2 ? (p.vide > 0.5 ? "vide" : "jeux") : null;
+  if (g === gen) genN++; else { gen = g; genN = 1; }
+  if (!g || g === "vide" || g === mode || genN < 3) return false;
+  if (count(art) && !full(art)) { if (now - toldAt > 5000) { toldAt = now; warn("Il manque " + names(left(art)), label(art) + " pas fini. Montre-le, ou appuie sur Passer"); } return true; }
+  if (count(art)) art++; mode = g; const old = bg; reset(); strip(); beep(660, 880);
+  if (g === "sw") { say("Console reconnue", "Montre toutes ses vues, même en main", "#A3E635"); speak("Console reconnue"); seenAt = now; }
+  else { bg = tableBg || old; if (!bg) { say("Jeu reconnu", "Enlève-le un instant, que je voie la table vide", "#FDBA74"); speak("Jeu reconnu. Enlève-le un instant"); } else { moved = true; speak("Jeu reconnu"); } }
+  return true;
+}
+let tableBg = null; // dernière table vide vue : reprise quand on repasse d'une console aux jeux
 
 function step(now) {
   if (!ia && mode !== "libre") return;
+  if (mode !== "libre" && sniff(now)) return;
   if (console_()) return stepConsole(now);
   const se = +$("se").value, MOVE = 0.004, CH = 0.012 * se, wait = +$("sp").value, f = look();
   const mv = prev ? diff(f, prev, 10).n : 1; prev = f;
@@ -239,9 +288,10 @@ function step(now) {
   if (mv > MOVE) { since = now; moved = true; sh = 0; if (!bg) say("Ne touche plus à rien…", "Je regarde la table vide", "#FDBA74"); else if (now - seenAt > 2500) say("Je regarde…", where(), "#FDBA74"); return; }
   const still = now - since;
   if (still < wait) return;
-  if (!bg) { bg = f; moved = false; beep(660); say("Pose un article", where(), "#6D4AFF"); speak("C'est bon, pose un jeu"); return; }
+  if (!bg && mode !== "libre" && gen !== "vide" && still < wait + 5000) { if (still > wait + 600 && gen === "jeux") say("Vide la table un instant", "Ou montre une console", "#FDBA74"); return; } // un article est peut-être déjà posé
+  if (!bg) { bg = tableBg = f; moved = false; beep(660); say("Pose un article", where(), "#6D4AFF"); speak("C'est bon, pose un jeu"); return; }
   if (d.n < CH) { // table vide
-    bg = f; shot = null; moved = false;
+    bg = tableBg = f; shot = null; moved = false;
     if (mode === "libre") { if (perArt() === 0 && still > 1500 && count(art)) { art++; beep(520, 780); } say("Pose un article", where(), "#6D4AFF"); }
     else { const l = of(art).length ? left(art) : []; say(l.length ? "Il manque " + names(l) : "Pose un jeu", label(full(art) ? art + 1 : art), l.length ? "#FB923C" : "#6D4AFF"); }
     return;
@@ -277,11 +327,10 @@ function stepConsole(now) {
   if (mv > 0.07) { since = now; sh = 0; moved = true; seen = null; return; }
   if (now - since < wait * 0.6) return;
   if (shot && !moved && diff(f, shot, 16).n < 0.06) return;
-  draw(bc, 448); const v = feat(bc), p = classify(v, "consoles"), l0 = full(art) ? SER[mode] : left(art);
-  if (mode === "lite") { p.sw_joy = p.sw_stg = p.sw_std = 0; }
+  draw(bc, 448); const v = feat(bc), p = classify(v, "consoles"), lt = classify(v, "lite"); let l0 = full(art) ? SER.sw : left(art);
   // test des sticks : les deux écrans se ressemblent, on garde le plus probable des deux si l'un est sûr
   const st = p.sw_stg + p.sw_std; let best = Object.keys(p).sort((a, b) => p[b] - p[a])[0], c = p[best];
-  if (best === "sw_stg" || best === "sw_std") { c = st; const w = l0.find((x) => x === "sw_stg" || x === "sw_std"); if (w && p[w] > st * 0.25) best = w; }
+  if (best === "sw_stg" || best === "sw_std") { c = st; if (kind(art) === "lite" && count(art)) { if (fix[art] || c < 0.9) return; fix[art] = "sw"; LS("fix", JSON.stringify(fix)); strip(); l0 = left(art); } /* un test de stick : ce n'était pas une Lite */ const w = l0.find((x) => x === "sw_stg" || x === "sw_std"); if (w && p[w] > st * 0.25) best = w; }
   if (c < 0.7) { seen = null; if (now - seenAt > 4000) { seenAt = now; say("Montre " + V[l0[0]][1], "Je ne reconnais pas encore cette vue", "#6D4AFF"); } return; }
   if (best !== seen) { seen = best; seenN = 1; return; } if (++seenN < 3) return;
   const s = sharp(), ok = sh && Math.abs(s - sh) / Math.max(s, sh) < 0.1; sh = s; if (!ok && now - since < wait + 2500) return;
@@ -289,20 +338,59 @@ function stepConsole(now) {
   const joy = best === "sw_joy" && !of(full(art) ? art + 1 : art).some((x) => x.view === "sw_joy");
   if (!l0.includes(best) && !joy) { moved = false; if (now - seenAt > 4000) { seenAt = now; const t = "Déjà pris. Montre " + V[l0[0]][1]; say(t, label(art), "#FB923C"); speak(t); } return; }
   if (best === "sw_main" && shot && of(art).some((x) => x.view === "sw_main") && diff(f, shot, 16).n < 0.12) { if (now - seenAt > 4000) { seenAt = now; say("Change un peu l'angle", label(art), "#6D4AFF"); speak("Change un peu l'angle"); } return; }
-  fresh(); shot = f; moved = false; seenAt = now; take(best, v);
+  fresh(); shot = f; moved = false; seenAt = now; take(best, v, Math.log((lt.lite + 1e-6) / (lt.sw + 1e-6)));
 }
-async function take(view, v) {
+// ---------- photo propre : jeu centré, redressé, recadré ; image éclaircie si elle est sombre (couleurs et défauts jamais retouchés) ----------
+const oc = document.createElement("canvas");
+// ce qui diffère de la table vide, dans la photo : centre, largeur, hauteur (en parts de la largeur) et angle
+function where2(f) {
+  const q = []; for (let i = 0; i < N; i += 7) if (bg[i] > 12) q.push(f[i] / bg[i]); q.sort((a, b) => a - b); const g = Math.min(2, Math.max(0.5, q[q.length >> 1] || 1));
+  const on = new Uint8Array(N); for (let i = 0; i < N; i++) on[i] = Math.abs(f[i] / g - bg[i]) > 16 ? 1 : 0;
+  // plus grande tache (trous d'une case comblés) : une poussière ou un reflet sur la table ne compte pas
+  const lab = new Int32Array(N); let best = [], id = 0;
+  for (let i = 0; i < N; i++) { if (!on[i] || lab[i]) continue; const st = [i], l = []; lab[i] = ++id; while (st.length) { const k = st.pop(), x = k % AW, y = (k / AW) | 0; l.push(k); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy, j = Y * AW + X; if (X >= 0 && Y >= 0 && X < AW && Y < AH && on[j] && !lab[j]) { lab[j] = id; st.push(j); } } } if (l.length > best.length) best = l; }
+  if (best.length < 40) return null; const P = best.map((k) => [k % AW + 0.5, ((k / AW) | 0) + 0.5]);
+  const fit = (deg) => { const t = deg * Math.PI / 180, c = Math.cos(t), n = Math.sin(t), a = P.map(([x, y]) => x * c + y * n).sort((p, q) => p - q), b = P.map(([x, y]) => y * c - x * n).sort((p, q) => p - q), e = P.length * 0.006 | 0, x0 = a[e], x1 = a[a.length - 1 - e], y0 = b[e], y1 = b[b.length - 1 - e], u = (x0 + x1) / 2, v = (y0 + y1) / 2; return { deg, w: x1 - x0 + 1, h: y1 - y0 + 1, x: u * c - v * n, y: u * n + v * c }; };
+  let m = fit(0); const flat = m.w * m.h; for (let d = -15; d <= 15; d += 0.5) { const t = fit(d); if (t.w * t.h < m.w * m.h) m = t; } if (Math.abs(m.deg) < 1.5 || m.w * m.h > flat * 0.97) m = fit(0);
+  return { x: m.x / AW, y: m.y / AW, w: m.w / AW, h: m.h / AW, deg: m.deg };
+}
+function tidy(f) { // rend le canevas à enregistrer ; pc reste la photo entière
+  let out = pc, cut = false; const W = pc.width, H = pc.height, b = f && bg && !console_() ? where2(f) : null;
+  if (b) {
+    const need = Math.max(b.w, b.h * 0.75), t = b.deg * Math.PI / 180, c = Math.cos(t), n = Math.sin(t);
+    const inside = (w, rot) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([i, j]) => { const x = i * w / 2, y = j * w * 2 / 3, X = b.x + (rot ? x * c - y * n : x), Y = b.y + (rot ? x * n + y * c : y); return X >= 0 && X <= 1 && Y >= 0 && Y <= 4 / 3; });
+    for (const rot of b.deg ? [true, false, null] : [false, null]) { // marge de 12 % autour ; moins si l'article est près du bord ; jamais coupé
+      let w = Math.max(need * 1.24, Math.min(1, 900 / W)); if (rot === null) { if (w > 1) continue; b.x = Math.min(1 - w / 2 - 1e-6, Math.max(w / 2 + 1e-6, b.x)); b.y = Math.min((1 - w / 2) * 4 / 3 - 1e-6, Math.max(w * 2 / 3 + 1e-6, b.y)); } /* trop près du bord pour être centré : recadré quand même */ while (w > need * 1.05 && !inside(w, rot)) w *= 0.98; if (!inside(w, rot) || w > 0.97 || (w * W < 700 && W > 900)) continue;
+      oc.width = Math.round(w * W); oc.height = Math.round(oc.width * 4 / 3); const g = oc.getContext("2d"); g.imageSmoothingQuality = "high"; g.save(); g.translate(oc.width / 2, oc.height / 2); if (rot) g.rotate(-t); g.drawImage(pc, -b.x * W, -b.y * W); g.restore(); out = oc; cut = true; break;
+    }
+  }
+  // lumière : le plus clair de l'image est amené près du blanc (× 1,35 au plus), pareil pour toutes les photos
+  const s = document.createElement("canvas"); s.width = 60; s.height = 80; const sg = s.getContext("2d"); sg.drawImage(out, 0, 0, 60, 80); const d = sg.getImageData(0, 0, 60, 80).data, L = []; for (let i = 0; i < d.length; i += 4) L.push(Math.max(d[i], d[i + 1], d[i + 2])); L.sort((a, z) => a - z);
+  const k = Math.min(1.35, 238 / Math.max(1, L[L.length * 0.98 | 0])); if (k > 1.04) { if (out === pc) { oc.width = W; oc.height = H; oc.getContext("2d").drawImage(pc, 0, 0); out = oc; } const g = out.getContext("2d"), v = Math.round(255 * (1 - 1 / k)); g.globalCompositeOperation = "color-dodge"; g.fillStyle = "rgb(" + v + "," + v + "," + v + ")"; g.fillRect(0, 0, out.width, out.height); g.globalCompositeOperation = "source-over"; }
+  return { out, cut };
+}
+let nets = [], again = 0; // essais de suite pour la même photo ratée
+async function take(view, v, lt, hand) {
+  const at = shot; // image de l'instant de la photo
   if (busy || !stream || !video.videoWidth) return; busy = true;
   try {
     fresh();
     draw(pc, Math.min(3000, crop().w));
+    let bad = ""; if (mode !== "libre" && pc.width >= 900 && $("fl").value === "1") { const q = quality(); if (again) { nets.push(q.net); } else nets = [q.net]; bad = q.net < FLOU ? "flou" : !console_() && q.white > REFLET ? "reflet" : ""; }
+    if (bad && !hand && again < 2) { // pas gardée : reprise tout de suite, tant que l'article est là ; au 3e essai on la garde, marquée
+      again++; seen = null; since = performance.now(); if (bad === "flou") { shot = null; moved = true; warn("Photo floue, on la refait", console_() ? "Ne bouge plus" : "Laisse l'article posé"); } else { moved = false; warn("Reflet sur la photo", "Tourne un peu l'article"); }
+      return;
+    }
+    if (bad === "flou" && !hand && nets.length > 2) { const lo = Math.min(...nets), hi = Math.max(...nets); if (lo > hi * 0.85) { FLOU = Math.min(FLOU, lo * 0.9); bad = ""; } } // 3 fois la même netteté : ce n'est pas un bougé, c'est la limite de la caméra
+    again = 0;
     const fl = $("flash"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
-    const blob = await new Promise((ok) => pc.toBlob(ok, "image/jpeg", 0.92)); if (!blob) throw new Error("image vide");
-    const p = { id: Date.now(), art, at: Date.now(), saved: 0, buf: await blob.arrayBuffer(), blob, view, mode, feat: v || null };
-    photos.push(p); LS("art", new Date().toDateString() + ":" + art); upd(); strip();
+    const T = mode !== "libre" && $("pr").value === "1" ? tidy(at) : { out: pc }, jpg = (c) => new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.92)), blob = await jpg(T.out); if (!blob) throw new Error("image vide"); const raw = T.cut ? await jpg(pc).then((b) => b && b.arrayBuffer()) : null;
+    const p = { id: Date.now(), art, at: Date.now(), saved: 0, buf: await blob.arrayBuffer(), blob, view, mode, feat: v || null, lt: lt === undefined ? null : lt, bad, raw };
+    for (const x of of(art).filter((x) => x.redo && x.view === view)) await drop(x);
+    photos.push(p); numbers(); LS("art", new Date().toDateString() + ":" + art); upd(); strip();
     const done = full(art), l = left(art);
     beep(...(done ? [880, 1320] : [880]));
-    if (done) { say(label(art) + " fini", "Passe au suivant", "#A3E635"); speak("C'est bon, suivant"); }
+    if (done) doneMsg();
     else if (l) { const t = { box_in: "Ouvre la boîte", cart_ar: "Retourne-le", box_ar: "Ferme et retourne-le" }[l[0]] || "Montre " + V[l[0]][1]; say(t, V[view][0] + " : photo prise", "#A3E635"); speak(t); }
     else say("Photo prise", "Retourne-le" + (perArt() ? "" : " ou enlève-le"), "#A3E635");
     try { await put(p); } catch (_) { halt("Mémoire pleine : enregistre tes photos"); }
@@ -323,37 +411,46 @@ $("go").onclick = async () => {
     if (mode !== "libre" && !ia) { say("Je charge la reconnaissance…", "5 Mo la première fois"); try { await loadIa(); } catch (_) { return say("Pas de connexion", "La reconnaissance n'a pas pu se charger. Réessaie, ou choisis Simple"); } }
     if (!stream || stream.getVideoTracks()[0].readyState !== "live") { const first = !stream; say("J'ouvre la caméra…"); await camera(LS("cam")); if (first) loop(); }
     else if (video.paused) await video.play();
-    reset(); fresh(); if (count(art) && of(art)[0].mode !== mode) art++; strip();
-    running = true; if (console_()) ask(); else say("Ne touche plus à rien…", "Je regarde la table vide"); $("go").textContent = "Arrêter"; $("go").classList.add("stop"); $("set").classList.remove("on"); $("opt").setAttribute("aria-expanded", false); wake();
+    reset(); gen = null; genN = 0; tableBg = null; fresh(); if (mode !== "libre") mode = count(art) && /sw|lite/.test(of(art)[0].mode) ? "sw" : "jeux"; if (count(art) && (of(art)[0].mode === "libre") !== (mode === "libre")) art++; strip();
+    running = true; if (console_()) ask(); else say("Je regarde…", mode === "libre" ? "Laisse la table vide" : "Jeux : laisse la table vide. Console : montre-la"); $("go").textContent = "Arrêter"; $("go").classList.add("stop"); $("set").classList.remove("on"); $("opt").setAttribute("aria-expanded", false); wake();
   } catch (e) { say("La caméra est bloquée", e.name === "NotAllowedError" ? "Autorise la caméra : Réglages de l'iPhone, Safari, Appareil photo" : "Ouvre cette page dans Safari puis réessaie"); }
 };
 // « Photo » à la main : compte comme la vue attendue (1re vue d'un jeu : reconnue, sinon jeu sans boîte)
 $("shot").onclick = () => {
   if (!stream) return say("Appuie d'abord sur Démarrer"); if (!video.videoWidth) return; fresh(); const f = look(); let view = "libre", v = null;
-  if (mode !== "libre" && ia) { v = feat(console_() || !bg ? (draw(bc, 448), bc) : articleCrop(f)); view = (left(art) || [])[0]; if (!view) { const p = classify(v, "jeux"); view = p.box_av + p.box_in + p.box_ar > 0.5 ? "box_av" : "cart_av"; } }
-  shot = f; moved = false; emptied = false; take(view, v);
+  let lt; if (mode !== "libre" && ia) { v = feat(console_() || !bg ? (draw(bc, 448), bc) : articleCrop(f)); if (console_()) { const q = classify(v, "lite"); lt = Math.log((q.lite + 1e-6) / (q.sw + 1e-6)); } view = (left(art) || [])[0]; if (!view) { const p = classify(v, "jeux"); view = p.box_av + p.box_in + p.box_ar > 0.5 ? "box_av" : "cart_av"; } }
+  shot = f; moved = false; emptied = false; take(view, v, lt, true);
 };
-$("skip").onclick = () => { const l = count(art) || console_() ? left(art) : null; if (!l || !l.length) return say("Rien à passer", where()); (skips[art] = skips[art] || []).push(...l.filter((v) => v === l[0])); LS("skips", JSON.stringify(skips)); moved = true; strip(); if (full(art)) { beep(880, 1320); say(label(art) + " fini", "Passe au suivant", "#A3E635"); } else ask(); };
+$("skip").onclick = () => { const l = count(art) || console_() ? left(art) : null; if (!l || !l.length) return say("Rien à passer", where()); (skips[art] = skips[art] || []).push(...l.filter((v) => v === l[0])); LS("skips", JSON.stringify(skips)); moved = true; strip(); if (full(art)) { numbers(); beep(880, 1320); doneMsg(); } else ask(); };
 $("next").onclick = () => { if (count(art)) art++; shot = null; moved = true; emptied = true; beep(520, 780); strip(); ask(); };
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (running) halt("En pause"); } else if (stream) video.play().catch(() => {}); });
 
 // ---------- liste et enregistrement ----------
 function upd() { $("gal").textContent = "Photos (" + photos.filter((p) => !p.saved).length + ")"; const l = photos[photos.length - 1]; $("last").hidden = !l; if (l) $("last").firstElementChild.src = url(l); }
-const name = (p) => { const d = new Date(p.at), z = (n, k = 2) => String(n).padStart(k, "0"), same = photos.filter((x) => x.art === p.art); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + (p.mode === "sw" || p.mode === "lite" ? "_console-" : "_jeu-") + z(p.art, 3) + "_" + (same.indexOf(p) + 1) + (V[p.view] && p.view !== "libre" ? "-" + V[p.view][2] : "") + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ".jpg"; };
+// numéro d'annonce et nom lu, dans le nom du fichier : la tâche de 17 h les reprend tels quels
+const tag = (a) => { const i = inf[a] || {}, t = i.serial ? "serie-" + i.serial : String(i.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, 50).replace(/^-+|-+$/g, ""); return (i.num ? "_n" + i.num : "") + (t ? "_" + t : ""); };
+const name = (p) => { const d = new Date(p.at), z = (n, k = 2) => String(n).padStart(k, "0"), same = photos.filter((x) => x.art === p.art); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + (p.mode === "sw" || p.mode === "lite" ? "_console-" : "_jeu-") + z(p.art, 3) + tag(p.art) + "_" + (same.indexOf(p) + 1) + (V[p.view] && p.view !== "libre" ? "-" + V[p.view][2] : "") + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ".jpg"; };
+const KIND = { sw: "Switch", lite: "Switch Lite", box: "Jeu avec boîte", cart: "Jeu sans boîte" }; // un dossier par type sur le Mac (shot:save)
 const todo = () => photos.filter((p) => !p.saved).slice(0, LOT);
 function render() {
   const arts = [...new Set(photos.map((p) => p.art))].reverse();
   $("list").replaceChildren(...arts.map((a) => {
-    const ps = photos.filter((p) => p.art === a), b = document.createElement("div"), h = document.createElement("h3"), r = document.createElement("div"); b.className = "art"; r.className = "ph"; h.append(label(a) + ({ cart: ", sans boîte", box: ", en boîte", lite: " (Lite)" }[kind(a)] || "")); const ms = left(a);
+    const ps = photos.filter((p) => p.art === a), b = document.createElement("div"), h = document.createElement("h3"), r = document.createElement("div"); b.className = "art"; r.className = "ph"; const ms = left(a);
+    if (kind(a)) { const t = document.createElement("select"); t.setAttribute("aria-label", "Type de l'article " + a); for (const k of ["sw", "lite", "box", "cart"]) t.add(new Option(a + ". " + KIND[k], k, false, k === kind(a))); t.onchange = async () => { await retype(a, t.value); render(); }; h.append(t); } else h.append(label(a));
     if (ms && ms.length) { const s = document.createElement("span"); s.className = "miss"; s.textContent = "Il manque " + names(ms); h.append(s); } else if (ps.every((p) => p.saved)) { const s = document.createElement("span"); s.textContent = ps.every((p) => p.sent) ? "Envoyé" : "Enregistré"; h.append(s); }
     for (const p of ps) { const c = document.createElement("div"), i = new Image(), x = document.createElement("button"), k = document.createElement("i"); i.src = url(p); i.alt = V[p.view] ? V[p.view][0] : "Photo"; i.loading = "lazy"; i.onclick = () => { $("big").firstElementChild.src = i.src; $("big").classList.add("on"); }; k.textContent = "✕"; x.append(k); x.setAttribute("aria-label", "Supprimer cette photo"); x.onclick = async () => { await drop(p); upd(); strip(); render(); }; c.append(i, x);
-      if (V[p.view] && p.view !== "libre") { const q = document.createElement("select"); q.setAttribute("aria-label", "Corriger la vue"); const L = p.view.startsWith("sw_") ? Object.keys(V).filter((k) => k.startsWith("sw_")) : SER.cart.concat(SER.box); for (const k of L) q.add(new Option(V[k][0] + (k.startsWith("cart") ? " (sans boîte)" : k.startsWith("box") ? " (boîte)" : ""), k, false, k === p.view)); q.onchange = async () => { await relabel(p, q.value); render(); }; c.append(q); }
+      if (V[p.view] && p.view !== "libre") { const q = document.createElement("select"); q.setAttribute("aria-label", "Corriger la vue"); const L = p.view.startsWith("sw_") ? Object.keys(V).filter((k) => k.startsWith("sw_")) : kind(a) === "box" ? SER.box : SER.cart; for (const k of L) q.add(new Option(V[k][0] + (""), k, false, k === p.view)); q.onchange = async () => { await relabel(p, q.value); render(); }; c.append(q); }
+      if (p.raw) { const u = document.createElement("button"); u.type = "button"; u.className = "raw"; u.textContent = p.whole ? "Recadrer" : "Photo entière"; u.onclick = async () => { const o = p.buf; p.buf = p.raw; p.raw = o; p.whole = !p.whole; p.blob = new Blob([p.buf], { type: "image/jpeg" }); URL.revokeObjectURL(urls.get(p.id)); urls.delete(p.id); await put(p).catch(() => {}); upd(); render(); }; c.append(u); }
+      if (p.bad) { const m = document.createElement("em"); m.textContent = { flou: "Floue ?", reflet: "Reflet ?", serie: "N° illisible" }[p.bad]; c.append(m); }
       r.append(c); }
-    b.append(h, r); return b;
+    b.append(h); if (kind(a)) { const I = info(a), con = /sw|lite/.test(kind(a)), t = document.createElement("input"), m = document.createElement("p"); t.type = "text"; t.value = (con ? I.serial : I.name) || ""; t.maxLength = con ? 4 : 80; if (con) t.inputMode = "numeric"; t.placeholder = con ? "4 derniers chiffres du n° de série" : "Nom du jeu"; t.setAttribute("aria-label", t.placeholder);
+      t.onchange = () => { const x = t.value.trim(); if (con) { if (x && !/^\d{4}$/.test(x)) { t.value = I.serial || ""; return; } I.serial = x; I.ok = true; check(a); } else { I.name = x; I.ok = true; check(a); } keep(); render(); strip(); };
+      m.textContent = (I.num ? "Annonce #" + I.num + ". " : "") + (I.warn || (I.ok ? "" : pending(a) ? "Je lis la photo…" : I.err || "")); if (I.warn || (!I.ok && !pending(a) && I.err)) m.className = "w"; b.append(t); if (m.textContent) b.append(m); }
+    b.append(r); return b;
   }));
   const rest = photos.filter((p) => !p.saved).length, n = todo().length;
   $("send").hidden = $("autol").hidden = !C; $("send").disabled = !rest || sending; $("send").textContent = sending ? "Envoi en cours…" : rest ? "C'est bon, envoyer (" + rest + ")" : "Tout est envoyé"; $("save").classList.toggle("go", !C); $("save").hidden = !!C && !trouble; // relié au Mac : enregistrer à la main seulement si l'envoi ne passe pas
-  $("info").textContent = !photos.length ? "Aucune photo pour l'instant." : C ? sendMsg || (rest ? "Touche une photo pour la voir en grand. Une erreur de nom ? Corrige-la, l'appli apprend." : "Tout est rangé sur le Mac.") : rest ? "Choisis « Enregistrer dans Fichiers », puis le dossier « Photos annonces »." + (rest > LOT ? " Elles partent par " + LOT + "." : "") + " Une erreur de nom sous une photo ? Corrige-la, l'appli apprend." : "Tout est enregistré.";
+  $("info").textContent = !photos.length ? "Aucune photo pour l'instant." : C ? sendMsg || (rest && !gk("gk") ? "Pour lire les noms et les n° de série tout seul, colle ta clé Gemini en bas de la page Réception." : rest ? "Touche une photo pour la voir en grand. Une erreur de nom ? Corrige-la, l'appli apprend." : "Tout est rangé sur le Mac.") : rest ? "Choisis « Enregistrer dans Fichiers », puis le dossier « Photos annonces »." + (rest > LOT ? " Elles partent par " + LOT + "." : "") + " Une erreur de nom sous une photo ? Corrige-la, l'appli apprend." : "Tout est enregistré.";
   $("save").textContent = (C ? "Garder dans l'iPhone" : "Enregistrer") + (rest > LOT ? " " + n + " sur " + rest : rest ? " (" + rest + ")" : ""); $("save").disabled = !rest;
   $("wipe").hidden = !photos.some((p) => p.saved); $("wipe").textContent = C ? "Effacer les photos envoyées" : "Effacer les photos enregistrées"; delete $("wipe").dataset.sure;
 }
@@ -379,6 +476,66 @@ async function pack(p) { // 2000 px au plus : assez pour une annonce et pour lir
   if (k < 1 || b.size > 900000) { const c = document.createElement("canvas"), q = Math.min(1, k); c.width = Math.round(i.width * q); c.height = Math.round(i.height * q); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); b = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)); c.width = c.height = 0; }
   return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => ko(new Error("photo illisible")); r.readAsDataURL(b); });
 }
+// ---------- numéro d'annonce, nom du jeu, n° de série ----------
+// Le résumé de Vintcompt (le même que la page téléphone) donne les fiches, le stock et le plus grand numéro d'annonce déjà pris.
+const K = window.RcCalc; let snap = null, snapAt = 0;
+async function loadSnap() {
+  if (!C || Date.now() - snapAt < 60000) return; snapAt = Date.now();
+  try { const r = await rpc("mcp_share_pull", { p_id: C.id }), d = r && r[0] && r[0].data, P = ((d && d.panels) || []).filter((x) => x.kind === "switch"); if (!P.length) return;
+    snap = { num: +d.adNum || 0, fiches: P.flatMap((x) => x.fiches || []), stock: P.flatMap((x) => x.stock || []).map((x) => x.name), cons: P[0].cons ? P.flatMap((x) => x.cons || []) : null }; numbers(); strip(); nxUi(); } catch (_) {}
+}
+const nextNum = () => Math.max(snap ? snap.num : 0, +(LS("num") || 0)) + 1, nxUi = () => { $("nx").value = (snap && snap.num) || LS("num") ? nextNum() : ""; };
+$("nx").onchange = () => { const v = Math.round(+$("nx").value), min = snap ? snap.num : 0; if (v > min && v < 1000) LS("num", v - 1); nxUi(); };
+function numbers(all) { // un numéro par article fini, dans l'ordre ; jamais deviné sans le résumé de Vintcompt (ou un numéro tapé)
+  if (mode === "libre" || !((snap && snap.num) || LS("num"))) return; let n = 0;
+  for (const a of [...new Set(photos.filter((p) => !p.saved).map((p) => p.art))]) { if (!kind(a) || info(a).num || !(full(a) || all)) continue; const k = nextNum(); if (k > 999) return; inf[a].num = String(k).padStart(3, "0"); LS("num", k); n++; }
+  if (n) { keep(); nxUi(); }
+}
+// le nom ou le n° de série est-il dans le stock de Vintcompt ?
+function check(a) {
+  const I = info(a); I.warn = ""; if (!snap) return;
+  if (I.serial && snap.cons) { const l = snap.cons.filter((c) => c.s === I.serial); if (!l.length) I.warn = "N° " + I.serial + " : pas dans ton stock."; else if (l.length === 1) { if (l[0].ad) I.warn = "Cette console a déjà une annonce" + (l[0].ad === "oui" ? "." : " (#" + l[0].ad + ")."); const t = /lite/i.test(l[0].m) ? "lite" : "sw"; if (fix[a] !== t) { fix[a] = t; LS("fix", JSON.stringify(fix)); } } }
+  else if (I.name && K) { const m = K.ficheMatch(I.name, snap.fiches), f = snap.fiches.find((x) => x.id === m.id); if (f && m.exact) I.name = f.name; if (!snap.stock.some((n) => K.norm(n) === K.norm(f ? f.name : I.name))) I.warn = "Pas dans ton stock : vérifie le nom."; else if (f && !m.exact) I.warn = "Ressemble à « " + f.name + " » : vérifie le nom."; }
+}
+const gk = (k) => { try { return JSON.parse(localStorage.getItem("vcp-" + k + "-" + C.id)); } catch (_) { return null; } }; // clé Gemini collée par Hugo dans la page Réception, même téléphone
+const serieOf = (a) => of(a).filter((p) => p.view === "sw_serie" && !p.redo).pop();
+function pending(a) { // article à lire : jeu fini, ou console dont le n° de série vient d'être pris
+  const I = inf[a] || {}, l = of(a), k = kind(a); if (!C || !K || !gk("gk") || I.ok || (I.tries || 0) >= 3 || !l.length || l.every((p) => p.saved)) return false;
+  if (k === "sw" || k === "lite") { const p = serieOf(a); return !!p && I.sid !== p.id; } return !!k && (full(a) || a !== art) && !I.name;
+}
+async function small(p, max) { const i = new Image(); i.src = url(p); await i.decode(); const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); const d = c.toDataURL("image/jpeg", 0.85).split(",")[1]; c.width = c.height = 0; return d; }
+const GM = "https://generativelanguage.googleapis.com/v1beta/models", gem = async (u, o) => { const ac = new AbortController(), t = setTimeout(() => ac.abort(), 40000); try { const r = await fetch(GM + u, Object.assign({ signal: ac.signal, referrerPolicy: "no-referrer" }, o)); return { st: r.status, j: await r.json().catch(() => ({})) }; } finally { clearTimeout(t); } };
+async function models(key) { // le modèle léger d'abord : lire un titre est facile, et sa limite gratuite est plus haute
+  const c = gk("gm"); let l = c && c.l; if (!l || !l.length) { const r = await gem("?pageSize=200", { headers: { "x-goog-api-key": key } }); l = (r.j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace(/^models\//, "")).filter((n) => /^gemini.*flash/.test(n) && !/preview|exp|tts|image|audio|live|embedding|thinking/.test(n)).sort().reverse().slice(0, 4); }
+  return l.slice().sort((a, b) => /lite/.test(b) - /lite/.test(a));
+}
+let reading = false, readAt = 0;
+async function readNames() { // jusqu'à 5 articles par demande, pour ménager la limite gratuite
+  if (reading || !C || Date.now() < readAt) return; const todo = [...new Set(photos.map((p) => p.art))].filter(pending).slice(0, 5); if (!todo.length) return;
+  reading = true; readAt = Date.now() + (window.PA_FAST ? 300 : 6000); const sid = {};
+  try {
+    await loadSnap(); const key = gk("gk"), parts = [];
+    for (const [i, a] of todo.entries()) { const con = /sw|lite/.test(kind(a)), l = con ? [serieOf(a)] : of(a).filter((p) => !/_in$/.test(p.view)); sid[a] = con ? l[0].id : 0; parts.push({ text: "Article " + (i + 1) + (con ? " : n° de série d'une console" : " : jeu vidéo") }); for (const p of l.slice(0, 2)) parts.push({ inlineData: { mimeType: "image/jpeg", data: await small(p, con ? 1800 : 900) } }); }
+    const names = snap ? snap.fiches.map((f) => f.name).slice(0, 400).join(" | ") : "";
+    parts.push({ text: "Pour chaque article ci-dessus. Jeu vidéo : titre exact lu sur la jaquette ou la cartouche, sans la console, et sa console (Switch, PS4, PS5, PS3 ou 3DS) ; titre illisible : name vide, n'invente rien." + (names ? " Si le jeu est dans cette liste, reprends ce nom exactement : " + names + "." : "") + " N° de série : recopie tous ses caractères, avec « ? » à la place de chaque caractère que tu ne lis pas avec certitude ; absent : serial vide. Réponds UNIQUEMENT en JSON : {\"items\":[{\"n\":1,\"name\":\"Mario Kart 8 Deluxe\",\"console\":\"Switch\"},{\"n\":2,\"serial\":\"XKW10012345678\"}]}" });
+    let out = null, why = "";
+    for (const m of await models(key)) { const r = await gem("/" + m + ":generateContent", { method: "POST", headers: { "x-goog-api-key": key, "content-type": "application/json" }, body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { maxOutputTokens: 4096, responseMimeType: "application/json" } }) });
+      if (r.st === 200) { const t = ((((r.j.candidates || [])[0] || {}).content || {}).parts || []).filter((p) => p.text && !p.thought).map((p) => p.text).join(""); try { const j = JSON.parse((t.match(/\{[\s\S]*\}/) || [t])[0]); if (Array.isArray(j.items)) { out = j.items; break; } } catch (_) {} why = "réponse illisible"; continue; }
+      why = r.st === 429 ? "429" : r.st === 401 || r.st === 403 || (r.st === 400 && /api key/i.test(JSON.stringify(r.j))) ? "clé" : "erreur " + r.st; if (why === "clé") break; }
+    if (!out) { if (why === "429") { readAt = Date.now() + 60000; for (const a of todo) info(a).err = "Limite gratuite de Gemini atteinte : je réessaie dans une minute."; keep(); return; } throw new Error(why === "clé" ? "Clé Gemini refusée : change-la en bas de la page Réception." : "Pas de réponse de Gemini : écris-le à la main."); }
+    for (const [i, a] of todo.entries()) { const x = out.find((o) => o && +o.n === i + 1) || {}, I = info(a); if (I.ok || !of(a).length) continue; I.err = "";
+      if (sid[a]) {
+        const s = String(x.serial || "").toUpperCase().replace(/[^A-Z0-9?]/g, ""), p = photos.find((q) => q.id === sid[a]); I.sid = sid[a]; if (!p) continue;
+        if (/^X[A-Z?]{2}[\d?]{6,8}\d{4}$/.test(s)) { I.serial = s.slice(-4); I.ok = true; p.bad = p.bad === "serie" ? "" : p.bad; check(a); }
+        else { I.st = (I.st || 0) + 1; p.bad = "serie"; I.err = "N° de série illisible."; if (I.st < 3 && a === art && running && !p.saved) { p.redo = true; moved = true; seen = null; shot = null; warn("Numéro de série illisible", "Remontre-le de plus près, sans reflet"); } }
+        await put(p).catch(() => {});
+      } else { const t = String(x.name || "").replace(/\s+/g, " ").trim().slice(0, 80); if (!t) { I.tries = 3; I.err = "Nom illisible : écris-le à la main."; } else { const c = K.sysOf(String(x.console || "")); I.name = c === "Switch" ? t : K.withSys(t, c); I.ok = true; check(a); } }
+    }
+    keep(); strip();
+  } catch (e) { const off = !navigator.onLine || /fetch|load|abort/i.test(e.name + e.message); for (const a of todo) { const I = info(a); if (!off) I.tries = (I.tries || 0) + 1; I.err = off ? "Pas de connexion : je réessaie." : e.message; } if (off) readAt = Date.now() + 15000; keep(); }
+  finally { reading = false; if ($("sheet").classList.contains("on") && !(document.activeElement && document.activeElement.matches(".art input, .art select"))) render(); }
+}
+setInterval(() => { if (!C) return; if (!snap) loadSnap(); readNames(); }, window.PA_FAST ? 300 : 1500);
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms)), note = (t) => { sendMsg = t; if ($("sheet").classList.contains("on")) render(); };
 async function ackOf(seq) { // accusé du Mac pour ce lot ; coupure = on continue d'attendre
   const t0 = Date.now(); // réponse toute petite, lue directement (mcp_share_stamp n'existe pas dans le Supabase de Hugo)
@@ -391,13 +548,15 @@ async function ackOf(seq) { // accusé du Mac pour ce lot ; coupure = on continu
 async function send(pick) {
   if (!C || sending) return; sending = true; trouble = false; let n = 0, sent = false;
   try {
+    if (!snap) await loadSnap(); numbers(true); const t0 = Date.now(), un = () => [...new Set(photos.filter((p) => !p.saved && pick(p)).map((p) => p.art))].some(pending);
+    while (un() && Date.now() - t0 < (window.PA_FAST ? 4000 : 25000)) { note("Je lis les noms des jeux…"); await pause(400); } // après : ça part quand même, sans le nom
     for (;;) {
       const q = photos.filter((p) => !p.saved && pick(p)); if (!q.length) break;
       note("Envoi… " + n + " sur " + (n + q.length)); const lot = [], items = []; let size = 0;
-      for (const p of q) { const d = await pack(p); if (items.length && size + d.length > 2500000) break; size += d.length; lot.push(p); items.push({ n: name(p), d }); if (items.length >= 12) break; }
+      for (const p of q) { const d = await pack(p); if (items.length && size + d.length > 2500000) break; size += d.length; lot.push(p); items.push({ n: name(p), d, t: kind(p.art) || "" }); if (items.length >= 12) break; }
       const seq = Date.now(); await box_({ seq, items }); sent = true;
       const a = await ackOf(seq), ok = new Set(a.ok || []);
-      for (const [i, p] of lot.entries()) if (ok.has(items[i].n)) { p.saved = p.sent = Date.now(); n++; await put(p).catch(() => {}); }
+      for (const [i, p] of lot.entries()) if (ok.has(items[i].n)) { p.saved = p.sent = Date.now(); p.raw = null; n++; await put(p).catch(() => {}); }
       upd(); if (a.err || !ok.size) throw new Error(a.err || "photos refusées par le Mac");
     }
     sendMsg = n ? n + " photo" + (n > 1 ? "s rangées" : " rangée") + " sur le Mac. Les annonces partent de là." : "";
@@ -413,12 +572,12 @@ let autoAt = 0;
 setInterval(() => { if (!C || sending || !$("auto").checked || Date.now() < autoAt) return; const ready = new Set(photos.filter((p) => !p.saved).map((p) => p.art).filter((a) => (full(a) || (!left(a) && a !== art)) && Date.now() - Math.max(...of(a).map((p) => p.at)) > (window.PA_FAST ? 500 : 15000))); if (ready.size) { autoAt = Date.now() + 60000; const k = photos.filter((p) => p.sent).length; send((p) => ready.has(p.art)).then(() => { if (photos.filter((p) => p.sent).length > k) autoAt = 0; }); } }, 3000);
 
 (async () => {
-  db = await openDb(); try { photos = ((await tx((s) => s.getAll())) || []).sort((a, b) => a.id - b.id).map(mk); } catch (_) {}
+  loadSnap(); nxUi(); db = await openDb(); try { photos = ((await tx((s) => s.getAll())) || []).sort((a, b) => a.id - b.id).map(mk); } catch (_) {}
   const ld = (LS("art") || "").split(":"); // numéros jamais repris dans la même journée, même après avoir effacé
-  art = photos.length ? Math.max(...photos.map((p) => p.art)) : ld[0] === new Date().toDateString() ? +ld[1] + 1 : 1; setMode(mode, true); if (full(art) || (photos.length && !left(art) && !perArt())) art++; if (!photos.length) { skips = {}; LS("skips", "{}"); }
-  strip(); upd(); if (mode !== "libre") loadIa().catch(() => {}); try { navigator.storage.persist(); } catch (_) {}
+  art = photos.length ? Math.max(...photos.map((p) => p.art)) : ld[0] === new Date().toDateString() ? +ld[1] + 1 : 1; if (full(art) || (photos.length && !left(art) && !perArt())) art++; if (!photos.length) { skips = {}; LS("skips", "{}"); fix = {}; LS("fix", "{}"); inf = {}; keep(); }
+  strip(); upd(); if ($("sheet").classList.contains("on")) render(); if (mode !== "libre") loadIa().catch(() => {}); try { navigator.storage.persist(); } catch (_) {}
 })();
-window.PhotoAuto = { get photos() { return photos; }, get art() { return art; }, get ia() { return !!ia; }, get seenAt() { return seenAt; }, name, say: () => $("msg").textContent };
+window.PhotoAuto = { get photos() { return photos; }, get art() { return art; }, get ia() { return !!ia; }, get seenAt() { return seenAt; }, name, kind, get inf() { return inf; }, get snap() { return snap; }, quality, where2, say: () => $("msg").textContent };
 })();
 </script>
 </body>
