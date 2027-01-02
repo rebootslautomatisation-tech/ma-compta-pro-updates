@@ -1,16 +1,16 @@
 {
-  "version": "2.55.4",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.4/Vintcompt-2.55.4-mac.asar.gz",
-  "sha256": "a6f05ff3bc9b3108f2570f124112cd2018490b9e51a654def675b54a0ce018fb",
-  "size": 14609307,
-  "date": "2027-01-01",
-  "notes": "Accueil : quand une année est choisie (2027), la courbe et son total ne montrent plus les ventes de l'année d'avant.",
-  "sig": "a7v9qmfKb1Hh+dywGRyqoR3RbaAZMfnTNn0FfLLXGwRGyhX7bexrv4vCOrkKrJXC/JmREHI8rGmGgJ+QJ8oMDA==",
+  "version": "2.55.5",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.5/Vintcompt-2.55.5-mac.asar.gz",
+  "sha256": "e9deff8c8855dccd8c18ef6c749596b063e6b430bfffd59e847ee0963dc706ca",
+  "size": 14612188,
+  "date": "2027-01-02",
+  "notes": "Colis à retirer : la liste se vide toute seule, alerte avant la date limite, visible aussi sur le téléphone. Mac : les achats Vinted ne dépendent plus de l'autorisation du dossier Documents.",
+  "sig": "l7HWXAfEa+gKES2hN6hOecauqTmnc/QCzuv4f5FPGVDQDqi4zD4xy/hbnJzPEINcV3+WimnNydd2/s+dK0X+Dw==",
   "mac": {
-    "version": "2.55.4",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.4/Vintcompt-2.55.4-mac.asar.gz",
-    "sha256": "a6f05ff3bc9b3108f2570f124112cd2018490b9e51a654def675b54a0ce018fb",
-    "size": 14609307,
-    "sig": "a7v9qmfKb1Hh+dywGRyqoR3RbaAZMfnTNn0FfLLXGwRGyhX7bexrv4vCOrkKrJXC/JmREHI8rGmGgJ+QJ8oMDA=="
+    "version": "2.55.5",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.5/Vintcompt-2.55.5-mac.asar.gz",
+    "sha256": "e9deff8c8855dccd8c18ef6c749596b063e6b430bfffd59e847ee0963dc706ca",
+    "size": 14612188,
+    "sig": "l7HWXAfEa+gKES2hN6hOecauqTmnc/QCzuv4f5FPGVDQDqi4zD4xy/hbnJzPEINcV3+WimnNydd2/s+dK0X+Dw=="
   }
 }
