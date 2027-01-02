@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0E0C17">
 <link rel="apple-touch-icon" href="icon.png">
 <!-- Photos de jeux prises toutes seules : on pose l'article, la page attend qu'il ne bouge plus, photographie, et range par article.
-     Rien n'est envoyé : les photos restent dans le téléphone (IndexedDB) jusqu'à « Enregistrer ». Mode d'emploi : CLAUDE.md « Photo auto ». -->
+     Les photos restent dans le téléphone (IndexedDB) ; ouverte depuis la page Vintcompt de Hugo, elle les envoie au Mac mini (boîte <id>_pa, accusé <id>_pb). Mode d'emploi : CLAUDE.md « Photo auto ». -->
 <style>
 :root{--br:#6D4AFF;--bg:#0E0C17;--p:#17142A;--el:#241F3D;--t:#F3F1FB;--m:#A9A2C4;--ok:#A3E635;--or:#FDBA74;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,28 +39,36 @@ label{display:flex;align-items:center;justify-content:space-between;gap:12px;fon
 #list{flex:1;overflow-y:auto;padding:4px 14px 20px}
 .art{background:var(--p);border-radius:16px;padding:11px;margin-bottom:10px}.art h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.art h3 span{color:var(--ok);font-weight:600}
 .ph{display:flex;gap:8px;overflow-x:auto}.ph div{position:relative;flex:none}.ph img{width:96px;height:128px;object-fit:cover;border-radius:10px;display:block;background:#000}
-.ph button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.ph button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(14,12,23,.82);font-style:normal}
+.ph div>button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.ph button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(14,12,23,.82);font-style:normal}
+#mode{display:flex;gap:4px;margin:8px 14px 0;padding:4px;background:var(--p);border-radius:15px}#mode button{flex:1;padding:0 4px;min-height:44px;background:none;font-size:14px;color:var(--m);white-space:nowrap}#mode button[aria-pressed=true]{background:var(--el);color:var(--t)}
+#strip{position:absolute;left:10px;right:96px;bottom:10px;display:flex;flex-wrap:wrap;gap:5px}#strip span,#strip button{padding:5px 10px;min-height:0;border-radius:99px;background:rgba(14,12,23,.82);font-size:13px;font-weight:600;color:var(--m)}#strip .ok{color:var(--ok)}#strip .now{background:var(--br);color:#fff}#strip button{min-height:44px;color:var(--t)}
+.ph select{display:block;width:96px;min-height:44px;margin-top:4px;padding:0 4px;font-size:13px}.art h3 span.miss{color:var(--or)}.r button{font-size:15px}
 .hint{font-size:14px;color:var(--m);margin:0}
+#auto{width:26px;height:26px;accent-color:var(--br)}#auto+*{flex:1}
+#big{position:fixed;inset:0;z-index:9;background:#000;display:none;place-items:center;padding:0;border-radius:0;width:100%;height:100%}#big.on{display:grid}#big img{max-width:100%;max-height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){#flash.on{animation-duration:.2s}}
 </style>
 </head>
 <body>
 <header><b>Photo auto</b><button id="gal" type="button">Photos (0)</button></header>
-<div id="view"><div id="frame"><canvas id="prev"></canvas><div id="flash"></div><div id="msg" role="status">Vide la table, puis appuie sur Démarrer</div><button id="last" type="button" aria-label="Voir les photos" hidden><img alt=""></button></div></div>
+<div id="view"><div id="frame"><canvas id="prev"></canvas><div id="flash"></div><div id="strip" hidden></div><div id="msg" role="status">Appuie sur Démarrer, table vide</div><button id="last" type="button" aria-label="Voir les photos" hidden><img alt=""></button></div></div>
+<div id="mode" role="group" aria-label="Ce que je photographie"><button data-m="jeux" type="button">Jeux</button><button data-m="sw" type="button">Switch</button><button data-m="lite" type="button">Switch Lite</button><button data-m="libre" type="button">Simple</button></div>
 <div id="bar">
   <div id="set">
-    <label for="n">Photos par jeu <select id="n"><option value="1">1</option><option value="2" selected>2 (devant, dos)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="0">Libre : table vide = jeu suivant</option></select></label>
+    <label for="n" id="nl">Photos par article (mode Simple) <select id="n"><option value="1">1</option><option value="2" selected>2 (devant, dos)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="0">Libre : table vide = jeu suivant</option></select></label>
     <label for="sp">Attente avant la photo <select id="sp"><option value="500">Courte</option><option value="900" selected>Normale</option><option value="1600">Longue</option></select></label>
     <label for="se">Petits objets <select id="se"><option value="1" selected>Normal</option><option value="0.5">Plus sensible</option><option value="2">Moins sensible</option></select></label>
     <label for="z">Zoom <input id="z" type="range" min="1" max="3" step="0.05" value="1"></label>
     <label for="cam">Objectif <select id="cam"></select></label>
-    <div class="r"><button id="rot" type="button">Tourner l'image</button><button id="snd" type="button">Son : oui</button></div>
+    <label for="vo">Son <select id="vo"><option value="2" selected>Voix et bips</option><option value="1">Bips seulement</option><option value="0">Aucun</option></select></label>
+    <button id="rot" type="button">Tourner l'image</button>
   </div>
-  <div class="r"><button id="opt" type="button" aria-expanded="false">Réglages</button><button id="shot" type="button">Photo</button><button id="next" type="button">Jeu suivant</button></div>
+  <div class="r"><button id="opt" type="button" aria-expanded="false">Réglages</button><button id="shot" type="button">Photo</button><button id="skip" type="button">Passer</button><button id="next" type="button">Suivant</button></div>
   <button id="go" class="go" type="button">Démarrer</button>
 </div>
 <div id="sheet" role="dialog" aria-label="Photos prises"><header><b id="sht">Photos</b><button id="close" type="button">Retour</button></header><div id="list"></div>
-  <div id="bar2" style="padding:10px 14px calc(var(--sb) + 12px);display:grid;gap:10px"><p class="hint" id="info"></p><button id="save" class="go" type="button">Enregistrer</button><button id="wipe" type="button">Effacer les photos enregistrées</button></div></div>
+  <div id="bar2" style="padding:10px 14px calc(var(--sb) + 12px);display:grid;gap:10px"><p class="hint" id="info" role="status"></p><button id="send" class="go" type="button" hidden>Envoyer</button><label id="autol" hidden>Envoyer tout seul dès qu'un article est complet <input id="auto" type="checkbox"></label><button id="save" type="button">Enregistrer</button><button id="wipe" type="button">Effacer les photos enregistrées</button></div></div>
+<button id="big" type="button" aria-label="Fermer la photo"><img alt=""></button>
 <script>
 (() => {
 "use strict";
@@ -73,24 +81,60 @@ let db = null, photos = []; // {id, art, blob, at, saved}
 const openDb = () => new Promise((ok) => { try { const r = indexedDB.open("photo-auto", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (_) { ok(null); } });
 const tx = (fn) => new Promise((ok, ko) => { if (!db) return ok(null); const t = db.transaction("p", "readwrite"), q = fn(t.objectStore("p")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ko(t.error || new Error("mémoire")); });
 // Safari perd parfois les Blob d'IndexedDB : on garde les octets
-const put = async (p) => tx((s) => s.put({ id: p.id, art: p.art, at: p.at, saved: p.saved, buf: p.buf }));
+const put = async (p) => tx((s) => s.put({ id: p.id, art: p.art, at: p.at, saved: p.saved, buf: p.buf, view: p.view, mode: p.mode, feat: p.feat, sent: p.sent }));
 const mk = (r) => ({ ...r, blob: new Blob([r.buf], { type: "image/jpeg" }) });
 const urls = new Map(), url = (p) => { if (!urls.has(p.id)) urls.set(p.id, URL.createObjectURL(p.blob)); return urls.get(p.id); };
 const drop = async (p) => { await tx((s) => s.delete(p.id)); photos = photos.filter((x) => x !== p); if (urls.has(p.id)) { URL.revokeObjectURL(urls.get(p.id)); urls.delete(p.id); } };
 
 // ---------- réglages ----------
-let rot = +(LS("rot") || 0), sound = LS("snd") !== "0";
-for (const k of ["n", "sp", "se", "z"]) { if (LS(k) !== null) $(k).value = LS(k); $(k).onchange = $(k).oninput = () => { LS(k, $(k).value); if (k === "z") reset(); }; }
+let rot = +(LS("rot") || 0), mode = LS("mode") || "jeux";
+for (const k of ["n", "sp", "se", "z", "vo"]) { if (LS(k) !== null) $(k).value = LS(k); $(k).onchange = $(k).oninput = () => { LS(k, $(k).value); if (k === "z") reset(); }; }
 const perArt = () => +$("n").value;
-const sndTxt = () => { $("snd").textContent = "Son : " + (sound ? "oui" : "non"); }; sndTxt();
-$("snd").onclick = () => { sound = !sound; LS("snd", sound ? "1" : "0"); sndTxt(); beep(880); };
+
+// ---------- séries de photos ----------
+const SER = {
+  cart: ["cart_av", "cart_ar"], box: ["box_av", "box_in", "box_ar"],
+  sw: ["sw_ens", "sw_main", "sw_main", "sw_main", "sw_dos", "sw_home", "sw_stg", "sw_std", "sw_serie"],
+  lite: ["sw_ens", "sw_main", "sw_main", "sw_main", "sw_dos", "sw_home", "sw_serie"],
+};
+// [nom court, « montre… » dit à voix haute, nom de fichier]
+const V = {
+  cart_av: ["Avant", "l'avant", "avant"], cart_ar: ["Arrière", "l'arrière", "arriere"],
+  box_av: ["Avant", "l'avant", "avant"], box_in: ["Intérieur", "l'intérieur", "interieur"], box_ar: ["Arrière", "l'arrière", "arriere"],
+  sw_ens: ["Ensemble", "la console avec ses accessoires", "ensemble"], sw_main: ["En main", "l'écran, console en main", "en-main"], sw_dos: ["Dos", "le dos", "dos"],
+  sw_joy: ["Joy-Con", "les Joy-Con sur leur support", "joycon"], sw_home: ["Accueil", "l'écran d'accueil", "accueil"], sw_stg: ["Stick gauche", "le test du stick gauche", "stick-gauche"],
+  sw_std: ["Stick droit", "le test du stick droit", "stick-droit"], sw_serie: ["N° de série", "le numéro de série", "serie"], libre: ["Photo", "l'article", "photo"],
+};
+const console_ = () => mode === "sw" || mode === "lite";
+let skips = {}; try { skips = JSON.parse(LS("skips") || "{}"); } catch (_) {}
+const of = (a) => photos.filter((p) => p.art === a);
+// type de l'article : réglage du moment pour une console, 1re photo pour un jeu
+const kind = (a) => { const f = of(a)[0]; if (!f) return console_() ? mode : null; return f.mode === "jeux" ? (f.view || "").split("_")[0] : f.mode === "sw" || f.mode === "lite" ? f.mode : null; };
+const serie = (a) => SER[kind(a)] || null;
+function left(a) { const s = serie(a); if (!s) return null; const d = of(a).map((p) => p.view).concat(skips[a] || []); return s.filter((v) => { const i = d.indexOf(v); if (i < 0) return true; d.splice(i, 1); return false; }); }
+const names = (l) => [...new Set(l)].map((v) => V[v][1]).join(" et ");
+const full = (a) => { if (!of(a).length) return false; const l = left(a); return l ? !l.length : perArt() > 0 && of(a).length >= perArt(); };
+function setMode(m, quiet) { mode = m; LS("mode", m); for (const b of $("mode").children) b.setAttribute("aria-pressed", b.dataset.m === m); $("nl").hidden = m !== "libre"; $("skip").disabled = m === "libre"; if (quiet) return; if (of(art).length) art++; reset(); strip(); if (!running) return; if (console_()) ask(); }
+for (const b of $("mode").children) b.onclick = () => setMode(b.dataset.m);
+function strip() {
+  const el = $("strip"), s = serie(art), l = left(art), sk = (skips[art] || []).slice(); el.hidden = !s; if (!s) return;
+  const todo = l.slice(), out = []; let first = true;
+  for (const v of [...new Set(s)]) { const n = s.filter((x) => x === v).length, r = todo.filter((x) => x === v).length, e = document.createElement("span"); e.textContent = V[v][0] + (n > 1 ? " " + (n - r) + "/" + n : ""); if (!r) { e.className = "ok"; e.textContent += sk.includes(v) ? " –" : " ✓"; } else if (first) { e.className = "now"; first = false; } out.push(e); }
+  if (kind(art) === "cart" || kind(art) === "box") { const b = document.createElement("button"); b.type = "button"; b.textContent = kind(art) === "cart" ? "Erreur ? C'est en boîte" : "Erreur ? C'est sans boîte"; b.onclick = swapKind; out.push(b); }
+  el.replaceChildren(...out);
+}
 $("rot").onclick = () => { rot = (rot + 90) % 360; LS("rot", rot); reset(); };
 $("opt").onclick = () => { const on = $("set").classList.toggle("on"); $("opt").setAttribute("aria-expanded", on); };
 
 // ---------- caméra ----------
 const video = document.createElement("video"); video.playsInline = true; video.muted = true; video.setAttribute("playsinline", "");
 let stream = null, actx = null, lock = null;
-function beep(...f) { if (!sound || !actx) return; f.forEach((hz, i) => { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.13; o.frequency.value = hz; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.13); }); }
+function beep(...f) { if ($("vo").value === "0" || !actx) return; f.forEach((hz, i) => { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.13; o.frequency.value = hz; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.13); }); }
+let spoke = "", spokeAt = 0;
+function speak(t) { // une phrase à la fois, jamais deux fois la même en 4 s
+  if ($("vo").value !== "2" || !window.speechSynthesis) return; const n = Date.now(); if (t === spoke && n - spokeAt < 4000) return; spoke = t; spokeAt = n;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = 1.15; speechSynthesis.speak(u); } catch (_) {}
+}
 async function camera(id) {
   if (stream) stream.getTracks().forEach((t) => t.stop());
   const size = { width: { ideal: 4032 }, height: { ideal: 3024 } };
@@ -138,85 +182,180 @@ function diff(a, b, thr) {
   for (let i = 0; i < N; i++) { const x = i % AW, y = (i / AW) | 0, e = x < 2 || y < 2 || x >= AW - 2 || y >= AH - 2, c = Math.abs(a[i] / g - b[i]) > thr; if (c) n++; if (e) { E++; if (c) edge++; } }
   return { n: n / N, edge: edge / E };
 }
-let running = false, busy = false, bg = null, prev = null, shot = null, since = 0, moved = false, art = 1, sh = 0, timer = 0;
-const count = (a) => photos.filter((p) => p.art === a).length;
+// ---------- reconnaissance (MobileNet + une couche apprise sur les photos de Hugo, tout dans le téléphone) ----------
+let ia = null, iaLoad = null, ex = []; // ex : corrections de Hugo {k: "jeux"|"consoles", view, v}
+try { ex = JSON.parse(LS("ex") || "[]"); } catch (_) {}
+const script = (u) => new Promise((ok, ko) => { const e = document.createElement("script"); e.src = u; e.onload = ok; e.onerror = () => ko(new Error(u)); document.head.append(e); });
+function loadIa() {
+  return iaLoad = iaLoad || (async () => {
+    const D = "photo-ia/", get = async (f, t) => { const r = await fetch(D + f); if (!r.ok) throw new Error(f); return r[t](); };
+    const [, m, w, h] = await Promise.all([script(D + "tf.min.js"), get("modele.json", "json"), get("poids.bin", "arrayBuffer"), get("tetes.json", "json")]);
+    await tf.ready(); const net = await tf.loadLayersModel(tf.io.fromMemory({ modelTopology: m.t, weightSpecs: m.s, weightData: w }));
+    ia = { net, h }; feat(document.createElement("canvas")); // 1er passage lent : fait tout de suite
+  })().catch((e) => { iaLoad = null; console.warn(e); throw e; });
+}
+const cc = document.createElement("canvas"); cc.width = cc.height = 224;
+const feat = (src) => { cc.getContext("2d").drawImage(src.width ? src : cc, 0, 0, 224, 224); return tf.tidy(() => ia.net.predict(tf.browser.fromPixels(cc).toFloat().div(127.5).sub(1).expandDims(0)).dataSync()).slice(); };
+const unit = (v) => { const o = new Float32Array(v.length); let n = 0; for (let i = 0; i < v.length; i++) { o[i] = v[i] - ia.h.mu[i]; n += o[i] * o[i]; } n = Math.sqrt(n) || 1; return o.map((x) => x / n); };
+function classify(v, k) {
+  const h = ia.h[k], s = h.cl.map((_, c) => { let t = h.b[c]; const w = h.W[c]; for (let i = 0; i < w.length; i++) t += w[i] * v[i]; return t; });
+  const mine = ex.filter((e) => e.k === k); if (mine.length) { const u = unit(v); for (const e of mine) { let c = 0; for (let i = 0; i < u.length; i++) c += u[i] * e.v[i]; if (c > 0.88) s[h.cl.indexOf(e.view)] += 150 * (c - 0.88); } }
+  const M = Math.max(...s), x = s.map((t) => Math.exp(t - M)), S = x.reduce((a, b) => a + b); const p = {}; h.cl.forEach((c, i) => { p[c] = x[i] / S; }); return p;
+}
+function learn(p, view) { // correction : gardée dans le téléphone, sert dès la photo suivante
+  if (p.feat && ia) { ex.push({ k: view.startsWith("sw_") ? "consoles" : "jeux", view, v: Array.from(unit(p.feat), (x) => +x.toFixed(4)) }); ex = ex.slice(-60); LS("ex", JSON.stringify(ex)); }
+}
+async function relabel(p, view) { learn(p, view); p.view = view; await put(p).catch(() => {}); strip(); }
+async function swapKind() { const to = kind(art) === "cart" ? "box" : "cart"; if (!ia) return; for (const p of of(art)) await relabel(p, to + "_" + (to === "cart" && p.view === "box_in" ? "ar" : p.view.split("_")[1])); moved = true; ask(); }
+// Cadre carré autour de l'article (ce qui diffère de la table vide), un peu élargi
+function box(f) {
+  const q = []; for (let i = 0; i < N; i += 7) if (bg[i] > 12) q.push(f[i] / bg[i]); q.sort((a, b) => a - b); const g = Math.min(2, Math.max(0.5, q[q.length >> 1] || 1));
+  const X = new Array(AW).fill(0), Y = new Array(AH).fill(0); for (let i = 0; i < N; i++) if (Math.abs(f[i] / g - bg[i]) > 16) { X[i % AW]++; Y[(i / AW) | 0]++; }
+  const a = (A) => { const i = A.findIndex((n) => n > 2); let j = A.length - 1; while (j > i && A[j] <= 2) j--; return i < 0 ? [0, A.length] : [i, j + 1]; };
+  const [x0, x1] = a(X), [y0, y1] = a(Y), d = Math.max(x1 - x0, y1 - y0) * 1.15; return [(x0 + x1) / 2 - d / 2, (y0 + y1) / 2 - d / 2, d];
+}
+const bc = document.createElement("canvas"), xc = document.createElement("canvas"); xc.width = xc.height = 224;
+function articleCrop(f) { const [x, y, d] = box(f), k = 448 / AW; draw(bc, 448); const g = xc.getContext("2d"); g.fillStyle = "#785a3c"; g.fillRect(0, 0, 224, 224); g.drawImage(bc, x * k, y * k, d * k, d * k, 0, 0, 224, 224); return xc; }
+function tiny() { const c = document.createElement("canvas"); c.width = c.height = 20; const g = c.getContext("2d"); g.drawImage(xc, 28, 28, 168, 168, 0, 0, 20, 20); const d = g.getImageData(0, 0, 20, 20).data, o = []; for (let i = 0; i < d.length; i++) if (i % 4 < 3) o.push(d[i]); const m = o.reduce((a, b) => a + b) / o.length; let n = 0; const u = o.map((x) => { n += (x - m) ** 2; return x - m; }); n = Math.sqrt(n) || 1; return u.map((x) => x / n); }
+const dot = (a, b) => a.reduce((t, x, i) => t + x * b[i], 0);
+
+// ---------- déclenchement ----------
+let running = false, busy = false, bg = null, prev = null, shot = null, since = 0, moved = false, art = 1, sh = 0, timer = 0, emptied = true, front = null, seen = null, seenN = 0, seenAt = 0;
+const count = (a) => of(a).length;
 const say = (t, s, ring) => { const m = $("msg"); const k = t + "|" + (s || ""); if (m.dataset.k !== k) { m.dataset.k = k; m.textContent = t; if (s) { const e = document.createElement("small"); e.textContent = s; m.append(e); } } $("frame").style.setProperty("--ring", ring || "transparent"); };
-const reset = () => { bg = prev = shot = null; since = 0; moved = false; };
-const where = () => { const n = perArt(), c = count(art); return "Jeu " + art + (n ? ", photo " + Math.min(c + 1, n) + " sur " + n : c ? ", " + c + " photo" + (c > 1 ? "s" : "") : ""); };
-function advance() { if (count(art)) { art++; return true; } return false; }
+const warn = (t, s) => { beep(300, 300); speak(t); say(t, s, "#FB923C"); };
+const reset = () => { bg = prev = shot = front = seen = null; since = 0; moved = false; emptied = true; };
+const label = (a) => (kind(a) === "sw" || kind(a) === "lite" ? "Console " : "Article ") + a;
+const where = () => { const a = full(art) ? art + 1 : art, l = left(a); if (l && of(a).length) return label(a) + ", montre " + V[l[0]][1]; const n = perArt(), c = count(a); return label(a) + (mode === "libre" && n ? ", photo " + (c + 1) + " sur " + n : ""); };
+const ask = () => { const l = left(art); if (l && l.length) { const t = "Montre " + V[l[0]][1]; say(t, label(art), "#6D4AFF"); speak(t); } else say("Pose un article", where(), "#6D4AFF"); };
+const fresh = () => { if (full(art)) { art++; return true; } return false; };
 
 function step(now) {
+  if (!ia && mode !== "libre") return;
+  if (console_()) return stepConsole(now);
   const se = +$("se").value, MOVE = 0.004, CH = 0.012 * se, wait = +$("sp").value, f = look();
   const mv = prev ? diff(f, prev, 10).n : 1; prev = f;
-  if (mv > MOVE) { since = now; moved = true; sh = 0; say(bg ? "Je regarde…" : "Ne touche plus à rien…", bg ? where() : "Je regarde la table vide", "#FDBA74"); return; }
+  const d = bg ? diff(f, bg, 16) : null; if (d && d.n < CH) emptied = true;
+  if (mv > MOVE) { since = now; moved = true; sh = 0; if (!bg) say("Ne touche plus à rien…", "Je regarde la table vide", "#FDBA74"); else if (now - seenAt > 2500) say("Je regarde…", where(), "#FDBA74"); return; }
   const still = now - since;
   if (still < wait) return;
-  if (!bg) { bg = f; moved = false; beep(660); say("Pose un jeu", where(), "#6D4AFF"); return; }
-  const d = diff(f, bg, 16);
+  if (!bg) { bg = f; moved = false; beep(660); say("Pose un article", where(), "#6D4AFF"); speak("C'est bon, pose un jeu"); return; }
   if (d.n < CH) { // table vide
     bg = f; shot = null; moved = false;
-    if (perArt() === 0 && still > 1500 && advance()) beep(520, 780);
-    say("Pose un jeu", where(), "#6D4AFF"); return;
+    if (mode === "libre") { if (perArt() === 0 && still > 1500 && count(art)) { art++; beep(520, 780); } say("Pose un article", where(), "#6D4AFF"); }
+    else { const l = of(art).length ? left(art) : []; say(l.length ? "Il manque " + names(l) : "Pose un jeu", label(full(art) ? art + 1 : art), l.length ? "#FB923C" : "#6D4AFF"); }
+    return;
   }
   if (!moved) return;
-  if (shot && diff(f, shot, 16).n < CH) { moved = false; say("Déjà pris", "Retourne-le ou pose le suivant", "#A3E635"); return; }
+  if (shot && diff(f, shot, 16).n < CH) { moved = false; say("Déjà pris", where(), "#A3E635"); return; }
   if (d.edge > 0.015 && still < wait + 2500) { say("Enlève ta main du cadre", where(), "#FDBA74"); return; }
   const s = sharp(), ok = sh && Math.abs(s - sh) / Math.max(s, sh) < 0.06; sh = s;
   if (!ok && still < wait + 2500) return;
-  moved = false; shot = f; take();
+  moved = false; seenAt = now;
+  if (mode === "libre") { shot = f; return take("libre"); }
+  decide(f);
 }
-async function take() {
+// Jeux : sans boîte = avant, arrière ; en boîte = avant, intérieur, arrière. Toujours dans cet ordre.
+function decide(f) {
+  const v = feat(articleCrop(f)), p = classify(v, "jeux"), best = Object.keys(p).sort((a, b) => p[b] - p[a])[0], sure = p[best] > 0.7, t = tiny();
+  const go = (view) => { if (view.endsWith("_av")) front = t; shot = f; emptied = false; take(view, v); };
+  if (full(art) || !count(art)) { // nouveau jeu
+    if (full(art) && !emptied && front && dot(front, t) > 0.8) return say("Ce jeu est déjà fini", "Deux fois le même jeu ? Vide la table entre les deux", "#A3E635");
+    const cart = p.cart_av + p.cart_ar, pre = cart > 0.5 ? "cart" : "box";
+    if (best.endsWith("_av")) { fresh(); return go(best); }
+    if (!sure) { fresh(); return go(pre + "_av"); }
+    return warn("Commence par l'avant", "Là, je vois " + V[best][1]);
+  }
+  const l = left(art), want = l[0];
+  if (best === want || (!sure && p[want] > 0.15)) return go(want);
+  if (l.includes(best)) return warn("Il manque " + V[want][1], "Montre " + V[want][1] + " avant " + V[best][1]);
+  warn("Il manque " + names(l), best.split("_")[0] === kind(art) ? "Montre " + V[want][1] : "Je vois un autre jeu. Finis d'abord le n° " + art + ", ou appuie sur Passer");
+}
+// Consoles : tenues en main, donc pas de table vide ; la photo part quand une vue manquante est reconnue et stable.
+function stepConsole(now) {
+  const wait = +$("sp").value, f = look(), mv = prev ? diff(f, prev, 14).n : 1; prev = f;
+  if (mv > 0.07) { since = now; sh = 0; moved = true; seen = null; return; }
+  if (now - since < wait * 0.6) return;
+  if (shot && !moved && diff(f, shot, 16).n < 0.06) return;
+  draw(bc, 448); const v = feat(bc), p = classify(v, "consoles"), l0 = full(art) ? SER[mode] : left(art);
+  if (mode === "lite") { p.sw_joy = p.sw_stg = p.sw_std = 0; }
+  // test des sticks : les deux écrans se ressemblent, on garde le plus probable des deux si l'un est sûr
+  const st = p.sw_stg + p.sw_std; let best = Object.keys(p).sort((a, b) => p[b] - p[a])[0], c = p[best];
+  if (best === "sw_stg" || best === "sw_std") { c = st; const w = l0.find((x) => x === "sw_stg" || x === "sw_std"); if (w && p[w] > st * 0.25) best = w; }
+  if (c < 0.7) { seen = null; if (now - seenAt > 4000) { seenAt = now; say("Montre " + V[l0[0]][1], "Je ne reconnais pas encore cette vue", "#6D4AFF"); } return; }
+  if (best !== seen) { seen = best; seenN = 1; return; } if (++seenN < 3) return;
+  const s = sharp(), ok = sh && Math.abs(s - sh) / Math.max(s, sh) < 0.1; sh = s; if (!ok && now - since < wait + 2500) return;
+  seenN = 0;
+  const joy = best === "sw_joy" && !of(full(art) ? art + 1 : art).some((x) => x.view === "sw_joy");
+  if (!l0.includes(best) && !joy) { moved = false; if (now - seenAt > 4000) { seenAt = now; const t = "Déjà pris. Montre " + V[l0[0]][1]; say(t, label(art), "#FB923C"); speak(t); } return; }
+  if (best === "sw_main" && shot && of(art).some((x) => x.view === "sw_main") && diff(f, shot, 16).n < 0.12) { if (now - seenAt > 4000) { seenAt = now; say("Change un peu l'angle", label(art), "#6D4AFF"); speak("Change un peu l'angle"); } return; }
+  fresh(); shot = f; moved = false; seenAt = now; take(best, v);
+}
+async function take(view, v) {
   if (busy || !stream || !video.videoWidth) return; busy = true;
   try {
-    if (perArt() && count(art) >= perArt()) art++;
+    fresh();
     draw(pc, Math.min(3000, crop().w));
     const fl = $("flash"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
     const blob = await new Promise((ok) => pc.toBlob(ok, "image/jpeg", 0.92)); if (!blob) throw new Error("image vide");
-    const p = { id: Date.now(), art, at: Date.now(), saved: 0, buf: await blob.arrayBuffer(), blob };
-    photos.push(p); upd();
-    const done = perArt() && count(art) >= perArt();
+    const p = { id: Date.now(), art, at: Date.now(), saved: 0, buf: await blob.arrayBuffer(), blob, view, mode, feat: v || null };
+    photos.push(p); LS("art", new Date().toDateString() + ":" + art); upd(); strip();
+    const done = full(art), l = left(art);
     beep(...(done ? [880, 1320] : [880]));
-    say(done ? "Jeu " + art + " fini" : "Photo prise", done ? "Pose le suivant" : "Retourne-le" + (perArt() ? "" : " ou enlève-le"), "#A3E635");
+    if (done) { say(label(art) + " fini", "Passe au suivant", "#A3E635"); speak("C'est bon, suivant"); }
+    else if (l) { const t = { box_in: "Ouvre la boîte", cart_ar: "Retourne-le", box_ar: "Ferme et retourne-le" }[l[0]] || "Montre " + V[l[0]][1]; say(t, V[view][0] + " : photo prise", "#A3E635"); speak(t); }
+    else say("Photo prise", "Retourne-le" + (perArt() ? "" : " ou enlève-le"), "#A3E635");
     try { await put(p); } catch (_) { halt("Mémoire pleine : enregistre tes photos"); }
-  } catch (e) { say("Photo ratée", "Appuie sur Photo pour réessayer"); } finally { busy = false; }
+  } catch (e) { console.error(e); say("Photo ratée", "Appuie sur Photo pour réessayer"); } finally { busy = false; }
 }
 function loop() { // aperçu fluide, analyse 8 fois par seconde
   if (!stream) return; const t = performance.now();
   if (video.readyState >= 2 && video.videoWidth) { draw($("prev"), 540); if (running && !busy && t - timer > 120) { timer = t; try { step(t); } catch (e) { console.error(e); } } }
   requestAnimationFrame(loop);
 }
-function halt(t) { running = false; $("go").textContent = "Démarrer"; $("go").classList.remove("stop"); say(t || "En pause", "Vide la table avant de redémarrer"); if (lock) { lock.release().catch(() => {}); lock = null; } }
+function halt(t) { running = false; $("go").textContent = "Démarrer"; $("go").classList.remove("stop"); say(t || "En pause", console_() ? "" : "Vide la table avant de redémarrer"); if (lock) { lock.release().catch(() => {}); lock = null; } }
 $("go").onclick = async () => {
   if (running) return halt();
+  speak(" "); // iOS : la voix doit être débloquée par un appui
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
     if (!navigator.mediaDevices) throw new Error("nocam");
+    if (mode !== "libre" && !ia) { say("Je charge la reconnaissance…", "5 Mo la première fois"); try { await loadIa(); } catch (_) { return say("Pas de connexion", "La reconnaissance n'a pas pu se charger. Réessaie, ou choisis Simple"); } }
     if (!stream || stream.getVideoTracks()[0].readyState !== "live") { const first = !stream; say("J'ouvre la caméra…"); await camera(LS("cam")); if (first) loop(); }
     else if (video.paused) await video.play();
-    reset(); if (perArt() && count(art) >= perArt()) art++;
-    running = true; $("go").textContent = "Arrêter"; $("go").classList.add("stop"); $("set").classList.remove("on"); $("opt").setAttribute("aria-expanded", false); wake();
+    reset(); fresh(); if (count(art) && of(art)[0].mode !== mode) art++; strip();
+    running = true; if (console_()) ask(); else say("Ne touche plus à rien…", "Je regarde la table vide"); $("go").textContent = "Arrêter"; $("go").classList.add("stop"); $("set").classList.remove("on"); $("opt").setAttribute("aria-expanded", false); wake();
   } catch (e) { say("La caméra est bloquée", e.name === "NotAllowedError" ? "Autorise la caméra : Réglages de l'iPhone, Safari, Appareil photo" : "Ouvre cette page dans Safari puis réessaie"); }
 };
-$("shot").onclick = () => { if (!stream) return say("Appuie d'abord sur Démarrer"); if (running && video.videoWidth) { shot = look(); moved = false; } take(); };
-$("next").onclick = () => { advance(); shot = null; moved = true; beep(520, 780); say("Jeu suivant", where()); };
+// « Photo » à la main : compte comme la vue attendue (1re vue d'un jeu : reconnue, sinon jeu sans boîte)
+$("shot").onclick = () => {
+  if (!stream) return say("Appuie d'abord sur Démarrer"); if (!video.videoWidth) return; fresh(); const f = look(); let view = "libre", v = null;
+  if (mode !== "libre" && ia) { v = feat(console_() || !bg ? (draw(bc, 448), bc) : articleCrop(f)); view = (left(art) || [])[0]; if (!view) { const p = classify(v, "jeux"); view = p.box_av + p.box_in + p.box_ar > 0.5 ? "box_av" : "cart_av"; } }
+  shot = f; moved = false; emptied = false; take(view, v);
+};
+$("skip").onclick = () => { const l = count(art) || console_() ? left(art) : null; if (!l || !l.length) return say("Rien à passer", where()); (skips[art] = skips[art] || []).push(...l.filter((v) => v === l[0])); LS("skips", JSON.stringify(skips)); moved = true; strip(); if (full(art)) { beep(880, 1320); say(label(art) + " fini", "Passe au suivant", "#A3E635"); } else ask(); };
+$("next").onclick = () => { if (count(art)) art++; shot = null; moved = true; emptied = true; beep(520, 780); strip(); ask(); };
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (running) halt("En pause"); } else if (stream) video.play().catch(() => {}); });
 
 // ---------- liste et enregistrement ----------
 function upd() { $("gal").textContent = "Photos (" + photos.filter((p) => !p.saved).length + ")"; const l = photos[photos.length - 1]; $("last").hidden = !l; if (l) $("last").firstElementChild.src = url(l); }
-const name = (p) => { const d = new Date(p.at), z = (n, k = 2) => String(n).padStart(k, "0"), same = photos.filter((x) => x.art === p.art); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "_jeu-" + z(p.art, 3) + "_" + (same.indexOf(p) + 1) + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ".jpg"; };
+const name = (p) => { const d = new Date(p.at), z = (n, k = 2) => String(n).padStart(k, "0"), same = photos.filter((x) => x.art === p.art); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + (p.mode === "sw" || p.mode === "lite" ? "_console-" : "_jeu-") + z(p.art, 3) + "_" + (same.indexOf(p) + 1) + (V[p.view] && p.view !== "libre" ? "-" + V[p.view][2] : "") + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ".jpg"; };
 const todo = () => photos.filter((p) => !p.saved).slice(0, LOT);
 function render() {
   const arts = [...new Set(photos.map((p) => p.art))].reverse();
   $("list").replaceChildren(...arts.map((a) => {
-    const ps = photos.filter((p) => p.art === a), b = document.createElement("div"), h = document.createElement("h3"), r = document.createElement("div"); b.className = "art"; r.className = "ph"; h.append("Jeu " + a);
-    if (ps.every((p) => p.saved)) { const s = document.createElement("span"); s.textContent = "Enregistré"; h.append(s); }
-    for (const p of ps) { const c = document.createElement("div"), i = new Image(), x = document.createElement("button"), k = document.createElement("i"); i.src = url(p); i.alt = "Photo du jeu " + a; i.loading = "lazy"; k.textContent = "✕"; x.append(k); x.setAttribute("aria-label", "Supprimer cette photo"); x.onclick = async () => { await drop(p); upd(); render(); }; c.append(i, x); r.append(c); }
+    const ps = photos.filter((p) => p.art === a), b = document.createElement("div"), h = document.createElement("h3"), r = document.createElement("div"); b.className = "art"; r.className = "ph"; h.append(label(a) + ({ cart: ", sans boîte", box: ", en boîte", lite: " (Lite)" }[kind(a)] || "")); const ms = left(a);
+    if (ms && ms.length) { const s = document.createElement("span"); s.className = "miss"; s.textContent = "Il manque " + names(ms); h.append(s); } else if (ps.every((p) => p.saved)) { const s = document.createElement("span"); s.textContent = ps.every((p) => p.sent) ? "Envoyé" : "Enregistré"; h.append(s); }
+    for (const p of ps) { const c = document.createElement("div"), i = new Image(), x = document.createElement("button"), k = document.createElement("i"); i.src = url(p); i.alt = V[p.view] ? V[p.view][0] : "Photo"; i.loading = "lazy"; i.onclick = () => { $("big").firstElementChild.src = i.src; $("big").classList.add("on"); }; k.textContent = "✕"; x.append(k); x.setAttribute("aria-label", "Supprimer cette photo"); x.onclick = async () => { await drop(p); upd(); strip(); render(); }; c.append(i, x);
+      if (V[p.view] && p.view !== "libre") { const q = document.createElement("select"); q.setAttribute("aria-label", "Corriger la vue"); const L = p.view.startsWith("sw_") ? Object.keys(V).filter((k) => k.startsWith("sw_")) : SER.cart.concat(SER.box); for (const k of L) q.add(new Option(V[k][0] + (k.startsWith("cart") ? " (sans boîte)" : k.startsWith("box") ? " (boîte)" : ""), k, false, k === p.view)); q.onchange = async () => { await relabel(p, q.value); render(); }; c.append(q); }
+      r.append(c); }
     b.append(h, r); return b;
   }));
-  const left = photos.filter((p) => !p.saved).length, n = todo().length;
-  $("info").textContent = !photos.length ? "Aucune photo pour l'instant." : left ? "Choisis « Enregistrer dans Fichiers », puis le dossier « Photos annonces »." + (left > LOT ? " Elles partent par " + LOT + "." : "") : "Tout est enregistré.";
-  $("save").textContent = left > LOT ? "Enregistrer " + n + " sur " + left : "Enregistrer" + (left ? " (" + left + ")" : ""); $("save").disabled = !left;
-  $("wipe").hidden = !photos.some((p) => p.saved); $("wipe").textContent = "Effacer les photos enregistrées"; delete $("wipe").dataset.sure;
+  const rest = photos.filter((p) => !p.saved).length, n = todo().length;
+  $("send").hidden = $("autol").hidden = !C; $("send").disabled = !rest || sending; $("send").textContent = sending ? "Envoi en cours…" : rest ? "C'est bon, envoyer (" + rest + ")" : "Tout est envoyé"; $("save").classList.toggle("go", !C); $("save").hidden = !!C && !trouble; // relié au Mac : enregistrer à la main seulement si l'envoi ne passe pas
+  $("info").textContent = !photos.length ? "Aucune photo pour l'instant." : C ? sendMsg || (rest ? "Touche une photo pour la voir en grand. Une erreur de nom ? Corrige-la, l'appli apprend." : "Tout est rangé sur le Mac.") : rest ? "Choisis « Enregistrer dans Fichiers », puis le dossier « Photos annonces »." + (rest > LOT ? " Elles partent par " + LOT + "." : "") + " Une erreur de nom sous une photo ? Corrige-la, l'appli apprend." : "Tout est enregistré.";
+  $("save").textContent = (C ? "Garder dans l'iPhone" : "Enregistrer") + (rest > LOT ? " " + n + " sur " + rest : rest ? " (" + rest + ")" : ""); $("save").disabled = !rest;
+  $("wipe").hidden = !photos.some((p) => p.saved); $("wipe").textContent = C ? "Effacer les photos envoyées" : "Effacer les photos enregistrées"; delete $("wipe").dataset.sure;
 }
 const show = () => { if (running) halt(); render(); $("sheet").classList.add("on"); };
 $("gal").onclick = $("last").onclick = show; $("close").onclick = () => $("sheet").classList.remove("on");
@@ -226,14 +365,60 @@ $("save").onclick = async () => {
   try { await navigator.share({ files }); } catch (e) { if (e.name !== "AbortError") $("info").textContent = "L'envoi n'a pas marché : réessaie. Tes photos sont toujours là."; return; }
   for (const p of ps) { p.saved = Date.now(); await put(p).catch(() => {}); } upd(); render();
 };
-$("wipe").onclick = async () => { const b = $("wipe"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Sûr ? Vérifie d'abord dans Fichiers, puis appuie encore"; return; } for (const p of photos.filter((x) => x.saved)) await drop(p); upd(); render(); };
+$("wipe").onclick = async () => { const b = $("wipe"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = C ? "Sûr ? Appuie encore pour effacer du téléphone" : "Sûr ? Vérifie d'abord dans Fichiers, puis appuie encore"; return; } for (const p of photos.filter((x) => x.saved)) await drop(p); upd(); render(); };
+
+// ---------- envoi au Mac mini ----------
+// Une boîte Supabase par lot (≈ 2,5 Mo) : le Mac range les photos, répond dans <id>_pb, puis le lot suivant part. Boîte vidée à la fin.
+let C = null, sending = false, sendMsg = "", trouble = false;
+try { const h = new URLSearchParams(location.hash.slice(1)), c = { url: h.get("u"), key: h.get("k"), id: h.get("i"), w: h.get("w") }; if (c.id) LS("link", JSON.stringify(c)); C = c.id ? c : JSON.parse(LS("link") || "null"); } catch (_) {}
+if (C && !(/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(C.url) && /^own_/.test(C.id) && C.w)) C = null;
+const rpc = async (fn, body) => { const r = await fetch(C.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: C.key, Authorization: "Bearer " + C.key }, body: JSON.stringify(body) }), t = await r.text(); if (!r.ok) throw new Error("HTTP " + r.status); return t ? JSON.parse(t) : null; };
+const box_ = (d) => rpc("mcp_share_push", { p_id: C.id + "_pa", p_secret: C.w, p_data: d });
+async function pack(p) { // 2000 px au plus : assez pour une annonce et pour lire un n° de série
+  const u = url(p), i = new Image(); i.src = u; await i.decode(); let b = p.blob; const k = 2000 / Math.max(i.width, i.height);
+  if (k < 1 || b.size > 900000) { const c = document.createElement("canvas"), q = Math.min(1, k); c.width = Math.round(i.width * q); c.height = Math.round(i.height * q); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); b = await new Promise((ok) => c.toBlob(ok, "image/jpeg", 0.86)); c.width = c.height = 0; }
+  return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => ko(new Error("photo illisible")); r.readAsDataURL(b); });
+}
+const pause = (ms) => new Promise((ok) => setTimeout(ok, ms)), note = (t) => { sendMsg = t; if ($("sheet").classList.contains("on")) render(); };
+async function ackOf(seq) { // accusé du Mac pour ce lot ; coupure = on continue d'attendre
+  const t0 = Date.now(); let at = "";
+  for (;;) {
+    await pause(window.PA_FAST ? 300 : 2500);
+    try { const s = await rpc("mcp_share_stamp", { p_id: C.id + "_pb" }); if (s && s !== at) { const r = await rpc("mcp_share_pull", { p_id: C.id + "_pb" }), d = r && r[0] && r[0].data; at = s; if (d && d.seq === seq) return d; } } catch (_) {}
+    if (Date.now() - t0 > 60000) trouble = true, note("Le Mac ne répond pas encore : Vintcompt doit être ouvert sur le Mac mini. Laisse cette page ouverte, l'envoi reprendra tout seul.");
+  }
+}
+async function send(pick) {
+  if (!C || sending) return; sending = true; trouble = false; let n = 0, sent = false;
+  try {
+    for (;;) {
+      const q = photos.filter((p) => !p.saved && pick(p)); if (!q.length) break;
+      note("Envoi… " + n + " sur " + (n + q.length)); const lot = [], items = []; let size = 0;
+      for (const p of q) { const d = await pack(p); if (items.length && size + d.length > 2500000) break; size += d.length; lot.push(p); items.push({ n: name(p), d }); if (items.length >= 12) break; }
+      const seq = Date.now(); await box_({ seq, items }); sent = true;
+      const a = await ackOf(seq), ok = new Set(a.ok || []);
+      for (const [i, p] of lot.entries()) if (ok.has(items[i].n)) { p.saved = p.sent = Date.now(); n++; await put(p).catch(() => {}); }
+      upd(); if (a.err || !ok.size) throw new Error(a.err || "photos refusées par le Mac");
+    }
+    sendMsg = n ? n + " photo" + (n > 1 ? "s rangées" : " rangée") + " sur le Mac. Les annonces partent de là." : "";
+    trouble = false;
+  } catch (e) { trouble = true; sendMsg = (/HTTP|fetch|load/i.test(e.message) ? "Pas de connexion au service en ligne." : "Le Mac a refusé : " + e.message + ".") + " Tes photos sont toujours là, réessaie."; }
+  finally { sending = false; if (sent) box_({ seq: 0, items: [] }).catch(() => {}); upd(); if ($("sheet").classList.contains("on")) render(); }
+}
+$("send").onclick = () => send(() => true);
+$("auto").checked = LS("auto") === "1"; $("auto").onchange = () => LS("auto", $("auto").checked ? "1" : "0");
+$("big").onclick = () => $("big").classList.remove("on");
+// envoi tout seul : articles complets seulement, 15 s après leur dernière photo (le temps de corriger) ; après un échec, 1 min de pause
+let autoAt = 0;
+setInterval(() => { if (!C || sending || !$("auto").checked || Date.now() < autoAt) return; const ready = new Set(photos.filter((p) => !p.saved).map((p) => p.art).filter((a) => (full(a) || (!left(a) && a !== art)) && Date.now() - Math.max(...of(a).map((p) => p.at)) > (window.PA_FAST ? 500 : 15000))); if (ready.size) { autoAt = Date.now() + 60000; const k = photos.filter((p) => p.sent).length; send((p) => ready.has(p.art)).then(() => { if (photos.filter((p) => p.sent).length > k) autoAt = 0; }); } }, 3000);
 
 (async () => {
   db = await openDb(); try { photos = ((await tx((s) => s.getAll())) || []).sort((a, b) => a.id - b.id).map(mk); } catch (_) {}
-  art = photos.length ? Math.max(...photos.map((p) => p.art)) : 1; if (photos.length && (!perArt() || count(art) >= perArt())) art++;
-  upd(); try { navigator.storage.persist(); } catch (_) {}
+  const ld = (LS("art") || "").split(":"); // numéros jamais repris dans la même journée, même après avoir effacé
+  art = photos.length ? Math.max(...photos.map((p) => p.art)) : ld[0] === new Date().toDateString() ? +ld[1] + 1 : 1; setMode(mode, true); if (full(art) || (photos.length && !left(art) && !perArt())) art++; if (!photos.length) { skips = {}; LS("skips", "{}"); }
+  strip(); upd(); if (mode !== "libre") loadIa().catch(() => {}); try { navigator.storage.persist(); } catch (_) {}
 })();
-window.PhotoAuto = { get photos() { return photos; }, get art() { return art; }, name };
+window.PhotoAuto = { get photos() { return photos; }, get art() { return art; }, get ia() { return !!ia; }, get seenAt() { return seenAt; }, name, say: () => $("msg").textContent };
 })();
 </script>
 </body>

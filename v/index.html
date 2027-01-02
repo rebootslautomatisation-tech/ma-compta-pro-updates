@@ -401,7 +401,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     if (!P.buy) return '<div class="note">Mets Vintcompt à jour sur le Mac (2.41.0) pour réceptionner depuis le téléphone.</div>';
     const w = waiting().length;
     return (w ? '<div class="note">' + pl(w, "réception") + (w > 1 ? " validées" : " validée") + ' sur ce téléphone. Vintcompt ' + (macOn() ? "l'enregistre dans un instant." : (w > 1 ? "les" : "l\'") + (w > 1 ? " " : "") + 'enregistrera à sa prochaine ouverture sur le Mac, tu peux continuer.') + '</div>' : "") + window.RcCalc.parcelsHtml(P.parcels) +
-      search("q", q, "Vendeur, montant, article…") + '<div id="rchips">' + rchips(P) + '</div><div id="rlist">' + rlist(P) + '</div>' + keyHtml();
+      photoBtn() + search("q", q, "Vendeur, montant, article…") + '<div id="rchips">' + rchips(P) + '</div><div id="rlist">' + rlist(P) + '</div>' + keyHtml();
   }
   // mêmes catégories, mêmes noms et mêmes nombres que l'écran Achats de Vintcompt (achatChips, switch.js)
   const FILT = [["cours", "À réceptionner"], ["achete", "Acheté"], ["envoye", "Envoyé"], ["recupere", "Reçu (livré)"], ["recu", "Réceptionnés"], ["annule", "Annulés"], ["all", "Tous"]];
@@ -417,6 +417,8 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     if ((filt === "cours" || filt === "recupere") && !q) list.sort((a, b) => hot(a) - hot(b) || rank(b) - rank(a));
     return list.slice(0, 120).map(card).join("") + (list.length > 120 ? '<p class="hint">… ' + (list.length - 120) + ' autres : utilise la recherche.</p>' : "") || '<div class="empty"><b>' + (q ? "Aucun achat trouvé" : filt === "cours" ? "Rien à réceptionner 🎉" : "Rien ici") + '</b></div>';
   }
+  // « Photo auto » (phone/photo.html) : même lien, pour que les photos d'annonces partent vers le Mac mini
+  const photoBtn = () => C.w ? '<a class="btn" style="width:100%;margin-bottom:14px" href="photo.html' + e(location.hash) + '">' + IC.cam + 'Photo auto (annonces)</a>' : "";
   // ---- clé Gemini : collée ici par Hugo, gardée sur ce téléphone seulement (jamais dans le lien ni dans Supabase)
   const gkey = () => ls.get("gk", "");
   function keyHtml() {
