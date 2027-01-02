@@ -381,10 +381,10 @@ async function pack(p) { // 2000 px au plus : assez pour une annonce et pour lir
 }
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms)), note = (t) => { sendMsg = t; if ($("sheet").classList.contains("on")) render(); };
 async function ackOf(seq) { // accusé du Mac pour ce lot ; coupure = on continue d'attendre
-  const t0 = Date.now(); let at = "";
+  const t0 = Date.now(); // réponse toute petite, lue directement (mcp_share_stamp n'existe pas dans le Supabase de Hugo)
   for (;;) {
     await pause(window.PA_FAST ? 300 : 2500);
-    try { const s = await rpc("mcp_share_stamp", { p_id: C.id + "_pb" }); if (s && s !== at) { const r = await rpc("mcp_share_pull", { p_id: C.id + "_pb" }), d = r && r[0] && r[0].data; at = s; if (d && d.seq === seq) return d; } } catch (_) {}
+    try { const r = await rpc("mcp_share_pull", { p_id: C.id + "_pb" }), d = r && r[0] && r[0].data; if (d && d.seq === seq) return d; } catch (_) {}
     if (Date.now() - t0 > 60000) trouble = true, note("Le Mac ne répond pas encore : Vintcompt doit être ouvert sur le Mac mini. Laisse cette page ouverte, l'envoi reprendra tout seul.");
   }
 }
