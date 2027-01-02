@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photo auto</title>
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo auto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0E0C17">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- Photos de jeux prises toutes seules : on pose l'article, la page attend qu'il ne bouge plus, photographie, et range par article.
+     Rien n'est envoyé : les photos restent dans le téléphone (IndexedDB) jusqu'à « Enregistrer ». Mode d'emploi : CLAUDE.md « Photo auto ». -->
+<style>
+:root{--br:#6D4AFF;--bg:#0E0C17;--p:#17142A;--el:#241F3D;--t:#F3F1FB;--m:#A9A2C4;--ok:#A3E635;--or:#FDBA74;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
+button,select{font:inherit;color:inherit;border:0;background:var(--el);border-radius:13px;min-height:44px;padding:0 14px;touch-action:manipulation}
+button{font-weight:650}button:active{opacity:.75}button:disabled{opacity:.4}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #B9A8FF;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--st) + 8px) 14px 8px}
+header b{font-size:17px}
+#view{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 10px}
+#frame{position:relative;max-width:100%;max-height:100%;aspect-ratio:3/4;height:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 3px var(--ring,transparent)}
+#prev{width:100%;height:100%;display:block}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:f .45s}@keyframes f{0%{opacity:.9}100%{opacity:0}}
+#msg{position:absolute;left:10px;right:10px;top:10px;padding:11px 14px;border-radius:13px;background:rgba(14,12,23,.82);font-weight:650;font-size:18px;text-align:center}
+#msg small{display:block;font-weight:500;font-size:14px;color:var(--m)}
+#last{position:absolute;right:10px;bottom:10px;width:76px;height:101px;padding:0;border-radius:11px;overflow:hidden;border:2px solid #fff;background:#000}#last img{width:100%;height:100%;object-fit:cover;display:block}
+#bar{padding:10px 14px calc(var(--sb) + 12px);display:grid;gap:10px}
+.r{display:flex;gap:10px;align-items:center}.r>*{flex:1;min-width:0;padding:0 6px;white-space:nowrap}
+.go{background:var(--br);min-height:56px;font-size:18px}.go.stop{background:#B42318}
+#set{display:none;gap:12px;background:var(--p);border-radius:16px;padding:12px}#set.on{display:grid}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px}label select{max-width:62%}input[type=range]{width:55%;accent-color:var(--br);height:32px}
+#sheet{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5}#sheet.on{display:flex}
+#list{flex:1;overflow-y:auto;padding:4px 14px 20px}
+.art{background:var(--p);border-radius:16px;padding:11px;margin-bottom:10px}.art h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}.art h3 span{color:var(--ok);font-weight:600}
+.ph{display:flex;gap:8px;overflow-x:auto}.ph div{position:relative;flex:none}.ph img{width:96px;height:128px;object-fit:cover;border-radius:10px;display:block;background:#000}
+.ph button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center}.ph button i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(14,12,23,.82);font-style:normal}
+.hint{font-size:14px;color:var(--m);margin:0}
+@media(prefers-reduced-motion:reduce){#flash.on{animation-duration:.2s}}
+</style>
+</head>
+<body>
+<header><b>Photo auto</b><button id="gal" type="button">Photos (0)</button></header>
+<div id="view"><div id="frame"><canvas id="prev"></canvas><div id="flash"></div><div id="msg" role="status">Vide la table, puis appuie sur Démarrer</div><button id="last" type="button" aria-label="Voir les photos" hidden><img alt=""></button></div></div>
+<div id="bar">
+  <div id="set">
+    <label for="n">Photos par jeu <select id="n"><option value="1">1</option><option value="2" selected>2 (devant, dos)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="0">Libre : table vide = jeu suivant</option></select></label>
+    <label for="sp">Attente avant la photo <select id="sp"><option value="500">Courte</option><option value="900" selected>Normale</option><option value="1600">Longue</option></select></label>
+    <label for="se">Petits objets <select id="se"><option value="1" selected>Normal</option><option value="0.5">Plus sensible</option><option value="2">Moins sensible</option></select></label>
+    <label for="z">Zoom <input id="z" type="range" min="1" max="3" step="0.05" value="1"></label>
+    <label for="cam">Objectif <select id="cam"></select></label>
+    <div class="r"><button id="rot" type="button">Tourner l'image</button><button id="snd" type="button">Son : oui</button></div>
+  </div>
+  <div class="r"><button id="opt" type="button" aria-expanded="false">Réglages</button><button id="shot" type="button">Photo</button><button id="next" type="button">Jeu suivant</button></div>
+  <button id="go" class="go" type="button">Démarrer</button>
+</div>
+<div id="sheet" role="dialog" aria-label="Photos prises"><header><b id="sht">Photos</b><button id="close" type="button">Retour</button></header><div id="list"></div>
+  <div id="bar2" style="padding:10px 14px calc(var(--sb) + 12px);display:grid;gap:10px"><p class="hint" id="info"></p><button id="save" class="go" type="button">Enregistrer</button><button id="wipe" type="button">Effacer les photos enregistrées</button></div></div>
+<script>
+(() => {
+"use strict";
+const $ = (i) => document.getElementById(i);
+const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem("pa_" + k); localStorage.setItem("pa_" + k, v); } catch (_) { return null; } };
+const LOT = 40; // photos par envoi à iOS : au-delà, la feuille de partage peut échouer
+
+// ---------- photos gardées dans le téléphone ----------
+let db = null, photos = []; // {id, art, blob, at, saved}
+const openDb = () => new Promise((ok) => { try { const r = indexedDB.open("photo-auto", 1); r.onupgradeneeded = () => r.result.createObjectStore("p", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (_) { ok(null); } });
+const tx = (fn) => new Promise((ok, ko) => { if (!db) return ok(null); const t = db.transaction("p", "readwrite"), q = fn(t.objectStore("p")); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => ko(t.error || new Error("mémoire")); });
+// Safari perd parfois les Blob d'IndexedDB : on garde les octets
+const put = async (p) => tx((s) => s.put({ id: p.id, art: p.art, at: p.at, saved: p.saved, buf: p.buf }));
+const mk = (r) => ({ ...r, blob: new Blob([r.buf], { type: "image/jpeg" }) });
+const urls = new Map(), url = (p) => { if (!urls.has(p.id)) urls.set(p.id, URL.createObjectURL(p.blob)); return urls.get(p.id); };
+const drop = async (p) => { await tx((s) => s.delete(p.id)); photos = photos.filter((x) => x !== p); if (urls.has(p.id)) { URL.revokeObjectURL(urls.get(p.id)); urls.delete(p.id); } };
+
+// ---------- réglages ----------
+let rot = +(LS("rot") || 0), sound = LS("snd") !== "0";
+for (const k of ["n", "sp", "se", "z"]) { if (LS(k) !== null) $(k).value = LS(k); $(k).onchange = $(k).oninput = () => { LS(k, $(k).value); if (k === "z") reset(); }; }
+const perArt = () => +$("n").value;
+const sndTxt = () => { $("snd").textContent = "Son : " + (sound ? "oui" : "non"); }; sndTxt();
+$("snd").onclick = () => { sound = !sound; LS("snd", sound ? "1" : "0"); sndTxt(); beep(880); };
+$("rot").onclick = () => { rot = (rot + 90) % 360; LS("rot", rot); reset(); };
+$("opt").onclick = () => { const on = $("set").classList.toggle("on"); $("opt").setAttribute("aria-expanded", on); };
+
+// ---------- caméra ----------
+const video = document.createElement("video"); video.playsInline = true; video.muted = true; video.setAttribute("playsinline", "");
+let stream = null, actx = null, lock = null;
+function beep(...f) { if (!sound || !actx) return; f.forEach((hz, i) => { const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.13; o.frequency.value = hz; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.13); }); }
+async function camera(id) {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  const size = { width: { ideal: 4032 }, height: { ideal: 3024 } };
+  const get = (v) => navigator.mediaDevices.getUserMedia({ audio: false, video: v });
+  try { stream = await get(id ? { deviceId: { exact: id }, ...size } : { facingMode: { ideal: "environment" }, ...size }); }
+  catch (e) { if (!id || e.name === "NotAllowedError") throw e; stream = await get({ facingMode: { ideal: "environment" }, ...size }); }
+  video.srcObject = stream; await video.play();
+  const tr = stream.getVideoTracks()[0];
+  tr.onended = () => { if (running) halt("La caméra s'est coupée. Appuie sur Démarrer."); };
+  const cur = tr.getSettings().deviceId, list = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+  $("cam").replaceChildren(...list.map((d, i) => new Option(d.label || "Caméra " + (i + 1), d.deviceId, false, d.deviceId === cur)));
+}
+$("cam").onchange = async () => { LS("cam", $("cam").value); if (stream) try { await camera($("cam").value); reset(); } catch (_) { say("Cet objectif ne répond pas", "Choisis-en un autre."); } };
+const wake = async () => { try { lock = await navigator.wakeLock.request("screen"); } catch (_) {} };
+
+// Dessine l'image (tournée, zoomée, recadrée en 3:4). Même cadre pour l'aperçu, l'analyse et la photo.
+function crop() {
+  const vw = video.videoWidth, vh = video.videoHeight, side = rot % 180 !== 0, W = side ? vh : vw, H = side ? vw : vh, z = +$("z").value;
+  let w = Math.min(W, H * 3 / 4) / z; return { vw, vh, W, H, w, h: w * 4 / 3 };
+}
+function draw(c, w) {
+  const k = crop(); w = Math.round(w || k.w); const h = Math.round(w * 4 / 3), s = w / k.w;
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext("2d", { willReadFrequently: w < 300 }); g.save(); g.imageSmoothingQuality = "high";
+  g.translate(w / 2, h / 2); g.rotate(rot * Math.PI / 180); g.scale(s, s); g.drawImage(video, -k.vw / 2, -k.vh / 2); g.restore(); return g;
+}
+
+// ---------- détection ----------
+const AW = 72, AH = 96, N = AW * AH, ac = document.createElement("canvas"), sc = document.createElement("canvas"), pc = document.createElement("canvas");
+function look() { // image réduite en gris
+  const d = draw(ac, AW).getImageData(0, 0, AW, AH).data, o = new Float32Array(N);
+  for (let i = 0; i < N; i++) o[i] = 0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2];
+  return o;
+}
+function sharp() { // netteté : attend la fin de la mise au point
+  const w = 192, h = 256, d = draw(sc, w).getImageData(0, 0, w, h).data; let s = 0;
+  for (let y = 48; y < h - 48; y++) for (let x = 32; x < w - 32; x++) { const i = (y * w + x) * 4 + 1; s += Math.abs(4 * d[i] - d[i - 4] - d[i + 4] - d[i - w * 4] - d[i + w * 4]); }
+  return s;
+}
+// Part de l'image qui a changé. Le rapport médian corrige l'exposition automatique de l'iPhone.
+function diff(a, b, thr) {
+  const q = []; for (let i = 0; i < N; i += 7) if (b[i] > 12) q.push(a[i] / b[i]);
+  q.sort((x, y) => x - y); const g = q.length > 50 ? Math.min(2, Math.max(0.5, q[q.length >> 1])) : 1;
+  let n = 0, edge = 0, E = 0;
+  for (let i = 0; i < N; i++) { const x = i % AW, y = (i / AW) | 0, e = x < 2 || y < 2 || x >= AW - 2 || y >= AH - 2, c = Math.abs(a[i] / g - b[i]) > thr; if (c) n++; if (e) { E++; if (c) edge++; } }
+  return { n: n / N, edge: edge / E };
+}
+let running = false, busy = false, bg = null, prev = null, shot = null, since = 0, moved = false, art = 1, sh = 0, timer = 0;
+const count = (a) => photos.filter((p) => p.art === a).length;
+const say = (t, s, ring) => { const m = $("msg"); const k = t + "|" + (s || ""); if (m.dataset.k !== k) { m.dataset.k = k; m.textContent = t; if (s) { const e = document.createElement("small"); e.textContent = s; m.append(e); } } $("frame").style.setProperty("--ring", ring || "transparent"); };
+const reset = () => { bg = prev = shot = null; since = 0; moved = false; };
+const where = () => { const n = perArt(), c = count(art); return "Jeu " + art + (n ? ", photo " + Math.min(c + 1, n) + " sur " + n : c ? ", " + c + " photo" + (c > 1 ? "s" : "") : ""); };
+function advance() { if (count(art)) { art++; return true; } return false; }
+
+function step(now) {
+  const se = +$("se").value, MOVE = 0.004, CH = 0.012 * se, wait = +$("sp").value, f = look();
+  const mv = prev ? diff(f, prev, 10).n : 1; prev = f;
+  if (mv > MOVE) { since = now; moved = true; sh = 0; say(bg ? "Je regarde…" : "Ne touche plus à rien…", bg ? where() : "Je regarde la table vide", "#FDBA74"); return; }
+  const still = now - since;
+  if (still < wait) return;
+  if (!bg) { bg = f; moved = false; beep(660); say("Pose un jeu", where(), "#6D4AFF"); return; }
+  const d = diff(f, bg, 16);
+  if (d.n < CH) { // table vide
+    bg = f; shot = null; moved = false;
+    if (perArt() === 0 && still > 1500 && advance()) beep(520, 780);
+    say("Pose un jeu", where(), "#6D4AFF"); return;
+  }
+  if (!moved) return;
+  if (shot && diff(f, shot, 16).n < CH) { moved = false; say("Déjà pris", "Retourne-le ou pose le suivant", "#A3E635"); return; }
+  if (d.edge > 0.015 && still < wait + 2500) { say("Enlève ta main du cadre", where(), "#FDBA74"); return; }
+  const s = sharp(), ok = sh && Math.abs(s - sh) / Math.max(s, sh) < 0.06; sh = s;
+  if (!ok && still < wait + 2500) return;
+  moved = false; shot = f; take();
+}
+async function take() {
+  if (busy || !stream || !video.videoWidth) return; busy = true;
+  try {
+    if (perArt() && count(art) >= perArt()) art++;
+    draw(pc, Math.min(3000, crop().w));
+    const fl = $("flash"); fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
+    const blob = await new Promise((ok) => pc.toBlob(ok, "image/jpeg", 0.92)); if (!blob) throw new Error("image vide");
+    const p = { id: Date.now(), art, at: Date.now(), saved: 0, buf: await blob.arrayBuffer(), blob };
+    photos.push(p); upd();
+    const done = perArt() && count(art) >= perArt();
+    beep(...(done ? [880, 1320] : [880]));
+    say(done ? "Jeu " + art + " fini" : "Photo prise", done ? "Pose le suivant" : "Retourne-le" + (perArt() ? "" : " ou enlève-le"), "#A3E635");
+    try { await put(p); } catch (_) { halt("Mémoire pleine : enregistre tes photos"); }
+  } catch (e) { say("Photo ratée", "Appuie sur Photo pour réessayer"); } finally { busy = false; }
+}
+function loop() { // aperçu fluide, analyse 8 fois par seconde
+  if (!stream) return; const t = performance.now();
+  if (video.readyState >= 2 && video.videoWidth) { draw($("prev"), 540); if (running && !busy && t - timer > 120) { timer = t; try { step(t); } catch (e) { console.error(e); } } }
+  requestAnimationFrame(loop);
+}
+function halt(t) { running = false; $("go").textContent = "Démarrer"; $("go").classList.remove("stop"); say(t || "En pause", "Vide la table avant de redémarrer"); if (lock) { lock.release().catch(() => {}); lock = null; } }
+$("go").onclick = async () => {
+  if (running) return halt();
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+    if (!navigator.mediaDevices) throw new Error("nocam");
+    if (!stream || stream.getVideoTracks()[0].readyState !== "live") { const first = !stream; say("J'ouvre la caméra…"); await camera(LS("cam")); if (first) loop(); }
+    else if (video.paused) await video.play();
+    reset(); if (perArt() && count(art) >= perArt()) art++;
+    running = true; $("go").textContent = "Arrêter"; $("go").classList.add("stop"); $("set").classList.remove("on"); $("opt").setAttribute("aria-expanded", false); wake();
+  } catch (e) { say("La caméra est bloquée", e.name === "NotAllowedError" ? "Autorise la caméra : Réglages de l'iPhone, Safari, Appareil photo" : "Ouvre cette page dans Safari puis réessaie"); }
+};
+$("shot").onclick = () => { if (!stream) return say("Appuie d'abord sur Démarrer"); if (running && video.videoWidth) { shot = look(); moved = false; } take(); };
+$("next").onclick = () => { advance(); shot = null; moved = true; beep(520, 780); say("Jeu suivant", where()); };
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (running) halt("En pause"); } else if (stream) video.play().catch(() => {}); });
+
+// ---------- liste et enregistrement ----------
+function upd() { $("gal").textContent = "Photos (" + photos.filter((p) => !p.saved).length + ")"; const l = photos[photos.length - 1]; $("last").hidden = !l; if (l) $("last").firstElementChild.src = url(l); }
+const name = (p) => { const d = new Date(p.at), z = (n, k = 2) => String(n).padStart(k, "0"), same = photos.filter((x) => x.art === p.art); return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + "_jeu-" + z(p.art, 3) + "_" + (same.indexOf(p) + 1) + "_" + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds()) + ".jpg"; };
+const todo = () => photos.filter((p) => !p.saved).slice(0, LOT);
+function render() {
+  const arts = [...new Set(photos.map((p) => p.art))].reverse();
+  $("list").replaceChildren(...arts.map((a) => {
+    const ps = photos.filter((p) => p.art === a), b = document.createElement("div"), h = document.createElement("h3"), r = document.createElement("div"); b.className = "art"; r.className = "ph"; h.append("Jeu " + a);
+    if (ps.every((p) => p.saved)) { const s = document.createElement("span"); s.textContent = "Enregistré"; h.append(s); }
+    for (const p of ps) { const c = document.createElement("div"), i = new Image(), x = document.createElement("button"), k = document.createElement("i"); i.src = url(p); i.alt = "Photo du jeu " + a; i.loading = "lazy"; k.textContent = "✕"; x.append(k); x.setAttribute("aria-label", "Supprimer cette photo"); x.onclick = async () => { await drop(p); upd(); render(); }; c.append(i, x); r.append(c); }
+    b.append(h, r); return b;
+  }));
+  const left = photos.filter((p) => !p.saved).length, n = todo().length;
+  $("info").textContent = !photos.length ? "Aucune photo pour l'instant." : left ? "Choisis « Enregistrer dans Fichiers », puis le dossier « Photos annonces »." + (left > LOT ? " Elles partent par " + LOT + "." : "") : "Tout est enregistré.";
+  $("save").textContent = left > LOT ? "Enregistrer " + n + " sur " + left : "Enregistrer" + (left ? " (" + left + ")" : ""); $("save").disabled = !left;
+  $("wipe").hidden = !photos.some((p) => p.saved); $("wipe").textContent = "Effacer les photos enregistrées"; delete $("wipe").dataset.sure;
+}
+const show = () => { if (running) halt(); render(); $("sheet").classList.add("on"); };
+$("gal").onclick = $("last").onclick = show; $("close").onclick = () => $("sheet").classList.remove("on");
+$("save").onclick = async () => {
+  const ps = todo(), files = ps.map((p) => new File([p.blob], name(p), { type: "image/jpeg" }));
+  if (!navigator.canShare || !navigator.canShare({ files })) { $("info").textContent = "Ce téléphone refuse l'envoi. Ouvre cette page dans Safari."; return; }
+  try { await navigator.share({ files }); } catch (e) { if (e.name !== "AbortError") $("info").textContent = "L'envoi n'a pas marché : réessaie. Tes photos sont toujours là."; return; }
+  for (const p of ps) { p.saved = Date.now(); await put(p).catch(() => {}); } upd(); render();
+};
+$("wipe").onclick = async () => { const b = $("wipe"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Sûr ? Vérifie d'abord dans Fichiers, puis appuie encore"; return; } for (const p of photos.filter((x) => x.saved)) await drop(p); upd(); render(); };
+
+(async () => {
+  db = await openDb(); try { photos = ((await tx((s) => s.getAll())) || []).sort((a, b) => a.id - b.id).map(mk); } catch (_) {}
+  art = photos.length ? Math.max(...photos.map((p) => p.art)) : 1; if (photos.length && (!perArt() || count(art) >= perArt())) art++;
+  upd(); try { navigator.storage.persist(); } catch (_) {}
+})();
+window.PhotoAuto = { get photos() { return photos; }, get art() { return art; }, name };
+})();
+</script>
+</body>
+</html>
