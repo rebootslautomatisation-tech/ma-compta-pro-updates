@@ -1,16 +1,16 @@
 {
-  "version": "2.55.6",
-  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.6/Vintcompt-2.55.6-mac.asar.gz",
-  "sha256": "841f5423b38efb41afae04c59170654f6895426a3bd92c87f07fa66a6f73f1cc",
-  "size": 14613047,
+  "version": "2.55.8",
+  "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.8/Vintcompt-2.55.8-mac.asar.gz",
+  "sha256": "b3f95cb942b21a3f13bc47bb2aeec2d257a9b511d47f402ce48a1ca72e1a7813",
+  "size": 14613596,
   "date": "2027-01-02",
-  "notes": "Photo auto : les photos d'annonces arrivent du téléphone sur le Mac mini",
-  "sig": "c9YQDLCgTOeMM10zX7hOGTY9qjzT4SF7f6w/yoHIPKGUy+wW+H+gbJ3IDpRRnf7lp+wazuYKt8s/1Pta/ZYGAQ==",
+  "notes": "Photo auto : reconnaît tout seul jeux et consoles, 4 dossiers, photos floues refaites, nom et numéro de série lus, jeux centrés et recadrés",
+  "sig": "FoaRvX40/oYgIwO6swHl9KQ08/CLZfUlLlIa3CSbmcu0ku7fBYzfusth+9xMIewo3947odGvQseAG1zhxjjFCg==",
   "mac": {
-    "version": "2.55.6",
-    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.6/Vintcompt-2.55.6-mac.asar.gz",
-    "sha256": "841f5423b38efb41afae04c59170654f6895426a3bd92c87f07fa66a6f73f1cc",
-    "size": 14613047,
-    "sig": "c9YQDLCgTOeMM10zX7hOGTY9qjzT4SF7f6w/yoHIPKGUy+wW+H+gbJ3IDpRRnf7lp+wazuYKt8s/1Pta/ZYGAQ=="
+    "version": "2.55.8",
+    "url": "https://github.com/rebootslautomatisation-tech/ma-compta-pro-updates/releases/download/v2.55.8/Vintcompt-2.55.8-mac.asar.gz",
+    "sha256": "b3f95cb942b21a3f13bc47bb2aeec2d257a9b511d47f402ce48a1ca72e1a7813",
+    "size": 14613596,
+    "sig": "FoaRvX40/oYgIwO6swHl9KQ08/CLZfUlLlIa3CSbmcu0ku7fBYzfusth+9xMIewo3947odGvQseAG1zhxjjFCg=="
   }
 }
