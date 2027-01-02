@@ -224,7 +224,19 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     }
     return { noCost, done, sortLines, same, merge, needEst, fixedOf, est, split, problem };
   }
-  root.RcCalc = { make, SYS, KINDS, sysIn, sysOf, noSys, withSys, kindOf, lineSys, newNameOf, MODELS, CHECKS, ACCS, OTHERS, TYPES, ICON, newLine, isNew, num, r2, norm, SYSTEM, prompt, parseItems, ficheMatch, modelOf, toLines };
+  // bloc « Colis à retirer » des pages téléphone (Hugo et partenaire) ; données : SuiviMod.parcels. Les dates sont recalculées
+  // sur le téléphone : si Vintcompt est fermé, un colis dont la date est passée disparaît quand même.
+  function parcelsHtml(list, now) {
+    const e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const noon = (s) => new Date(s + "T12:00:00"), t = now || new Date(), t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12);
+    const gap = (s) => Math.round((noon(s) - t0) / 864e5), fr = (s) => noon(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    const l = (list || []).filter((x) => x.until ? gap(x.until) >= 0 : x.since && gap(x.since) >= -15); if (!l.length) return "";
+    return '<h2>📦 Colis à retirer · ' + l.length + '</h2><div class="card">' + l.map((x) => {
+      const n = x.until ? gap(x.until) : null, hot = n != null ? n <= 1 : gap(x.since) <= -4;
+      const txt = n == null ? "là depuis le " + fr(x.since) : n === 0 ? "dernier jour aujourd'hui" : n === 1 ? "dernier jour demain" : "avant le " + fr(x.until);
+      return '<div class="li"><div><b>' + e(x.title || x.carrier || "Colis") + '</b><small>' + e([x.place, x.carrier + (x.num ? " n° " + x.num : ""), x.account].filter(Boolean).join(" · ")) + '</small></div><div class="am">' + (x.code ? '<b>' + e(x.code) + '</b><small>code</small>' : "") + '<span class="tag ' + (hot ? "re" : "") + '">' + txt + '</span></div></div>'; }).join("") + '</div>';
+  }
+  root.RcCalc = { parcelsHtml, make, SYS, KINDS, sysIn, sysOf, noSys, withSys, kindOf, lineSys, newNameOf, MODELS, CHECKS, ACCS, OTHERS, TYPES, ICON, newLine, isNew, num, r2, norm, SYSTEM, prompt, parseItems, ficheMatch, modelOf, toLines };
 })(window);
 
 /* Page téléphone de Hugo (lien own_…) : Réception, Tableau de bord, Inventaire.
@@ -388,7 +400,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
     const P = sw()[0]; if (!P) return '<div class="empty">Aucune activité Switch.</div>';
     if (!P.buy) return '<div class="note">Mets Vintcompt à jour sur le Mac (2.41.0) pour réceptionner depuis le téléphone.</div>';
     const w = waiting().length;
-    return (w ? '<div class="note">' + pl(w, "réception") + (w > 1 ? " validées" : " validée") + ' sur ce téléphone. Vintcompt ' + (macOn() ? "l'enregistre dans un instant." : (w > 1 ? "les" : "l\'") + (w > 1 ? " " : "") + 'enregistrera à sa prochaine ouverture sur le Mac, tu peux continuer.') + '</div>' : "") +
+    return (w ? '<div class="note">' + pl(w, "réception") + (w > 1 ? " validées" : " validée") + ' sur ce téléphone. Vintcompt ' + (macOn() ? "l'enregistre dans un instant." : (w > 1 ? "les" : "l\'") + (w > 1 ? " " : "") + 'enregistrera à sa prochaine ouverture sur le Mac, tu peux continuer.') + '</div>' : "") + window.RcCalc.parcelsHtml(P.parcels) +
       search("q", q, "Vendeur, montant, article…") + '<div id="rchips">' + rchips(P) + '</div><div id="rlist">' + rlist(P) + '</div>' + keyHtml();
   }
   // mêmes catégories, mêmes noms et mêmes nombres que l'écran Achats de Vintcompt (achatChips, switch.js)
@@ -766,6 +778,7 @@ input{font:inherit;padding:9px 12px;border:1px solid var(--l);border-radius:10px
       const open = S.buys.filter((b) => ["achete", "envoye", "recupere"].includes(b.st)).length;
       return '<div class="hero"><span>À te verser</span><strong>' + eur(due) + '</strong><span>' + (d ? "Prochain paiement le " + e(long(d)) : "Date de paiement à confirmer") + '</span>' +
           '<div class="kp"><div><b>' + eur(T.wait) + '</b>en attente</div><div><b>' + eur(T.paid) + '</b>déjà versé</div></div></div>' +
+        window.RcCalc.parcelsHtml(S.parcels) +
         '<p class="hint">Tu gagnes ' + e(S.pct) + ' % du bénéfice de chaque article vendu. L\'argent est à toi quand Vinted a validé la vente' + (S.delay ? ", en général " + S.delay + " jours après" : "") + '.</p>' +
         '<div class="tiles">' +
           '<div class="tile"><span>Achats</span><b>' + T.buys + '</b><small>' + eur(T.spent) + ' · ' + open + ' en cours</small></div>' +
